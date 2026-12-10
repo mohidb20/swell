@@ -6,13 +6,7 @@ Free to run: a daily GitHub Action collects public data, commits JSON snapshots 
 
 Live: https://mohidb20.github.io/swell/
 
-> **Status: the daily job is not switched on yet.** The workflow is written and tested locally but sits in [`ci/site.yml`](ci/site.yml) because the token used for the first push had no `workflow` scope, so GitHub refused it under `.github/workflows/`. Until it is moved, the site is the static build from 2026-12-10 (served from the `gh-pages` branch), no new data is collected, and the forecast ledger will not be scored. To switch it on:
->
-> ```powershell
-> gh auth refresh -h github.com -s workflow
-> git mv ci/site.yml .github/workflows/site.yml; git commit -m "Enable daily job"; git push
-> ```
-> then in the repo's Settings → Pages set Source to "GitHub Actions" and run the workflow once from the Actions tab.
+> **Status: running.** The daily job (03:17 UTC) collects, commits a snapshot to `data/archive/`, rebuilds and deploys. First run: 2026-12-10, where Google Trends answered 63 of 63 from GitHub's runners but Wikipedia rate-limited some requests (46 of 63 fetched). A trend that misses a day keeps its stored history and the header shows the count, so check it before trusting a day's numbers.
 
 | Wave | Trend detail |
 |---|---|
@@ -48,7 +42,7 @@ Backtest on the stored 60 days (741 seven-day forecasts, strictly causal, minimu
 |---|---|
 | Inside the 80% band | **80%** (the band width was tuned on this same backtest, so this is in-sample) |
 | Error (sMAPE) | 44% |
-| Versus "tomorrow = today" | **−12%**: the point forecast has *higher* error than assuming no change |
+| Versus "tomorrow = today" | **âˆ’12%**: the point forecast has *higher* error than assuming no change |
 
 The model does not beat persistence at a 7-day horizon on this data. I tried blending with the naive forecast; it gained nothing, so the pulse model stays and the UI says so, on the ledger and on each trend page. The live ledger started on 2026-12-09; its first forecasts are scored on 2026-12-16. Until it fills up, the backtest is the only evidence and it is optimistic: trends were picked or detected *because* they were already moving.
 
@@ -57,15 +51,15 @@ The model does not beat persistence at a 7-day horizon on this data. I tried ble
 ```
 GitHub Action (daily 03:17 UTC)
   scripts/collect.ts   Wikipedia pageviews + HN (Algolia) + Google Trends (unofficial)
-        │               discovery: Wikipedia top views, Trends RSS, HN front page
-        ▼
+        â”‚               discovery: Wikipedia top views, Trends RSS, HN front page
+        â–¼
   data/archive/YYYY-MM-DD.json    full snapshot, committed every day
   public/data/index.json          trend table + source status
   public/data/chunks/<cat>.json   series, loaded per category on demand
   public/data/ledger.json         forecasts logged and scored
-        ▼
+        â–¼
   vite build + scripts/postbuild.ts   static HTML per trend, OG PNGs, sw.js, 404 fallback
-        ▼
+        â–¼
   GitHub Pages
 ```
 
@@ -75,8 +69,8 @@ Browser: a hand-written router with View Transitions; the main thread only draws
 
 ### The model, in short
 - **Attention index**: each source divided by its own frozen typical level, then a weighted mean (Wikipedia 50%, Trends 30%, HN 20%, renormalised when a source is missing).
-- **Stage and forecast**: baseline plus an asymmetric sech² pulse, fitted over a grid of (peak date, rise width, decay width) in O(1) per combination using precomputed half-sums. Every fit statistically indistinguishable from the best gives the peak-date *range* and the forecast envelope. The fitted crest is capped at 3× the observed maximum so a one-day spike cannot read as an early trend.
-- **Window score**: `100 · √(growth · headroom) · (1 − 0.4 · saturation) · trust`, only while the peak is ahead. A heuristic for "how early", not a probability, and not calibrated against anyone's outcomes.
+- **Stage and forecast**: baseline plus an asymmetric sechÂ² pulse, fitted over a grid of (peak date, rise width, decay width) in O(1) per combination using precomputed half-sums. Every fit statistically indistinguishable from the best gives the peak-date *range* and the forecast envelope. The fitted crest is capped at 3Ã— the observed maximum so a one-day spike cannot read as an early trend.
+- **Window score**: `100 Â· âˆš(growth Â· headroom) Â· (1 âˆ’ 0.4 Â· saturation) Â· trust`, only while the peak is ahead. A heuristic for "how early", not a probability, and not calibrated against anyone's outcomes.
 - **Calibration**: the 80% band multiplier was set from the backtest (1.28 gave 72% coverage; 2.2 gives 80%).
 
 ## Performance
