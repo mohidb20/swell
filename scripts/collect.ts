@@ -21,7 +21,7 @@ const ARCHIVE = join(ROOT, 'data', 'archive');
 const HISTORY = 60;
 const KEEP = 120;
 const HORIZON = 7;
-const MAX_DETECTED = 40;
+const MAX_DETECTED = 160;
 const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
 const trendsApi = createRequire(import.meta.url)('google-trends-api');
 
@@ -152,7 +152,7 @@ async function discover(end: string, known: Entity[], limit: number): Promise<En
   const wikiTop = ((await top.json()) as { items: { articles: { article: string }[] }[] }).items[0].articles
     .map((a) => a.article)
     .filter((t) => !FILTER.test(t) && !t.includes(':'))
-    .slice(0, 60);
+    .slice(0, 300);
 
   const rss = await http('https://trends.google.com/trending/rss?geo=US');
   const trendNames = rss ? [...(await rss.text()).matchAll(/<title>([^<]+)<\/title>/g)].map((x) => x[1]).slice(1) : [];
@@ -206,7 +206,9 @@ async function main() {
     }));
     log('seeded registry with', registry.length, 'curated trends');
   }
-  const fresh = await discover(end, registry, registry.some((e) => e.origin === 'detected') ? 6 : 14);
+  // fill up to the cap quickly (history is back-filled, so a new trend is useful at once), then only churn a few a day
+  const have = registry.filter((e) => e.origin === 'detected').length;
+  const fresh = await discover(end, registry, have < MAX_DETECTED ? Math.min(60, MAX_DETECTED - have + 10) : 10);
   log('discovered', fresh.map((e) => e.name).join(', ') || 'nothing new');
   registry.push(...fresh);
 
