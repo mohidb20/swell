@@ -162,8 +162,11 @@ export function drawChart(c: HTMLCanvasElement, model: ChartModel, label: (i: nu
   }
 }
 
-/** Compact line for the per-source cards. */
-export function drawMini(c: HTMLCanvasElement, values: (number | null)[], color: string) {
+/**
+ * Compact line for the per-source cards. Values from `split` on are drawn in `after` (an analogue's
+ * "what happened next"), so the two parts read as one story.
+ */
+export function drawMini(c: HTMLCanvasElement, values: (number | null)[], color: string, split?: { from: number; color: string }) {
   const g = sizeCanvas(c);
   if (!g) return;
   const W = c.clientWidth;
@@ -172,20 +175,146 @@ export function drawMini(c: HTMLCanvasElement, values: (number | null)[], color:
   const xs = values.filter((v): v is number => v != null);
   if (xs.length < 2) return;
   const hi = Math.max(...xs, 1e-9);
-  g.strokeStyle = color;
+  const X = (i: number) => (i / (values.length - 1)) * (W - 2) + 1;
+  const Y = (v: number) => H - 3 - (v / hi) * (H - 8);
   g.lineWidth = 1.8;
   g.lineJoin = 'round';
-  g.beginPath();
-  let pen = false;
-  values.forEach((v, i) => {
-    if (v == null) return void (pen = false);
-    const x = (i / (values.length - 1)) * (W - 2) + 1;
-    const y = H - 3 - (v / hi) * (H - 8);
-    if (pen) g.lineTo(x, y);
-    else g.moveTo(x, y);
-    pen = true;
-  });
-  g.stroke();
+  const trace = (from: number, to: number, stroke: string) => {
+    g.strokeStyle = stroke;
+    g.beginPath();
+    let pen = false;
+    for (let i = Math.max(0, from); i <= Math.min(values.length - 1, to); i++) {
+      const v = values[i];
+      if (v == null) pen = false;
+      else if (pen) g.lineTo(X(i), Y(v));
+      else g.moveTo(X(i), Y(v)), (pen = true);
+    }
+    g.stroke();
+  };
+  if (!split) return trace(0, values.length - 1, color);
+  trace(0, split.from, color);
+  trace(split.from, values.length - 1, split.color);
+}
+
+export interface Line {
+  label: string;
+  color: string;
+  dash: number[];
+  obs: [number, number][];
+  fc: [number, number][];
+}
+export interface CompareOpts {
+  xmin: number;
+  xmax: number;
+  ymax: number;
+  xLabel: (x: number) => string;
+  yLabel: (y: number) => string;
+  hover: number | null;
+  /** x of the "latest" marker, when all lines share one calendar. */
+  now: number | null;
+}
+
+/** Margins are exported so the view can turn a pointer position into an x value. */
+export const compareMargin = (w: number) => ({ l: 44, r: w < 520 ? 14 : 104, t: 12, b: 26 });
+
+/** Several trends on one axis. Identity is carried by dash pattern and an end label as well as colour. */
+export function drawCompare(c: HTMLCanvasElement, lines: Line[], o: CompareOpts) {
+  const g = sizeCanvas(c);
+  if (!g) return;
+  const W = c.clientWidth;
+  const H = c.clientHeight;
+  const m = compareMargin(W);
+  const X = (x: number) => m.l + ((x - o.xmin) / (o.xmax - o.xmin || 1)) * (W - m.l - m.r);
+  const Y = (y: number) => H - m.b - (y / o.ymax) * (H - m.t - m.b);
+  const text = cssVar('--text');
+  const muted = cssVar('--muted');
+  g.clearRect(0, 0, W, H);
+  g.font = `500 11px ${cssVar('--font-ui')}`;
+  g.textBaseline = 'middle';
+  g.lineJoin = 'round';
+
+  g.strokeStyle = cssVar('--line');
+  g.fillStyle = muted;
+  g.lineWidth = 1;
+  g.textAlign = 'right';
+  for (let k = 0; k <= 4; k++) {
+    const v = (o.ymax / 4) * k;
+    g.beginPath();
+    g.moveTo(m.l, Math.round(Y(v)) + 0.5);
+    g.lineTo(W - m.r, Math.round(Y(v)) + 0.5);
+    g.stroke();
+    g.fillText(o.yLabel(v), m.l - 6, Y(v));
+  }
+  const ticks = W < 520 ? 3 : 6;
+  for (let k = 0; k <= ticks; k++) {
+    const x = Math.round(o.xmin + ((o.xmax - o.xmin) / ticks) * k);
+    g.textAlign = k === ticks ? 'right' : 'center'; // the last label must stay inside the canvas
+    g.fillText(o.xLabel(x), Math.max(X(x), m.l + 14), H - 10);
+  }
+  if (o.now != null) {
+    g.setLineDash([2, 3]);
+    g.beginPath();
+    g.moveTo(Math.round(X(o.now)) + 0.5, m.t);
+    g.lineTo(Math.round(X(o.now)) + 0.5, H - m.b);
+    g.stroke();
+    g.setLineDash([]);
+    g.textAlign = 'left';
+    g.fillText('latest', X(o.now) + 5, m.t + 8);
+  }
+
+  const path = (pts: [number, number][]) => {
+    g.beginPath();
+    pts.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))));
+    g.stroke();
+  };
+  for (const l of lines) {
+    g.strokeStyle = l.color;
+    g.lineWidth = 2;
+    g.setLineDash(l.dash);
+    path(l.obs);
+    // Forecast: the same style but faint, continuing from the last observed point.
+    g.globalAlpha = 0.5;
+    g.setLineDash([1, 4]);
+    g.lineCap = 'round';
+    if (l.obs.length && l.fc.length) path([l.obs[l.obs.length - 1], ...l.fc]);
+    g.globalAlpha = 1;
+    g.lineCap = 'butt';
+  }
+  g.setLineDash([]);
+
+  if (W >= 520) {
+    // End labels, nudged apart so close lines do not overprint each other.
+    const ends = lines
+      .map((l) => ({ l, y: Y((l.fc.at(-1) ?? l.obs.at(-1) ?? [0, 0])[1]) }))
+      .sort((a, b) => a.y - b.y);
+    let floor = -Infinity;
+    g.textAlign = 'left';
+    for (const e of ends) {
+      const y = Math.max(e.y, floor + 14);
+      floor = y;
+      g.fillStyle = e.l.color;
+      g.fillText(e.l.label.length > 15 ? `${e.l.label.slice(0, 14)}…` : e.l.label, W - m.r + 8, y);
+    }
+  }
+
+  if (o.hover != null) {
+    const x = Math.round(X(o.hover)) + 0.5;
+    g.strokeStyle = text;
+    g.globalAlpha = 0.45;
+    g.beginPath();
+    g.moveTo(x, m.t);
+    g.lineTo(x, H - m.b);
+    g.stroke();
+    g.globalAlpha = 1;
+    for (const l of lines) {
+      const p = [...l.obs, ...l.fc].find(([px]) => px === o.hover);
+      if (!p) continue;
+      g.fillStyle = l.color;
+      g.beginPath();
+      g.arc(X(p[0]), Y(p[1]), 4, 0, Math.PI * 2);
+      g.fill();
+    }
+  }
 }
 
 export function drawLedgerChart(

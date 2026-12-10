@@ -71,6 +71,11 @@
   --fading: #b79cf0;
   --steady: #8fa9b0;
   --band: rgb(255 255 255 / 0.04);
+  /* compare lines: kept apart from the stage colours so a line never reads as a lifecycle stage */
+  --c1: #f4d35e;
+  --c2: #ee6c9b;
+  --c3: #9be564;
+  --c4: #e8f1ee;
 }
 :root[data-theme='light'] {
   color-scheme: light;
@@ -88,6 +93,10 @@
   --fading: #6540b0;
   --steady: #4a5f67;
   --band: rgb(10 29 38 / 0.045);
+  --c1: #8a6d00;
+  --c2: #b02a63;
+  --c3: #3b7a0a;
+  --c4: #0a1d26;
 }
 @media (prefers-color-scheme: light) {
   :root:not([data-theme]) {
@@ -106,6 +115,10 @@
     --fading: #6540b0;
     --steady: #4a5f67;
     --band: rgb(10 29 38 / 0.045);
+    --c1: #8a6d00;
+    --c2: #b02a63;
+    --c3: #3b7a0a;
+    --c4: #0a1d26;
   }
 }
 
@@ -292,15 +305,17 @@ kbd {
 }
 .ribbon .page {
   display: flex;
-  gap: var(--s4);
-  height: 2.5rem; /* fixed, so the late-arriving text never shifts the layout */
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s4);
+  min-height: 2.5rem; /* reserved up front so the late-arriving text never shifts the page */
+  padding-block: var(--s2);
+  align-content: center;
   align-items: center;
-  overflow-x: auto;
-  white-space: nowrap;
-  scrollbar-width: none;
 }
-.ribbon .page > * {
-  flex: none;
+@media (max-width: 640px) {
+  .ribbon .page {
+    min-height: 5.75rem;
+  }
 }
 .ribbon b {
   color: var(--text);
@@ -945,4 +960,129 @@ dialog.palette::backdrop {
   ::view-transition-new(*) {
     animation: none !important;
   }
+}
+
+/* ---------- compare, digest, analogues ---------- */
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  align-items: center;
+  margin-top: var(--s5);
+}
+.picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.picks li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 2.25rem;
+  padding: 0 var(--s1) 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--c);
+}
+.picks a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: var(--step--1);
+}
+.picks button {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+.picks button:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.add select {
+  min-height: 2.25rem;
+  max-width: 100%;
+  padding: 0 var(--s3);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.chartbox canvas.tall {
+  aspect-ratio: 16 / 9;
+  min-height: 18rem;
+}
+.legend span {
+  color: var(--c, var(--muted));
+}
+.legend svg,
+.picks svg {
+  vertical-align: middle;
+  margin-right: 0.35rem;
+}
+.rank {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.rank li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s4);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--line);
+}
+.rank li > .muted {
+  margin-left: auto;
+  font-size: var(--step--1);
+}
+.move {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  margin-left: auto;
+}
+.analogue {
+  display: grid;
+  gap: var(--s2);
+}
+.analogue h3 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--s2);
+  font-size: var(--step-0);
+  font-family: var(--font-ui);
+}
+.analogue h3 span {
+  font-weight: 400;
+  font-size: var(--step--1);
+}
+.analogue canvas {
+  display: block;
+  width: 100%;
+  height: 4rem;
+}
+.analogue p {
+  margin: 0;
+  font-size: var(--step--1);
 }

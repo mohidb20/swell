@@ -1,3 +1,5 @@
+import type { Digest } from '../core/digest.ts';
+import type { Match } from '../core/similar.ts';
 import type { Analysis, Entity, IndexFile, RawSeries } from '../core/types.ts';
 import type { Prediction, Score } from '../core/backtest.ts';
 
@@ -88,6 +90,22 @@ export const backtest = async (onProgress?: (p: number) => void) => {
   return call<BacktestSummary>('backtest').finally(() => onProgress && progressListeners.delete(onProgress));
 };
 export const terrain = async (cats: string[]) => (await load(), call<Terrain>('landscape', cats));
+
+export interface Curve {
+  id: string;
+  name: string;
+  index: (number | null)[];
+  mid: number[];
+  /** Fitted peak as a day index. */
+  t0: number;
+}
+export const curves = async (ids: string[]) => (await load(), call<Curve[]>('curves', ids));
+
+export interface Analogue extends Match {
+  name: string;
+}
+export const similar = async (id: string) => (await load(), call<{ start: string; matches: Analogue[] } | null>('similar', id));
+export const weekly = async () => (await load(), call<Digest>('digest'));
 
 export interface LedgerRecord {
   key: string;

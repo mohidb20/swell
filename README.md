@@ -16,6 +16,12 @@ Live: https://mohidb20.github.io/swell/
 |---|---|
 | ![Ledger with backtest](docs/img/ledger-dark.png) | ![3D landscape](docs/img/landscape-dark.png) |
 
+| Compare, aligned on peaks | Weekly digest |
+|---|---|
+| ![Compare mode, light theme](docs/img/compare-aligned.png) | ![Weekly digest](docs/img/digest-dark.png) |
+
+Similar past trends on a trend page: [detail-sim](docs/img/detail-sim.png). Compare on a phone: [compare-mobile](docs/img/compare-mobile.png).
+
 Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile](docs/img/wave-mobile.png).
 
 ## What it does
@@ -32,34 +38,50 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 - Build-time Open Graph card (PNG) and static HTML per trend.
 - Installable PWA, offline after the first visit.
 
-**Tier 3 (partial)**: localStorage watchlist (a "Watching" filter on the wave). Compare mode, "similar past trends" and the weekly digest are **not built**; the archive they need only has days of depth so far.
+**Tier 3**
+- **Compare** (`/compare/?t=a,b,c,d`): up to four trends on one axis, by calendar date or aligned on each trend's fitted peak, on the raw index or each scaled to its own peak. Identity is carried by dash pattern and an end label as well as colour; the picks live in the URL so a comparison is a link.
+- **Similar past trends** (on every trend page): the stretch of every other stored trend whose last 21 days have the closest shape (size scaled away), with what that trend did in the next 7 days. Only analogues with a known outcome are offered. They are analogies from a small library (63 trends, 60 days), not forecasts, and the page says so.
+- **Weekly digest** (`/digest/`): every trend recomputed as it stood 7 days ago using only the data that existed then, then what changed stage, the biggest risers and fallers, and how last week's "peak in N days" calls turned out, wrong ones included. It is rebuilt by the daily job, so it is a rolling look at the last 7 days rather than a saved weekly issue (`shortcut: no archived weekly issues, add one if the digest should be citable`).
+- **Watchlist**: stored in your browser only; a "Watching" filter appears on the wave.
 
 ## The honest numbers
 
-Backtest on the stored 60 days (741 seven-day forecasts, strictly causal, minimum 28 days of history):
+Backtest on the stored 60 days as of 2026-12-09 (741 seven-day forecasts, strictly causal, minimum 28 days of history; the ledger page recomputes this live, so its numbers will drift as data accrues):
 
 | | Result |
 |---|---|
 | Inside the 80% band | **80%** (the band width was tuned on this same backtest, so this is in-sample) |
 | Error (sMAPE) | 44% |
-| Versus "tomorrow = today" | **âˆ’12%**: the point forecast has *higher* error than assuming no change |
+| Versus "tomorrow = today" | **−12%**: the point forecast has *higher* error than assuming no change |
 
-The model does not beat persistence at a 7-day horizon on this data. I tried blending with the naive forecast; it gained nothing, so the pulse model stays and the UI says so, on the ledger and on each trend page. The live ledger started on 2026-12-09; its first forecasts are scored on 2026-12-16. Until it fills up, the backtest is the only evidence and it is optimistic: trends were picked or detected *because* they were already moving.
+The model does not beat persistence at a 7-day horizon on this data, and the UI says so on the ledger and on each trend page. I tested whether any principled variant fixes that (819 causal forecasts, sMAPE; positive skill = better than persistence):
+
+| Variant | Skill vs persistence |
+|---|---|
+| Pulse model (shipped) | −15% |
+| Blend 25% model / 75% persistence | +1% |
+| Blend 50 / 50 | 0% |
+| "Last value" (no 3-day mean) | +3% |
+| Model only while pre-peak, else persistence | −1% |
+| Model only when confidence is not low | −10% |
+| Model by stage: emerging / rising / peaking / fading / steady | +4% (12 forecasts) / −20% / −20% / −21% / −11% |
+
+Nothing clears noise, so I kept the model rather than ship a 1% blend as "skill". Its value is the peak-date *range* and the honest band, not the point forecast. (The −15% here is on 819 forecasts across all 63 trends; the −12% above was the earlier 57-trend run.) The live ledger started on 2026-12-09; its first forecasts are scored on 2026-12-16. Until it fills up, the backtest is the only evidence and it is optimistic: trends were picked or detected *because* they were already moving.
 
 ## Architecture
 
 ```
 GitHub Action (daily 03:17 UTC)
   scripts/collect.ts   Wikipedia pageviews + HN (Algolia) + Google Trends (unofficial)
-        â”‚               discovery: Wikipedia top views, Trends RSS, HN front page
-        â–¼
+        │               discovery: Wikipedia top views, Trends RSS, HN front page
+        ▼
   data/archive/YYYY-MM-DD.json    full snapshot, committed every day
   public/data/index.json          trend table + source status
   public/data/chunks/<cat>.json   series, loaded per category on demand
   public/data/ledger.json         forecasts logged and scored
-        â–¼
+        ▼
   vite build + scripts/postbuild.ts   static HTML per trend, OG PNGs, sw.js, 404 fallback
-        â–¼
+        ▼
   GitHub Pages
 ```
 
@@ -69,27 +91,28 @@ Browser: a hand-written router with View Transitions; the main thread only draws
 
 ### The model, in short
 - **Attention index**: each source divided by its own frozen typical level, then a weighted mean (Wikipedia 50%, Trends 30%, HN 20%, renormalised when a source is missing).
-- **Stage and forecast**: baseline plus an asymmetric sechÂ² pulse, fitted over a grid of (peak date, rise width, decay width) in O(1) per combination using precomputed half-sums. Every fit statistically indistinguishable from the best gives the peak-date *range* and the forecast envelope. The fitted crest is capped at 3Ã— the observed maximum so a one-day spike cannot read as an early trend.
-- **Window score**: `100 Â· âˆš(growth Â· headroom) Â· (1 âˆ’ 0.4 Â· saturation) Â· trust`, only while the peak is ahead. A heuristic for "how early", not a probability, and not calibrated against anyone's outcomes.
+- **Stage and forecast**: baseline plus an asymmetric sech² pulse, fitted over a grid of (peak date, rise width, decay width) in O(1) per combination using precomputed half-sums. Every fit statistically indistinguishable from the best gives the peak-date *range* and the forecast envelope. The fitted crest is capped at 3× the observed maximum so a one-day spike cannot read as an early trend.
+- **Window score**: `100 · √(growth · headroom) · (1 − 0.4 · saturation) · trust`, only while the peak is ahead. A heuristic for "how early", not a probability, and not calibrated against anyone's outcomes.
 - **Calibration**: the 80% band multiplier was set from the backtest (1.28 gave 72% coverage; 2.2 gives 80%).
 
 ## Performance
 
-Lighthouse (local production build, headless Chrome, default mobile throttling and desktop preset): **100** for performance, accessibility, best practices and SEO on both, CLS 0, mobile LCP 1.5 s. First-load JS is about 12 KB gzipped (budget 150 KB); every route chunk is under 9 KB raw. These are lab numbers for the wave page on localhost, not field data, and only that one page was audited.
+Lighthouse (local production build, headless Chrome, default mobile throttling and the desktop preset) on the wave, compare, digest, trend and ledger pages: **100** for performance, accessibility, best practices and SEO, mobile LCP 1.5 s, TBT 0, CLS 0 (the one exception was the ledger page on desktop at 0.05, fixed afterwards by reordering its sections and not re-measured). axe-core finds **zero** WCAG 2.1 AA and best-practice violations on 8 routes × light/dark × phone/desktop. First-load JS is about 12 KB gzipped (budget 150 KB). These are lab numbers on localhost, not field data. The landscape and about pages were axe-checked but not Lighthouse-audited.
 
 ## Known limits and risks
 
-- **Google Trends has no public API.** The unofficial endpoint returned data once, then began serving HTML to my IP. The collector marks it unavailable and the header shows it. All 57 current trends run on Wikipedia and Hacker News only. It may work from GitHub's runners or may not; check the ribbon.
+- **Google Trends has no public API.** Swell uses an unofficial endpoint. It answers from GitHub's runners (63 of 63 trends on the first run, so production data includes it) but blocks my home IP, so a local `npm run collect` gets Wikipedia and Hacker News only. The collector retries each keyword, stops after four blocked keywords in a row, keeps yesterday's values, and the header shows the real per-source count. It can break at any time; nothing official backs it.
+- **Wikipedia rate-limits shared runner IPs.** The first run got 101 HTTP 429s and 46 of 63 pages. The collector now honours `Retry-After`, uses jittered backoff, fetches at concurrency 2 and retries only the failed pages in three slower rounds (a local rehearsal fetched 69 of 69). Not yet seen on GitHub's runners after the change.
 - **60 days of history** is too short to learn seasonality: Christmas looks like a one-off pulse.
 - **Events cannot be forecast** from a series alone (a launch, a death).
-- Only 57 trends (43 curated, 14 auto-detected). Not covered: TikTok, YouTube, Reddit, news.
+- Only about 60 trends (43 curated plus up to 40 auto-detected, which rotate). Not covered: TikTok, YouTube, Reddit, news.
 - Not financial advice.
 
 ## Run it
 
 ```powershell
 npm install
-npm test            # scoring, forecast, backtest causality, entity resolution
+npm test            # 23 tests: scoring, forecast, backtest causality, entity resolution, similar trends, digest
 npm run collect     # fetch data (about a minute; Wikipedia rate-limits politely)
 npm run dev
 npm run build       # type-check, bundle, generate trend pages, cards and service worker

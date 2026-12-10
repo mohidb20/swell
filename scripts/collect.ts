@@ -49,10 +49,15 @@ async function http(url: string, tries = 5): Promise<Response | null> {
       }
       failures[r.status] = (failures[r.status] ?? 0) + 1;
       if (r.status !== 429 && r.status < 500) return null;
+      const told = Number(r.headers.get('retry-after'));
+      if (told > 0) {
+        await sleep(Math.min(told, 30) * 1000);
+        continue;
+      }
     } catch (err) {
       failures[String(err).slice(0, 40)] = (failures[String(err).slice(0, 40)] ?? 0) + 1;
     }
-    await sleep(1000 * 2 ** i);
+    await sleep(1000 * 2 ** i + Math.random() * 400); // jitter: runners share IPs, so do not retry in lockstep
   }
   return null;
 }
@@ -225,31 +230,46 @@ async function main() {
   };
   const hist = (id: string) => prev.get(id) ?? ({ wiki: new Map(), trends: new Map(), hn: new Map() } as Record<Source, DayMap>);
 
-  await pool(registry, 3, async (e) => {
+  const wikiOk = new Set<string>();
+  const fetchWiki = async (e: Entity) => {
+    const m = await getWiki(e.keys.wiki!, start, end);
+    if (!m) return;
+    wikiOk.add(e.id);
+    if (!m.size) notFound.add(e.id);
+    m.forEach((v, d) => merged.get(e.id)!.wiki.set(d, v));
+  };
+  await pool(registry, 2, async (e) => {
     const rec = hist(e.id);
     merged.set(e.id, rec);
-    if (e.keys.wiki) {
-      const m = await getWiki(e.keys.wiki, start, end);
-      note('wiki', !!m);
-      if (m && !m.size) notFound.add(e.id);
-      m?.forEach((v, d) => rec.wiki.set(d, v));
-    }
+    if (e.keys.wiki) await fetchWiki(e);
     if (e.keys.hn) {
       const m = await getHn(e.keys.hn, start, end);
       note('hn', !!m);
       m?.forEach((v, d) => rec.hn.set(d, v));
     }
   });
-  for (const e of registry) {
-    const rec = merged.get(e.id)!;
-    if (!e.keys.wiki || rec.wiki.size || notFound.has(e.id)) continue;
-    await sleep(2000); // second, slower try for pages that were rate-limited
-    (await getWiki(e.keys.wiki, start, end))?.forEach((v, d) => rec.wiki.set(d, v));
+  // Wikipedia rate-limits shared runner IPs. Retry only the requests that failed, in slower and slower rounds.
+  const wikiTrends = registry.filter((e) => e.keys.wiki);
+  for (const wait of [3000, 8000, 15000]) {
+    const failed = wikiTrends.filter((e) => !wikiOk.has(e.id));
+    if (!failed.length) break;
+    log(`retrying ${failed.length} Wikipedia pages after ${wait / 1000}s`);
+    await sleep(wait);
+    for (const e of failed) {
+      await fetchWiki(e);
+      await sleep(700);
+    }
   }
+  stats.wiki = [wikiOk.size, wikiTrends.length - wikiOk.size];
   let trendsDown = 0;
   for (const e of registry) {
     if (!e.keys.trends || trendsDown >= 4) continue;
-    const m = await getTrends(e.keys.trends, start, end);
+    let m = await getTrends(e.keys.trends, start, end);
+    // Google answers a throttled call with an HTML page; one slow retry usually gets through.
+    for (let again = 1; m === 'blocked' && again <= 2; again++) {
+      await sleep(2500 * again + Math.random() * 1000);
+      m = await getTrends(e.keys.trends, start, end);
+    }
     if (m === 'blocked') {
       trendsDown++; // four blocks in a row = rate-limited: stop and keep yesterday's values
       note('trends', false);

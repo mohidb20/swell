@@ -1,7 +1,10 @@
 /** All heavy math lives here so the main thread only ever draws. */
 import { backtest, score } from '../core/backtest.ts';
 import type { Prediction } from '../core/backtest.ts';
+import { digest } from '../core/digest.ts';
+import type { Digest } from '../core/digest.ts';
 import { analyze } from '../core/lifecycle.ts';
+import { similar } from '../core/similar.ts';
 import type { Analysis, Chunk, ChunkEntity, IndexFile } from '../core/types.ts';
 
 const ctx = self as unknown as {
@@ -133,9 +136,32 @@ function landscape(cats: string[]) {
   return { N, heights, points: pts };
 }
 
+/** Index and forecast per trend, for the compare chart. Unknown IDs are dropped. */
+function curves(ids: string[]) {
+  return ids.flatMap((id) => {
+    const e = entities.find((x) => x.id === id);
+    const a = analyses.get(id);
+    return e && a ? [{ id, name: e.name, index: a.index.map(r3), mid: a.forecast.mid.map(r3), t0: a.fit.t0 }] : [];
+  });
+}
+
+function analogues(id: string) {
+  const a = analyses.get(id);
+  if (!a) return null;
+  const names = new Map(entities.map((e) => [e.id, e.name]));
+  const pool = entities.filter((e) => e.id !== id).map((e) => ({ id: e.id, index: analyses.get(e.id)!.index }));
+  return { start, matches: similar(a.index, pool).map((m) => ({ ...m, name: names.get(m.id)!, before: m.before.map(r3), after: m.after.map(r3) })) };
+}
+
+let weekly: Digest | undefined;
+const week = () => (weekly ??= digest(entities, analyses, n));
+
 const handlers: Record<string, (p: never) => unknown> = {
   init: init as (p: never) => unknown,
   detail: detail as (p: never) => unknown,
+  curves: curves as (p: never) => unknown,
+  similar: analogues as (p: never) => unknown,
+  digest: week,
   backtest: runBacktest,
   landscape: landscape as (p: never) => unknown,
 };

@@ -42,14 +42,14 @@ export default async function view(root: HTMLElement): Promise<View> {
       ${live.n >= 2 ? `<div class="chartbox"><canvas id="live-chart" role="img" aria-label="Live hit rate by target date" style="aspect-ratio:16/6"></canvas></div>` : ''}
       <p class="muted" style="font-size:var(--step--1)">${led.forecasts.length} logged · ${scored.length} scored · ${pending.length} pending · ${led.forecasts.length - scored.length - pending.length} void (source had no data on the target day)</p>
     </section>
+    <section class="section" aria-labelledby="h-rec"><h2 id="h-rec">Latest forecasts</h2>
+      <div class="scroll-x" tabindex="0" role="region" aria-label="Latest forecasts, scrolls sideways"><table class="ltable"><thead><tr><th>Trend</th><th>Made</th><th>For</th><th>Forecast (80% band)</th><th>Actual</th><th>Result</th></tr></thead><tbody>
+      ${[...led.forecasts].reverse().slice(0, 40).map((f) => rowHtml(f, name.get(f.id) ?? f.id)).join('')}</tbody></table></div></section>
     <section class="section" aria-labelledby="h-bt"><h2 id="h-bt">Backtest on the stored history</h2>
       <p class="muted">Computed in your browser by a Web Worker from the ${boot.n} days of stored data. Every forecast below sees <em>only</em> the days up to its origin, then is compared with the value 7 days later.</p>
       <progress id="prog" max="1" value="0" aria-label="Backtest progress"></progress>
       <div id="bt" class="grid"></div>
-    </section>
-    <section class="section" aria-labelledby="h-rec"><h2 id="h-rec">Latest forecasts</h2>
-      <div class="scroll-x"><table class="ltable"><thead><tr><th>Trend</th><th>Made</th><th>For</th><th>Forecast (80% band)</th><th>Actual</th><th>Result</th></tr></thead><tbody>
-      ${[...led.forecasts].reverse().slice(0, 40).map((f) => rowHtml(f, name.get(f.id) ?? f.id)).join('')}</tbody></table></div></section>`;
+    </section>`;
 
   if (live.n >= 2) {
     const byDay = new Map<string, LedgerRecord[]>();

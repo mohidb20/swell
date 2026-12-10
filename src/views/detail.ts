@@ -1,12 +1,14 @@
-import { BASE, detail, ledger, load } from '../app/engine.ts';
+import { BASE, detail, ledger, load, similar } from '../app/engine.ts';
 import { dateAt, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { pulse } from '../core/forecast.ts';
+import { FOLLOW, WINDOW } from '../core/similar.ts';
 import { SOURCES, WEIGHTS } from '../core/types.ts';
 import type { Source } from '../core/types.ts';
 import { toggleWatch, watched } from '../app/watch.ts';
 import { drawChart, drawMini, geometry } from './chart.ts';
 
+const css = (v: string) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const SRC_LABEL: Record<Source, string> = { wiki: 'Wikipedia pageviews', trends: 'Google Trends', hn: 'Hacker News stories' };
 const SRC_UNIT: Record<Source, string> = { wiki: 'views / day', trends: 'relative interest', hn: 'stories / day' };
 const SRC_COLOR: Record<Source, string> = { wiki: '--rising', trends: '--emerging', hn: '--peaking' };
@@ -58,6 +60,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
         ${stageBadge(a.stage)}
         <span class="stat"><span class="big">${row.window}</span><small>Window score, 0-100</small></span>
         <span class="stat"><span style="font-size:var(--step-1)">${peakText(row)}</span><small>Confidence: ${a.confidence} (${confWhy})</small></span>
+        <a class="btn" href="${BASE}compare/?t=${e.id}">Compare</a>
         <button class="btn" id="watch" type="button" aria-pressed="${watched().has(e.id)}">Watch</button>
         <button class="btn" id="share" type="button">Copy link</button>
       </div>
@@ -94,7 +97,12 @@ export default async function view(root: HTMLElement, params: Record<string, str
       </div>
       <p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p>
     </section>
-    <section class="section" aria-labelledby="h-led"><h2 id="h-led">This trend's forecasts in the public ledger</h2><div class="scroll-x" id="led"><p class="muted">Loading…</p></div></section>`;
+    <section class="section" aria-labelledby="h-sim">
+      <h2 id="h-sim">Similar past trends</h2>
+      <p class="muted">Other trends whose last ${WINDOW} days had the closest shape to this one's (shape only, not size), and what they did in the ${FOLLOW} days after. These are analogies from the ${boot.rows.length} trends and ${n} days stored here, not forecasts.</p>
+      <div class="grid c2" id="sim"><p class="muted">Looking…</p></div>
+    </section>
+    <section class="section" aria-labelledby="h-led"><h2 id="h-led">This trend's forecasts in the public ledger</h2><div class="scroll-x" id="led" tabindex="0" role="region" aria-label="This trend's forecasts, scrolls sideways"><p class="muted">Loading…</p></div></section>`;
 
   const canvas = root.querySelector<HTMLCanvasElement>('#chart')!;
   const readout = root.querySelector<HTMLElement>('#readout')!;
@@ -133,9 +141,16 @@ export default async function view(root: HTMLElement, params: Record<string, str
     ev.preventDefault();
     set(Math.max(0, Math.min(days - 1, next)), true);
   });
-  const ro = new ResizeObserver(draw);
+  const analogueDraws: (() => void)[] = [];
+  const ro = new ResizeObserver(() => {
+    draw();
+    analogueDraws.forEach((f) => f());
+  });
   ro.observe(canvas);
-  const onTheme = () => draw();
+  const onTheme = () => {
+    draw();
+    analogueDraws.forEach((f) => f());
+  };
   addEventListener('swell-theme', onTheme);
   draw();
 
@@ -150,6 +165,30 @@ export default async function view(root: HTMLElement, params: Record<string, str
       b.textContent = 'Copied';
       setTimeout(() => (b.textContent = 'Copy link'), 1500);
     }
+  });
+
+  void similar(e.id).then((res) => {
+    const host = root.querySelector<HTMLElement>('#sim');
+    if (!host) return;
+    if (!res?.matches.length) {
+      host.innerHTML = '<p class="muted">This trend has no active wave yet, so there is no shape to match.</p>';
+      return;
+    }
+    host.innerHTML = res.matches
+      .map((m) => {
+        const from = fmtDate(dateAt(res.start, m.end - WINDOW + 1));
+        const to = fmtDate(dateAt(res.start, m.end));
+        const outcome = `Next ${FOLLOW} days: <b>${m.change >= 0 ? '+' : '−'}${Math.round(Math.abs(m.change) * 100)}%</b>`;
+        return `<div class="card analogue"><h3><a href="${BASE}t/${m.id}/">${esc(m.name)}</a><span class="muted">${from} to ${to}</span></h3>
+          <canvas data-ana="${m.id}" role="img" aria-label="${esc(m.name)} from ${from} to ${to}, then ${m.after.length} days after"></canvas>
+          <p>${outcome}<small class="muted"> · shape match ${m.r.toFixed(2)}</small></p></div>`;
+      })
+      .join('');
+    for (const m of res.matches) {
+      const c = host.querySelector<HTMLCanvasElement>(`canvas[data-ana="${m.id}"]`)!;
+      analogueDraws.push(() => drawMini(c, [...m.before, ...m.after], css('--muted'), { from: m.before.length - 1, color: css('--peaking') }));
+    }
+    analogueDraws.forEach((f) => f());
   });
 
   void ledger().then((l) => {

@@ -12,6 +12,8 @@ const routes: [RegExp, string, Loader][] = [
   [/^t\/([^/]+)\/?$/, 'detail', () => import('../views/detail.ts')],
   [/^ledger\/?$/, 'ledger', () => import('../views/ledger.ts')],
   [/^landscape\/?$/, 'landscape', () => import('../views/landscape.ts')],
+  [/^compare\/?$/, 'compare', () => import('../views/compare.ts')],
+  [/^digest\/?$/, 'digest', () => import('../views/digest.ts')],
   [/^about\/?$/, 'about', () => import('../views/about.ts')],
 ];
 
