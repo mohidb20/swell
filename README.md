@@ -27,7 +27,7 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 ## What it does
 
 **Tier 1**
-- Lifecycle wave: every trend as a dot on an asymmetric bell, with window score and days-to-peak as a *range*, never a single date.
+- Lifecycle wave: a density wave of where trends sit in their life (click a stage to filter), the three with the most climb left, and one sortable list. Window score and days-to-peak are shown as a *range*, never a single date. A "since you last looked" line is computed from a snapshot kept in your own browser.
 - Cross-source trend IDs: one entity is looked up as a Wikipedia article, a Hacker News phrase and a Google Trends keyword; new trends are discovered by clustering names from three feeds.
 - Trend detail: interactive chart (hover or arrow keys), history, forecast band, per-source breakdown, share link.
 - Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, dark and light themes.

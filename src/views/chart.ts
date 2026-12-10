@@ -33,7 +33,8 @@ export function geometry(c: HTMLCanvasElement, a: Analysis) {
   const m = { l: 40, r: 14, t: 12, b: 26 };
   const n = a.index.length;
   const days = n + a.forecast.mid.length;
-  const top = nice(Math.max(...a.index.filter((v): v is number => v != null), ...a.forecast.high) * 1.05);
+  // The y-axis follows the data and the central forecast; a wide 80% band is clipped instead of squashing the line.
+  const top = nice(Math.max(...a.index.filter((v): v is number => v != null), ...a.forecast.mid) * 1.35);
   return {
     W,
     H,
@@ -79,6 +80,10 @@ export function drawChart(c: HTMLCanvasElement, model: ChartModel, label: (i: nu
 
   // forecast band
   const f = a.forecast;
+  g.save();
+  g.beginPath();
+  g.rect(G.m.l, G.m.t, G.W - G.m.l - G.m.r, G.H - G.m.t - G.m.b);
+  g.clip();
   g.beginPath();
   g.moveTo(G.x(G.n - 1), G.y(a.index[G.n - 1] ?? f.mid[0]));
   f.high.forEach((v, k) => g.lineTo(G.x(G.n + k), G.y(v)));
@@ -88,6 +93,7 @@ export function drawChart(c: HTMLCanvasElement, model: ChartModel, label: (i: nu
   g.globalAlpha = 0.2;
   g.fill();
   g.globalAlpha = 1;
+  g.restore();
 
   // fitted lifecycle curve
   g.setLineDash([5, 4]);

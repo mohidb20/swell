@@ -95,7 +95,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
             <dt>Source key</dt><dd>${extLink(s, e.keys[s]!)}</dd></dl></div>`;
         }).join('')}
       </div>
-      <p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p>
+      <details class="fold"><summary>How the three sources are matched</summary><p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p></details>
     </section>
     <section class="section" aria-labelledby="h-sim">
       <h2 id="h-sim">Similar past trends</h2>

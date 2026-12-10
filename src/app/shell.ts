@@ -63,13 +63,8 @@ export async function mountShell() {
   });
 
   const boot = await load();
-  const off = Object.values(boot.index.sources).filter((s) => !s.ok).length;
-  const dots = (['wiki', 'trends', 'hn'] as const)
-    .map((s) => {
-      const label = { wiki: 'Wikipedia', trends: 'Google Trends', hn: 'Hacker News' }[s];
-      const ok = boot.index.sources[s].ok;
-      return `<span title="${boot.index.sources[s].note}"><i class="dot${ok ? '' : ' off'}"></i>${label} ${ok ? 'live' : 'unavailable'}</span>`;
-    })
-    .join('');
-  document.getElementById('ribbon')!.innerHTML = `<div class="page"><span><b>${boot.index.mode === 'live' ? 'Real data' : 'Demo data'}</b>, ${boot.rows.length} trends, ${boot.n} days of history</span>${dots}<span>Updated ${ago(boot.index.updated)}</span>${off ? '<a href="' + BASE + 'about/#sources">Why a source can be unavailable</a>' : ''}</div>`;
-}
+  const bad = (['wiki', 'trends', 'hn'] as const).filter((s) => !boot.index.sources[s].ok);
+  const label = { wiki: 'Wikipedia', trends: 'Google Trends', hn: 'Hacker News' };
+  const live = boot.index.mode === 'live';
+  // One calm line when everything works; a source is only named when it is down.
+  document.getElementById('ribbon')!.innerHTML = `<div class="page"><span><i class="dot${bad.length ? ' off' : ''}"></i><b>${live ? 'Live data' : 'Demo data'}</b> · ${boot.rows.length} trends · updated ${ago(boot.index.updated)}</span>${bad.length ? `<a href="${BASE}about/#sources">${bad.map((s) => label[s]).join(' and ')} unavailable today</a>` : ''}</div>`;}

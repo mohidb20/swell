@@ -253,8 +253,12 @@ main {
     flex-wrap: wrap;
     margin-inline: calc(-1 * var(--s3));
   }
+  .nav {
+    gap: 0;
+    justify-content: space-between;
+  }
   .nav a {
-    padding: var(--s3) var(--s2);
+    padding: var(--s3) 0.5rem;
   }
 }
 .nav a {
@@ -314,7 +318,7 @@ kbd {
 }
 @media (max-width: 640px) {
   .ribbon .page {
-    min-height: 5.75rem;
+    min-height: 3.25rem; /* room for one wrapped line, so late text never shifts the page */
   }
 }
 .ribbon b {
@@ -485,111 +489,244 @@ html:not(.ready) .foot {
 .hero h1 {
   font-size: var(--step-4);
 }
+.hero.home {
+  display: block;
+  max-width: none;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(21rem, 38vw, 26rem);
+  margin-bottom: var(--s4);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background:
+    radial-gradient(90% 80% at 80% 115%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 65%),
+    var(--surface);
+}
+.hero.home .copy {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s3);
+  max-width: 36rem;
+  padding: var(--s6) var(--s6) 0;
+}
+.hero.home h1 {
+  font-size: var(--step-3);
+}
 .hero h1 em {
   color: var(--accent);
   font-style: normal;
 }
-/* stage board: four columns of the top trends in each stage */
-.board {
+.lede {
+  max-width: 32ch;
+  font-size: var(--step-1);
+  color: var(--muted);
+}
+.since {
+  max-width: 44ch;
+  padding-left: var(--s3);
+  border-left: 3px solid var(--accent);
+  font-size: var(--step--1);
+}
+.swell {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 0;
+  height: 58%;
+}
+.swell svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.swell .band {
+  cursor: pointer;
+  transition: opacity var(--t-med) var(--ease);
+}
+.swell .band.dim {
+  opacity: 0.25;
+}
+.swell .edge {
+  stroke: var(--c);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.swell .drift {
+  opacity: 0.45;
+  transform-origin: 50% 100%;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translateX(-1.5%) scaleY(0.9);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .swell .band:not(.dim):hover {
+    filter: brightness(1.25);
+  }
+}
+@media (max-width: 640px) {
+  .hero.home .copy {
+    padding: var(--s5) var(--s4) 0;
+  }
+  .swell {
+    height: 48%;
+  }
+}
+/* first paint: the copy rises in once, in reading order */
+@media (prefers-reduced-motion: no-preference) {
+  .hero .copy > * {
+    animation: rise 0.7s var(--ease) backwards;
+    animation-delay: calc(var(--i, 3) * 70ms);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+}
+
+.stages {
+  margin-bottom: var(--s4);
+}
+.stages .chip i {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  background: var(--c, var(--text));
+}
+.stages .chip[aria-pressed='true'] i {
+  background: var(--bg);
+}
+
+.bento {
   display: grid;
   gap: var(--s3);
+  margin-bottom: var(--s2);
   grid-template-columns: 1fr;
 }
-@media (min-width: 600px) {
-  .board {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+@media (min-width: 760px) {
+  .bento {
+    grid-template-columns: 1.3fr 1fr 1fr;
   }
 }
-@media (min-width: 1000px) {
-  .board {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-@media (max-width: 999px) {
-  .col:has(.none) {
-    order: 1; /* an empty stage should not take the first screen */
-  }
-}
-.col {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s2);
-  padding: var(--s3);
+.tile {
+  display: grid;
+  gap: var(--s3);
+  align-content: start;
+  padding: var(--s4);
+  text-decoration: none;
   background: var(--surface);
   border: 1px solid var(--line);
   border-top: 3px solid var(--c);
   border-radius: var(--r2);
+  transition: transform var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
 }
-.col header p {
-  margin: var(--s1) 0 0;
-  font-size: var(--step--1);
+.tile:active {
+  transform: scale(0.985);
 }
-.colhead {
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    transform: translateY(-3px);
+    border-color: var(--c);
+  }
+}
+.tile .tt {
   display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
   align-items: center;
   justify-content: space-between;
+  font-size: var(--step--1);
 }
-.colhead b {
-  font: 400 1.6rem/1 var(--font-display);
-}
-.col ol {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.col li + li {
-  border-top: 1px solid var(--line);
-}
-.col li a {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  column-gap: var(--s3);
-  padding: var(--s2) 0 calc(var(--s2) + 3px);
-  text-decoration: none;
-}
-.col li a::after {
-  content: '';
-  position: absolute;
-  inset: auto auto 0 0;
-  height: 3px;
-  width: calc(var(--v) * 1%);
-  background: var(--c);
-  opacity: 0.8;
-}
-.col li a:hover .bname,
-.col li a:focus-visible .bname {
-  text-decoration: underline;
-}
-.bname {
-  font: 400 1.15rem/1.2 var(--font-display);
+.tile .tn {
+  font: 400 1.6rem/1.1 var(--font-display);
   overflow-wrap: anywhere;
 }
-.bmeta {
-  grid-column: 1;
-  font-size: var(--step--1);
+.tile.lead .tn {
+  font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.6rem);
+}
+.tile .tw {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s2);
+}
+.tile .tw b {
+  font: 400 3rem/1 var(--font-display);
+  color: var(--c);
+}
+.tile.lead .tw b {
+  font-size: 4.5rem;
+}
+.tile .tw small {
   color: var(--muted);
 }
-.bwin {
-  grid-row: 1 / 3;
-  grid-column: 2;
-  align-self: center;
-  font-weight: 600;
+.tile .spark {
+  width: 100%;
+  height: 2.2rem;
+  color: var(--c);
 }
-.col .none {
-  margin: var(--s3) 0;
+@media (max-width: 759px) {
+  .tile {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--s4);
+    row-gap: var(--s1);
+  }
+  .tile .tt {
+    grid-column: 1;
+  }
+  .tile .tn {
+    grid-column: 1;
+    font-size: 1.4rem !important;
+  }
+  .tile .tw {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0;
+  }
+  .tile .tw b,
+  .tile.lead .tw b {
+    font-size: 2.6rem;
+  }
+  .tile .tw small,
+  .tile .spark {
+    display: none;
+  }
 }
-.col .more {
-  align-self: flex-start;
-  margin-top: auto;
-  padding: var(--s1) 0;
-  background: none;
-  border: 0;
-  color: var(--text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
+.catpick {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
   font-size: var(--step--1);
+}
+.catpick select {
+  min-height: 2.25rem;
+  padding: 0 var(--s3);
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r1);
+  font: inherit;
+}
+.fine {
+  margin-top: var(--s3);
+  font-size: var(--step--1);
+}
+.auto {
+  display: none;
+}
+@media (min-width: 760px) {
+  .auto {
+    display: inline;
+  }
 }
 .toolbar {
   display: flex;
@@ -1117,4 +1254,54 @@ dialog.palette::backdrop {
 .analogue p {
   margin: 0;
   font-size: var(--step--1);
+}
+/* ---------- polish: press feedback, hover, scroll-driven reveals ---------- */
+.btn,
+.chip,
+.thead button,
+.catpick select {
+  transition: transform var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+.btn:active,
+.chip:active {
+  transform: scale(0.96);
+}
+@media (hover: hover) and (pointer: fine) {
+  .chip:hover,
+  .btn:hover,
+  .catpick select:hover {
+    border-color: var(--text);
+  }
+  .trow:hover .name b {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+/* content is visible by default; browsers without scroll timelines just skip the entrance */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tile {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+/* ledger: hold the backtest's space while it computes, so nothing below it jumps */
+#bt {
+  min-height: 26rem;
+}
+.fold {
+  margin-top: var(--s3);
+  font-size: var(--step--1);
+}
+.fold summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.fold[open] summary {
+  margin-bottom: var(--s2);
+}
+tr[hidden] {
+  display: none;
 }
