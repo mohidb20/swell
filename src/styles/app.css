@@ -489,110 +489,107 @@ html:not(.ready) .foot {
   color: var(--accent);
   font-style: normal;
 }
-.wave {
-  position: relative;
-  aspect-ratio: 16 / 7;
-  min-height: 15rem;
-  max-width: 100%; /* min-height through the aspect ratio would otherwise widen it past a 320px screen */
-  border: 1px solid var(--line);
-  border-radius: var(--r2);
+/* stage board: four columns of the top trends in each stage */
+.board {
+  display: grid;
+  gap: var(--s3);
+  grid-template-columns: 1fr;
+}
+@media (min-width: 600px) {
+  .board {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .board {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-width: 999px) {
+  .col:has(.none) {
+    order: 1; /* an empty stage should not take the first screen */
+  }
+}
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s3);
   background: var(--surface);
-  overflow: hidden;
-}
-@media (max-width: 640px) {
-  .wave {
-    aspect-ratio: 4 / 3;
-  }
-}
-.wave svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-.wave .band {
-  fill: var(--band);
-}
-.wave .bandlabel {
-  font: 600 10px var(--font-ui);
-  letter-spacing: 0.14em;
-  fill: var(--muted);
-  text-transform: uppercase;
-}
-.wave .crest {
-  fill: none;
-  stroke: var(--text);
-  stroke-width: 1.5;
-  opacity: 0.55;
-}
-.wave .crest.draw {
-  stroke-dasharray: 2400;
-  stroke-dashoffset: 2400;
-  animation: draw 1.4s var(--ease) forwards;
-}
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.wave a .node {
-  fill: var(--c);
-  stroke: var(--bg);
-  stroke-width: 1.5;
-  transition: transform var(--t-fast) var(--ease);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-.wave a:hover .node,
-.wave a:focus-visible .node {
-  transform: scale(1.5);
-}
-.wave a {
-  outline: none;
-}
-.wave a:focus-visible .ring {
-  stroke: var(--accent);
-}
-.wave .ring {
-  fill: none;
-  stroke: transparent;
-  stroke-width: 2;
-}
-.wave .tag {
-  font: 600 11px var(--font-ui);
-  fill: var(--text);
-  paint-order: stroke;
-  stroke: var(--surface);
-  stroke-width: 3px;
-  pointer-events: none;
-}
-.wave.has-hover a:not(:hover):not(:focus-visible) .node {
-  opacity: 0.35;
-}
-.node.enter {
-  animation: settle 0.9s var(--ease) backwards;
-}
-@keyframes settle {
-  from {
-    transform: translateX(var(--from, -40px)) scale(0.2);
-    opacity: 0;
-  }
-}
-.tip {
-  position: absolute;
-  z-index: 3;
-  pointer-events: none;
-  padding: var(--s2) var(--s3);
-  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: var(--r1);
-  font-size: var(--step--1);
-  white-space: nowrap;
-  transform: translate(-50%, calc(-100% - 12px));
+  border-top: 3px solid var(--c);
+  border-radius: var(--r2);
 }
-.tip[hidden] {
-  display: none;
+.col header p {
+  margin: var(--s1) 0 0;
+  font-size: var(--step--1);
+}
+.colhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.colhead b {
+  font: 400 1.6rem/1 var(--font-display);
+}
+.col ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.col li + li {
+  border-top: 1px solid var(--line);
+}
+.col li a {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--s3);
+  padding: var(--s2) 0 calc(var(--s2) + 3px);
+  text-decoration: none;
+}
+.col li a::after {
+  content: '';
+  position: absolute;
+  inset: auto auto 0 0;
+  height: 3px;
+  width: calc(var(--v) * 1%);
+  background: var(--c);
+  opacity: 0.8;
+}
+.col li a:hover .bname,
+.col li a:focus-visible .bname {
+  text-decoration: underline;
+}
+.bname {
+  font: 400 1.15rem/1.2 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.bmeta {
+  grid-column: 1;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+.bwin {
+  grid-row: 1 / 3;
+  grid-column: 2;
+  align-self: center;
+  font-weight: 600;
+}
+.col .none {
+  margin: var(--s3) 0;
+}
+.col .more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: var(--s1) 0;
+  background: none;
+  border: 0;
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  font-size: var(--step--1);
 }
 .toolbar {
   display: flex;
@@ -989,9 +986,6 @@ dialog.palette::backdrop {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-  .wave .crest.draw {
-    stroke-dashoffset: 0;
   }
   ::view-transition-group(*),
   ::view-transition-old(*),
