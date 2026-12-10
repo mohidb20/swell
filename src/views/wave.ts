@@ -1,3 +1,4 @@
+import { placeLabels, swarm } from '../core/swarm.ts';
 import { BASE, load } from '../app/engine.ts';
 import type { Row } from '../app/engine.ts';
 import { esc, peakText, reducedMotion, STAGE_LABEL, stageBadge } from '../app/format.ts';
@@ -11,7 +12,7 @@ const BANDS: { label: string; from: number; to: number }[] = [
   { label: 'Peaking', from: 0.45, to: 0.56 },
   { label: 'Fading', from: 0.56, to: 1 },
 ];
-const ROW_H = 56;
+const ROW_H = 64;
 type SortKey = 'window' | 'name' | 'phase' | 'peak';
 
 const sech2 = (x: number) => 1 / Math.cosh(x) ** 2;
@@ -90,26 +91,16 @@ export default async function view(root: HTMLElement): Promise<View> {
     const px = (phi: number) => PAD.l + phi * (W - PAD.l - PAD.r);
     const py = (phi: number) => base - ch * crest(phi);
     const moving = visible().filter((r) => r.stage !== 'steady');
-    const placed: { x: number; y: number; r: number }[] = [];
-    const nodes = [...moving]
-      .sort((a, b) => a.phase - b.phase)
-      .map((r) => {
-        const radius = 4 + Math.min(5, Math.max(0, Math.log10(Math.max(1, r.level)) * 4));
-        const x = px(r.phase);
-        const y0 = py(r.phase);
-        let y = y0;
-        for (let k = 0; k < 40; k++) {
-          const off = Math.ceil(k / 2) * (radius * 1.7) * (k % 2 ? 1 : -1);
-          const cy = Math.min(base - radius, Math.max(PAD.t - 14, y0 + off));
-          if (placed.every((p) => Math.hypot(p.x - x, p.y - cy) >= p.r + radius + 1.5)) {
-            y = cy;
-            break;
-          }
-        }
-        placed.push({ x, y, r: radius });
-        return { r, x, y, radius };
-      });
-    const top = new Set([...moving].sort((a, b) => b.window - a.window).slice(0, W < 560 ? 3 : 7).map((r) => r.id));
+    const box = { x0: 4, y0: 8, x1: W - 4, y1: base - 2 };
+    const byWindow = [...moving].sort((a, b) => b.window - a.window || b.level - a.level);
+    const scale = W < 560 ? 0.65 : W < 900 ? 0.85 : 1;
+    const radiusOf = (r: Row) => (4 + Math.min(5, Math.max(0, Math.log10(Math.max(1, r.level)) * 4))) * scale;
+    // most room-left first, so the dots people care about sit closest to the curve
+    const spots = swarm(byWindow.map((r) => ({ id: r.id, x: px(r.phase), y: py(r.phase), r: radiusOf(r) })), box);
+    const at = new Map(spots.map((s) => [s.id, s]));
+    const nodes = [...moving].sort((a, b) => a.phase - b.phase).map((r) => ({ r, x: at.get(r.id)!.x, y: at.get(r.id)!.y, radius: at.get(r.id)!.r }));
+    const measure = (s: string) => s.length * 6.4 + 2;
+    const tagged = new Map(placeLabels(spots, byWindow.slice(0, W < 560 ? 6 : 14).map((r) => ({ id: r.id, w: measure(r.name) })), { x0: 4, y0: 4, x1: W - 4, y1: base - 2 }).map((l) => [l.id, l]));
     let curve = '';
     for (let i = 0; i <= 120; i++) curve += `${i ? 'L' : 'M'}${px(i / 120).toFixed(1)} ${py(i / 120).toFixed(1)}`;
     waveEl.querySelector('svg')?.remove();
@@ -123,7 +114,7 @@ export default async function view(root: HTMLElement): Promise<View> {
             ({ r, x, y, radius }, i) => `<a href="${BASE}t/${r.id}/" aria-label="${esc(r.name)}, ${STAGE_LABEL[r.stage]}, window score ${r.window}" data-id="${r.id}" class="s-${r.stage}">
               <circle class="ring" cx="${x}" cy="${y}" r="${radius + 5}"/>
               <circle class="node ${animate ? 'enter' : ''}" cx="${x}" cy="${y}" r="${radius}" style="--from:${PAD.l - x}px;animation-delay:${Math.min(700, i * 14)}ms"/>
-              ${top.has(r.id) ? `<text class="tag" x="${x}" y="${y - radius - 6}" text-anchor="middle">${esc(r.name)}</text>` : ''}
+              ${tagged.has(r.id) ? `<text class="tag" x="${tagged.get(r.id)!.x}" y="${tagged.get(r.id)!.y}" text-anchor="${tagged.get(r.id)!.anchor}">${esc(r.name)}</text>` : ''}
             </a>`,
           )
           .join('')}

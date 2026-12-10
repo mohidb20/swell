@@ -94,7 +94,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   };
 
   const readAt = (x: number) => {
-    const head = aligned ? (x === 0 ? 'At the peak' : `${Math.abs(x)} days ${x > 0 ? 'after' : 'before'} the peak`) : fmtDate(dateAt(boot.start, x));
+    const head = aligned ? (x === 0 ? 'At the peak' : `${Math.abs(x)} ${Math.abs(x) === 1 ? 'day' : 'days'} ${x > 0 ? 'after' : 'before'} the peak`) : fmtDate(dateAt(boot.start, x));
     const vals = (model?.lines ?? []).map((l) => {
       const p = [...l.obs, ...l.fc].find(([px]) => px === x);
       const future = !!p && l.fc.some((q) => q === p);

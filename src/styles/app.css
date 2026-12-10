@@ -250,11 +250,11 @@ main {
   .nav {
     order: 3;
     width: 100%;
-    overflow-x: auto;
+    flex-wrap: wrap;
     margin-inline: calc(-1 * var(--s3));
   }
   .nav a {
-    padding-block: var(--s3);
+    padding: var(--s3) var(--s2);
   }
 }
 .nav a {
@@ -493,6 +493,7 @@ html:not(.ready) .foot {
   position: relative;
   aspect-ratio: 16 / 7;
   min-height: 15rem;
+  max-width: 100%; /* min-height through the aspect ratio would otherwise widen it past a 320px screen */
   border: 1px solid var(--line);
   border-radius: var(--r2);
   background: var(--surface);
@@ -681,6 +682,43 @@ html:not(.ready) .foot {
 .c-peak,
 .c-spark {
   display: none;
+}
+/* Phones: name with its stage underneath, window meter on the right, so nothing is squeezed off the card. */
+@media (max-width: 759px) {
+  .thead {
+    grid-template-columns: auto auto 1fr;
+    gap: var(--s4);
+  }
+  .thead button:last-of-type {
+    justify-self: end;
+  }
+  .trow {
+    grid-template-columns: minmax(0, 1fr) 4.75rem;
+    grid-template-areas: 'name meter' 'stage meter';
+    row-gap: 2px;
+    align-content: center;
+  }
+  .trow .name {
+    grid-area: name;
+  }
+  .trow .name b {
+    font-size: 1.15rem;
+    white-space: normal;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .trow .name small {
+    display: none;
+  }
+  .trow .stage {
+    grid-area: stage;
+    white-space: nowrap;
+  }
+  .trow .meter {
+    grid-area: meter;
+    min-width: 0;
+  }
 }
 @media (min-width: 760px) {
   .thead,

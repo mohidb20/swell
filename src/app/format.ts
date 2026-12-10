@@ -31,9 +31,10 @@ export const stageBadge = (s: Stage) => `<span class="stage s-${s}">${glyph(s)}$
 export function peakText(r: { stage: Stage; daysToPeak: { mid: number; low: number; high: number } | null; daysSincePeak: number | null }): string {
   if (r.daysToPeak) {
     const { mid, low, high } = r.daysToPeak;
-    return low === high ? `~${mid} days to peak` : `${mid} days to peak (${low}-${high})`;
+    const unit = mid === 1 ? 'day' : 'days';
+    return low === high ? `~${mid} ${unit} to peak` : `${mid} ${unit} to peak (${low}-${high})`;
   }
-  if (r.daysSincePeak != null) return r.daysSincePeak === 0 ? 'Peaking today' : `Peaked ${r.daysSincePeak} days ago`;
+  if (r.daysSincePeak != null) return r.daysSincePeak === 0 ? 'Peaking today' : `Peaked ${r.daysSincePeak === 1 ? 'yesterday' : `${r.daysSincePeak} days ago`}`;
   return 'No active wave';
 }
 
