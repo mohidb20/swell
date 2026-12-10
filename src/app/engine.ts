@@ -105,6 +105,7 @@ export interface Analogue extends Match {
   name: string;
 }
 export const similar = async (id: string) => (await load(), call<{ start: string; matches: Analogue[] } | null>('similar', id));
+export const analyzeSeries = (name: string, series: number[], scale: number) => call<Analysis>('adhoc', { name, series, scale });
 export const weekly = async () => (await load(), call<Digest>('digest'));
 
 export interface LedgerRecord {

@@ -105,6 +105,7 @@ function page(path: string, title: string, desc: string, image: string) {
 }
 page('', 'Swell: where every trend sits on its wave', DESC, 'home');
 page('ledger/', 'Forecast ledger · Swell', 'Every Swell forecast, scored in public against what actually happened, including the misses.', 'home');
+page('explore/', 'Search any topic · Swell', 'Look up any Wikipedia topic: how it is trending now, where it sits on the lifecycle wave, and its pageview history since 2015.', 'home');
 page('compare/', 'Compare trends · Swell', 'Put up to four trends on one axis, by date or aligned on each trend\u2019s peak.', 'home');
 page('digest/', 'Weekly digest · Swell', 'What moved on the lifecycle wave in the last seven days, and how last week\u2019s calls turned out.', 'home');
 page('landscape/', 'Trend landscape · Swell', 'All tracked trends as terrain: category, lifecycle phase and attention.', 'home');
@@ -117,7 +118,7 @@ copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
 
 // ---- crawlers ----
 const lastmod = index.updated.slice(0, 10);
-const urls = ['', 'compare/', 'digest/', 'ledger/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
+const urls = ['', 'explore/', 'compare/', 'digest/', 'ledger/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
@@ -131,7 +132,7 @@ const files: string[] = [];
     } else if (/\.(js|css|woff2|json|svg|png|webmanifest)$/.test(f) && f !== 'sw.js') files.push(relative(DIST, p).replaceAll('\\', '/'));
   }
 })(DIST);
-const shellFiles = ['', 'ledger/', 'compare/', 'digest/', 'landscape/', 'about/'];
+const shellFiles = ['', 'explore/', 'ledger/', 'compare/', 'digest/', 'landscape/', 'about/'];
 const version = createHash('sha1').update(files.map((f) => f + statSync(join(DIST, f)).size).join()).digest('hex').slice(0, 10);
 put(
   'sw.js',

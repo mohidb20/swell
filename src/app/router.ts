@@ -10,6 +10,7 @@ type Loader = () => Promise<{ default: (root: HTMLElement, params: Record<string
 const routes: [RegExp, string, Loader][] = [
   [/^$/, 'wave', () => import('../views/wave.ts')],
   [/^t\/([^/]+)\/?$/, 'detail', () => import('../views/detail.ts')],
+  [/^explore\/?$/, 'explore', () => import('../views/explore.ts')],
   [/^ledger\/?$/, 'ledger', () => import('../views/ledger.ts')],
   [/^landscape\/?$/, 'landscape', () => import('../views/landscape.ts')],
   [/^compare\/?$/, 'compare', () => import('../views/compare.ts')],

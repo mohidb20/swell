@@ -2,6 +2,7 @@ import { BASE, load } from '../app/engine.ts';
 import type { Row } from '../app/engine.ts';
 import { esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
+import { go } from '../app/router.ts';
 import { watched } from '../app/watch.ts';
 import { since, snapshot } from '../core/since.ts';
 import type { Seen } from '../core/since.ts';
@@ -74,6 +75,11 @@ export default async function view(root: HTMLElement): Promise<View> {
         <p class="eyebrow" style="--i:0">Trend lifecycle</p>
         <h1 style="--i:1">Every trend rides a <em>wave</em>.</h1>
         <p class="lede" style="--i:2">Where each trend is in its life, and how much of the climb is left.</p>
+        <form class="sbox" role="search" id="hsearch" style="--i:3">
+          <label class="sr" for="hq">Search any topic</label>
+          <input id="hq" type="search" placeholder="Search any topic, e.g. Taylor Swift" autocomplete="off" spellcheck="false" />
+          <button class="btn" type="submit">Search</button>
+        </form>
         <p class="since" id="since" hidden></p>
       </div>
       <div class="swell" id="swell"></div>
@@ -216,6 +222,12 @@ export default async function view(root: HTMLElement): Promise<View> {
     sort = b.dataset.sort as SortKey;
     root.querySelectorAll('.thead button').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
     refresh();
+  });
+
+  root.querySelector('#hsearch')!.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = root.querySelector<HTMLInputElement>('#hq')!.value.trim();
+    void go(`${BASE}explore/${v ? `?q=${encodeURIComponent(v)}` : ''}`);
   });
 
   refresh();

@@ -154,6 +154,13 @@ function analogues(id: string) {
   return { start, matches: similar(a.index, pool).map((m) => ({ ...m, name: names.get(m.id)!, before: m.before.map(r3), after: m.after.map(r3) })) };
 }
 
+/** Any topic, not just tracked ones: the same lifecycle model over a series the page fetched itself. */
+function adhoc({ name, series, scale }: { name: string; series: number[]; scale: number }) {
+  const e: ChunkEntity = { id: 'adhoc', name, category: '', origin: 'detected', firstSeen: '', keys: { wiki: name }, scale: { wiki: scale }, series: { wiki: series } };
+  const a = analyze(e, series.length);
+  return { ...a, index: a.index.map(r3) };
+}
+
 let weekly: Digest | undefined;
 const week = () => (weekly ??= digest(entities, analyses, n));
 
@@ -162,6 +169,7 @@ const handlers: Record<string, (p: never) => unknown> = {
   detail: detail as (p: never) => unknown,
   curves: curves as (p: never) => unknown,
   similar: analogues as (p: never) => unknown,
+  adhoc: adhoc as (p: never) => unknown,
   digest: week,
   backtest: runBacktest,
   landscape: landscape as (p: never) => unknown,

@@ -37,6 +37,7 @@ export async function create() {
 
   const pages: Item[] = [
     ['Wave', '', 'g w'],
+    ['Search any topic', 'explore/', 'g e'],
     ['Compare trends', 'compare/', 'g c'],
     ['Weekly digest', 'digest/', 'g d'],
     ['Landscape', 'landscape/', 'g s'],
@@ -75,6 +76,7 @@ export async function create() {
       .sort((a, b) => a.s - b.s)
       .slice(0, 40)
       .map((x) => x.it);
+    if (q.length >= 2) shown.push({ label: `Search all of Wikipedia for “${q}”`, hint: 'any topic', run: () => void go(`${BASE}explore/?q=${encodeURIComponent(q)}`) });
     sel = 0;
     draw();
   };

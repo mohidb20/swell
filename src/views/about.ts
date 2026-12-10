@@ -38,11 +38,14 @@ export default async function view(root: HTMLElement): Promise<View> {
     <h2 id="tools">Compare, similar trends, digest</h2>
     <p><b>Compare</b> puts up to four trends on one axis, by calendar date or lined up on each trend's fitted peak, with the picks kept in the page address so a comparison is a link. <b>Similar past trends</b> (on each trend page) take the last ${21} days of a trend, scale away its size, and find the closest-shaped stretch in every other stored trend, with what that trend did in the next 7 days. They are analogies from a small library of ${boot.rows.length} trends and ${boot.n} days, not forecasts. The <b>digest</b> recomputes the state of every trend as it stood 7 days ago, using only the data available then, and lists what changed, the biggest movers, and how last week's "peak in N days" calls turned out, including the wrong ones. Your <b>watchlist</b> never leaves your browser.</p>
 
+    <h2 id="search">Search any topic</h2>
+    <p>The <a href="${BASE}explore/">search page</a> is not limited to the ${boot.rows.length} stored trends. It asks Wikipedia and the Wikimedia pageviews API directly from your browser for any English article, gets every day of its views since July 2015, and runs the same lifecycle model in a worker on the last 90 days. It uses Wikipedia only, because Google Trends and Hacker News have no API a browser can read, so a lookup is a one-source view with no forecast ledger behind it. Tracked trends keep the full three-source view. History can be downloaded as CSV.</p>
+
     <h2 id="keys">Keyboard</h2>
-    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, compare, digest, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
+    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>e</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, search, compare, digest, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
 
     <h2 id="privacy">Privacy</h2>
-    <p>No cookies, no analytics, no third-party requests at runtime. The only things stored in your browser are your theme choice, your watchlist and the offline cache.</p>
+    <p>No cookies and no analytics. Browsing the stored trends makes no third-party requests. Searching sends what you type to Wikipedia (en.wikipedia.org and wikimedia.org), as any Wikipedia search would. The only things stored in your browser are your theme choice, your watchlist, a snapshot of trend stages for the &ldquo;since you last looked&rdquo; line, and the offline cache.</p>
   </article>`;
   return { title: 'How Swell works · Swell' };
 }
