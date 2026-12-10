@@ -6,6 +6,14 @@ Free to run: a daily GitHub Action collects public data, commits JSON snapshots 
 
 Live: https://mohidb20.github.io/swell/
 
+> **Status: the daily job is not switched on yet.** The workflow is written and tested locally but sits in [`ci/site.yml`](ci/site.yml) because the token used for the first push had no `workflow` scope, so GitHub refused it under `.github/workflows/`. Until it is moved, the site is the static build from 2026-12-10 (served from the `gh-pages` branch), no new data is collected, and the forecast ledger will not be scored. To switch it on:
+>
+> ```powershell
+> gh auth refresh -h github.com -s workflow
+> git mv ci/site.yml .github/workflows/site.yml; git commit -m "Enable daily job"; git push
+> ```
+> then in the repo's Settings → Pages set Source to "GitHub Actions" and run the workflow once from the Actions tab.
+
 | Wave | Trend detail |
 |---|---|
 | ![Wave view, dark](docs/img/wave-dark.png) | ![Trend detail with forecast band](docs/img/detail-dark.png) |
