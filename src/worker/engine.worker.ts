@@ -129,8 +129,9 @@ function landscape(cats: string[]) {
       const gx = (i / (N - 1)) * 2 - 1;
       const gz = (j / (N - 1)) * 2 - 1;
       let h = 0;
-      for (const p of pts) h += p.h * Math.exp(-(((gx - p.x) ** 2 + (gz - p.z) ** 2) / 0.012));
-      heights[j * N + i] = Math.min(h, 1.4);
+      // tallest hill wins: summing 20 trends that share a stage would stack them into a flat-topped tower
+      for (const p of pts) h = Math.max(h, p.h * Math.exp(-(((gx - p.x) ** 2 + (gz - p.z) ** 2) / 0.012)));
+      heights[j * N + i] = h;
     }
   }
   return { N, heights, points: pts };
