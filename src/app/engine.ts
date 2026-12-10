@@ -1,0 +1,109 @@
+import type { Analysis, Entity, IndexFile, RawSeries } from '../core/types.ts';
+import type { Prediction, Score } from '../core/backtest.ts';
+
+export interface Row {
+  id: string;
+  name: string;
+  category: string;
+  origin: Entity['origin'];
+  stage: Analysis['stage'];
+  phase: number;
+  window: number;
+  daysToPeak: Analysis['daysToPeak'];
+  daysSincePeak: number | null;
+  confidence: Analysis['confidence'];
+  level: number;
+  growth: number;
+  spark: (number | null)[];
+}
+
+export interface Boot {
+  index: IndexFile;
+  start: string;
+  n: number;
+  rows: Row[];
+}
+
+export interface Detail {
+  entity: Entity;
+  series: RawSeries;
+  start: string;
+  n: number;
+  analysis: Analysis;
+  backtest: { score: Score; predictions: Prediction[] };
+}
+
+export interface BacktestSummary {
+  start: string;
+  n: number;
+  overall: Score;
+  timeline: ({ origin: number } & Score)[];
+  trends: number;
+  splits: { curated: Score; detected: Score };
+}
+
+export interface Terrain {
+  N: number;
+  heights: Float32Array;
+  points: { id: string; name: string; stage: Analysis['stage']; x: number; z: number; h: number; m: number }[];
+}
+
+export const BASE = import.meta.env.BASE_URL;
+
+let worker: Worker | undefined;
+let seq = 0;
+const pending = new Map<number, { ok: (v: never) => void; fail: (e: Error) => void }>();
+const progressListeners = new Set<(p: number) => void>();
+
+function boot(): Worker {
+  if (!worker) {
+    worker = new Worker(new URL('../worker/engine.worker.ts', import.meta.url), { type: 'module' });
+    worker.onmessage = (ev: MessageEvent) => {
+      if (typeof ev.data.progress === 'number') return progressListeners.forEach((f) => f(ev.data.progress));
+      const p = pending.get(ev.data.id);
+      if (!p) return;
+      pending.delete(ev.data.id);
+      if (ev.data.error) p.fail(new Error(ev.data.error));
+      else p.ok(ev.data.result as never);
+    };
+  }
+  return worker;
+}
+
+function call<T>(type: string, payload?: unknown): Promise<T> {
+  return new Promise((ok, fail) => {
+    const id = ++seq;
+    pending.set(id, { ok: ok as (v: never) => void, fail });
+    boot().postMessage({ id, type, payload });
+  });
+}
+
+let booted: Promise<Boot> | undefined;
+export const load = () => (booted ??= call<Boot>('init', BASE));
+// Everything but init needs the worker's loaded state, so each call waits for it.
+export const detail = async (id: string) => (await load(), call<Detail | null>('detail', id));
+export const backtest = async (onProgress?: (p: number) => void) => {
+  await load();
+  if (onProgress) progressListeners.add(onProgress);
+  return call<BacktestSummary>('backtest').finally(() => onProgress && progressListeners.delete(onProgress));
+};
+export const terrain = async (cats: string[]) => (await load(), call<Terrain>('landscape', cats));
+
+export interface LedgerRecord {
+  key: string;
+  id: string;
+  madeAt: string;
+  origin: string;
+  target: string;
+  stage: string;
+  mid: number;
+  low: number;
+  high: number;
+  naive: number;
+  status: 'pending' | 'scored' | 'void';
+  actual?: number;
+  scoredAt?: string;
+}
+
+export const ledger = async (): Promise<{ horizon: number; forecasts: LedgerRecord[] }> =>
+  (await fetch(`${BASE}data/ledger.json`)).json();

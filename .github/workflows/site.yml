@@ -1,0 +1,53 @@
+name: collect, build, deploy
+
+on:
+  schedule:
+    - cron: '17 3 * * *' # daily, 03:17 UTC: Wikipedia has finished publishing the previous day
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+      # Scheduled and manual runs collect new data and commit it back; plain pushes only redeploy.
+      - name: Collect data
+        if: github.event_name != 'push'
+        run: npm run collect
+      - name: Archive data in the repository
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "swell-bot"
+          git config user.email "swell-bot@users.noreply.github.com"
+          git add data public/data
+          git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
+          git push
+
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,385 @@
+/**
+ * Daily collector. Run by .github/workflows/collect.yml; safe to run locally.
+ *   1. discover new trends (Wikipedia top views, Google Trends RSS, HN front page)
+ *   2. fetch 60 days of each source per trend, merge into the stored history
+ *   3. archive today's analysis, score matured forecasts, log new ones
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { analyze, composite, medianScale } from '../src/core/lifecycle.ts';
+import { mentions, sameEntity, slug } from '../src/core/resolve.ts';
+import { SOURCES } from '../src/core/types.ts';
+import type { Chunk, ChunkEntity, Entity, IndexFile, RawSeries, Source } from '../src/core/types.ts';
+import { CATEGORIES, FILTER, SEED } from './seed.ts';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const PUB = join(ROOT, 'public', 'data');
+const REGISTRY = join(ROOT, 'data', 'registry.json');
+const ARCHIVE = join(ROOT, 'data', 'archive');
+const HISTORY = 60;
+const KEEP = 120;
+const HORIZON = 7;
+const MAX_DETECTED = 40;
+const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
+const trendsApi = createRequire(import.meta.url)('google-trends-api');
+
+type DayMap = Map<string, number>;
+const log = (...a: unknown[]) => console.log('[collect]', ...a);
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const addDays = (s: string, k: number) => iso(new Date(Date.parse(s) + k * 864e5));
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
+const compact = (s: string) => s.replaceAll('-', '');
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const missing = new Set<string>();
+const failures: Record<string, number> = {};
+
+/** null = gave up. A 404 is remembered in `missing` so only truly absent pages are ever dropped. */
+async function http(url: string, tries = 5): Promise<Response | null> {
+  for (let i = 0; i < tries; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json, text/xml' } });
+      if (r.ok) return r;
+      if (r.status === 404) {
+        missing.add(url);
+        return null;
+      }
+      failures[r.status] = (failures[r.status] ?? 0) + 1;
+      if (r.status !== 429 && r.status < 500) return null;
+    } catch (err) {
+      failures[String(err).slice(0, 40)] = (failures[String(err).slice(0, 40)] ?? 0) + 1;
+    }
+    await sleep(1000 * 2 ** i);
+  }
+  return null;
+}
+
+async function getWiki(title: string, start: string, end: string): Promise<DayMap | null> {
+  const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(title)}/daily/${compact(start)}00/${compact(end)}00`;
+  const r = await http(url);
+  if (!r) return missing.has(url) ? new Map() : null;
+  const j = (await r.json()) as { items: { timestamp: string; views: number }[] };
+  const m: DayMap = new Map();
+  for (const it of j.items) m.set(`${it.timestamp.slice(0, 4)}-${it.timestamp.slice(4, 6)}-${it.timestamp.slice(6, 8)}`, it.views);
+  return m;
+}
+
+/** Stories per day mentioning the query. Algolia caps results, so days older than the cap are left unknown. */
+async function getHn(query: string, start: string, end: string): Promise<DayMap | null> {
+  const counts: DayMap = new Map();
+  let oldest = end;
+  for (let page = 0; page < 3; page++) {
+    const q = new URLSearchParams({
+      query,
+      tags: 'story',
+      numericFilters: `created_at_i>=${Date.parse(start) / 1000},created_at_i<${Date.parse(end) / 1000 + 86400}`,
+      hitsPerPage: '1000',
+      page: String(page),
+    });
+    const r = await http(`https://hn.algolia.com/api/v1/search_by_date?${q}`);
+    if (!r) return page === 0 ? null : counts;
+    const j = (await r.json()) as { hits: { created_at: string }[]; nbPages: number };
+    for (const h of j.hits) {
+      const d = h.created_at.slice(0, 10);
+      counts.set(d, (counts.get(d) ?? 0) + 1);
+      if (d < oldest) oldest = d;
+    }
+    if (page + 1 >= j.nbPages) {
+      oldest = start;
+      break;
+    }
+  }
+  const out: DayMap = new Map();
+  for (let d = oldest; d <= end; d = addDays(d, 1)) out.set(d, counts.get(d) ?? 0);
+  return out;
+}
+
+/** Google Trends is relative (0-100 within the window). Re-express against the window median so runs stay comparable. */
+async function getTrends(keyword: string, start: string, end: string): Promise<DayMap | null | 'blocked'> {
+  try {
+    const raw = await trendsApi.interestOverTime({
+      keyword,
+      startTime: new Date(`${start}T00:00:00Z`),
+      endTime: new Date(`${addDays(end, 1)}T00:00:00Z`),
+      granularTimeResolution: true,
+    });
+    const rows = (JSON.parse(raw).default.timelineData as { time: string; value: number[]; isPartial?: boolean }[])
+      .filter((r) => !r.isPartial)
+      .map((r) => [iso(new Date(Number(r.time) * 1000)), r.value[0]] as const)
+      .filter(([d]) => d >= start && d <= end);
+    if (rows.length < 20 || rows.every(([, v]) => v === 0)) return null;
+    const scale = medianScale(rows.map(([, v]) => v));
+    return new Map(rows.map(([d, v]) => [d, Math.round((50 * v * 100) / scale) / 100]));
+  } catch {
+    return 'blocked';
+  }
+}
+
+async function pool<T, R>(items: T[], size: number, fn: (x: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let i = 0;
+  await Promise.all(
+    Array.from({ length: size }, async () => {
+      while (i < items.length) {
+        const k = i++;
+        out[k] = await fn(items[k]);
+      }
+    }),
+  );
+  return out;
+}
+
+const readJson = <T>(p: string, fallback: T): T => (existsSync(p) ? (JSON.parse(readFileSync(p, 'utf8')) as T) : fallback);
+const writeJson = (p: string, v: unknown) => {
+  mkdirSync(dirname(p), { recursive: true });
+  writeFileSync(p, JSON.stringify(v) + '\n');
+};
+
+// ---------- discovery ----------
+
+async function discover(end: string, known: Entity[], limit: number): Promise<Entity[]> {
+  const [d, m, y] = [end.slice(8), end.slice(5, 7), end.slice(0, 4)];
+  const top = await http(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${y}/${m}/${d}`);
+  if (!top) return [];
+  const wikiTop = ((await top.json()) as { items: { articles: { article: string }[] }[] }).items[0].articles
+    .map((a) => a.article)
+    .filter((t) => !FILTER.test(t) && !t.includes(':'))
+    .slice(0, 60);
+
+  const rss = await http('https://trends.google.com/trending/rss?geo=US');
+  const trendNames = rss ? [...(await rss.text()).matchAll(/<title>([^<]+)<\/title>/g)].map((x) => x[1]).slice(1) : [];
+  const hn = await http('https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=60');
+  const hnTitles = hn ? ((await hn.json()) as { hits: { title: string }[] }).hits.map((h) => h.title) : [];
+
+  const fresh = wikiTop
+    .map((title, rank) => {
+      const name = title.replaceAll('_', ' ');
+      const via = [
+        trendNames.some((t) => sameEntity(t, name)) && 'trends',
+        hnTitles.some((t) => mentions(t, name)) && 'hn',
+      ].filter(Boolean) as string[];
+      return { title, name, rank, via };
+    })
+    .filter((c) => !known.some((e) => sameEntity(e.name, c.name) || e.keys.wiki === c.title))
+    .sort((a, b) => b.via.length - a.via.length || a.rank - b.rank)
+    .slice(0, limit);
+
+  return fresh.map((c) => {
+    const plain = c.name.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    return {
+      id: slug(c.name),
+      name: plain,
+      category: 'detected',
+      origin: 'detected' as const,
+      firstSeen: end,
+      keys: { wiki: c.title, hn: plain.includes(' ') ? `"${plain}"` : plain, trends: plain },
+      scale: {},
+    };
+  });
+}
+
+// ---------- main ----------
+
+async function main() {
+  const end = addDays(iso(new Date()), -1);
+  const start = addDays(end, -(HISTORY - 1));
+  log('window', start, '→', end);
+
+  let registry = readJson<Entity[]>(REGISTRY, []);
+  if (!registry.length) {
+    registry = SEED.map(([name, category, keys]) => ({
+      id: slug(name),
+      name,
+      category,
+      origin: 'curated' as const,
+      firstSeen: end,
+      keys,
+      scale: {},
+    }));
+    log('seeded registry with', registry.length, 'curated trends');
+  }
+  const fresh = await discover(end, registry, registry.some((e) => e.origin === 'detected') ? 6 : 14);
+  log('discovered', fresh.map((e) => e.name).join(', ') || 'nothing new');
+  registry.push(...fresh);
+
+  // previous history, by entity and source
+  const prev = new Map<string, Record<Source, DayMap>>();
+  for (const c of CATEGORIES) {
+    const chunk = readJson<Chunk | null>(join(PUB, 'chunks', `${c.id}.json`), null);
+    for (const e of chunk?.entities ?? []) {
+      const rec = { wiki: new Map(), trends: new Map(), hn: new Map() } as Record<Source, DayMap>;
+      for (const s of SOURCES) e.series[s]?.forEach((v, i) => v != null && rec[s].set(addDays(chunk!.start, i), v));
+      prev.set(e.id, rec);
+    }
+  }
+
+  // fetch fresh windows
+  const stats = { wiki: [0, 0], hn: [0, 0], trends: [0, 0] } as Record<Source, [number, number]>;
+  const merged = new Map<string, Record<Source, DayMap>>();
+  const notFound = new Set<string>();
+  const note = (s: Source, ok: boolean) => {
+    stats[s][ok ? 0 : 1]++;
+  };
+  const hist = (id: string) => prev.get(id) ?? ({ wiki: new Map(), trends: new Map(), hn: new Map() } as Record<Source, DayMap>);
+
+  await pool(registry, 3, async (e) => {
+    const rec = hist(e.id);
+    merged.set(e.id, rec);
+    if (e.keys.wiki) {
+      const m = await getWiki(e.keys.wiki, start, end);
+      note('wiki', !!m);
+      if (m && !m.size) notFound.add(e.id);
+      m?.forEach((v, d) => rec.wiki.set(d, v));
+    }
+    if (e.keys.hn) {
+      const m = await getHn(e.keys.hn, start, end);
+      note('hn', !!m);
+      m?.forEach((v, d) => rec.hn.set(d, v));
+    }
+  });
+  for (const e of registry) {
+    const rec = merged.get(e.id)!;
+    if (!e.keys.wiki || rec.wiki.size || notFound.has(e.id)) continue;
+    await sleep(2000); // second, slower try for pages that were rate-limited
+    (await getWiki(e.keys.wiki, start, end))?.forEach((v, d) => rec.wiki.set(d, v));
+  }
+  let trendsDown = 0;
+  for (const e of registry) {
+    if (!e.keys.trends || trendsDown >= 4) continue;
+    const m = await getTrends(e.keys.trends, start, end);
+    if (m === 'blocked') {
+      trendsDown++; // four blocks in a row = rate-limited: stop and keep yesterday's values
+      note('trends', false);
+    } else {
+      trendsDown = 0;
+      note('trends', !!m);
+      m?.forEach((v, d) => merged.get(e.id)!.trends.set(d, v));
+    }
+    await sleep(900);
+  }
+
+  // drop curated entities whose Wikipedia page cannot be found; freeze scales for new ones
+  const keep: Entity[] = [];
+  for (const e of registry) {
+    const rec = merged.get(e.id)!;
+    if (notFound.has(e.id) && !prev.has(e.id)) {
+      log('dropping (Wikipedia page not found)', e.name);
+      continue;
+    }
+    const window = (m: DayMap) => [...m].filter(([d]) => d >= start).map(([, v]) => v);
+    for (const s of SOURCES) {
+      if (!e.scale[s] && rec[s].size) e.scale[s] = s === 'trends' ? 50 : medianScale(window(rec[s]));
+    }
+    keep.push(e);
+  }
+  // cap detected trends: oldest leave first
+  const detected = keep.filter((e) => e.origin === 'detected').sort((a, b) => a.firstSeen.localeCompare(b.firstSeen));
+  const evict = new Set(detected.slice(0, Math.max(0, detected.length - MAX_DETECTED)).map((e) => e.id));
+  registry = keep.filter((e) => !evict.has(e.id));
+  writeJson(REGISTRY, registry);
+
+  // serialise chunks on a shared daily grid
+  let first = end;
+  for (const e of registry) for (const s of SOURCES) for (const d of merged.get(e.id)![s].keys()) if (d < first) first = d;
+  const gridStart = first < addDays(end, -(KEEP - 1)) ? addDays(end, -(KEEP - 1)) : first;
+  const n = daysBetween(gridStart, end) + 1;
+  const chunks = new Map<string, ChunkEntity[]>();
+  for (const e of registry) {
+    const rec = merged.get(e.id)!;
+    const series: RawSeries = {};
+    for (const s of SOURCES) {
+      if (!rec[s].size) continue;
+      series[s] = Array.from({ length: n }, (_, i) => rec[s].get(addDays(gridStart, i)) ?? null);
+    }
+    if (!series.wiki) continue; // transient fetch failure on a new trend: retried next run
+    chunks.set(e.category, [...(chunks.get(e.category) ?? []), { ...e, series }]);
+  }
+  for (const c of CATEGORIES) {
+    const entities = chunks.get(c.id) ?? [];
+    writeJson(join(PUB, 'chunks', `${c.id}.json`), { category: c.id, start: gridStart, n, entities } satisfies Chunk);
+  }
+
+  // archive + ledger
+  const all = [...chunks.values()].flat();
+  const analyses = all.map((e) => analyze(e, n));
+  writeJson(join(ARCHIVE, `${end}.json`), {
+    date: end,
+    entities: analyses.map((a) => ({
+      id: a.id,
+      stage: a.stage,
+      phase: +a.phase.toFixed(3),
+      window: a.window,
+      level: +a.level.toFixed(3),
+      daysToPeak: a.daysToPeak?.mid ?? null,
+    })),
+  });
+
+  type Rec = {
+    key: string;
+    id: string;
+    madeAt: string;
+    origin: string;
+    target: string;
+    stage: string;
+    mid: number;
+    low: number;
+    high: number;
+    naive: number;
+    status: 'pending' | 'scored' | 'void';
+    actual?: number;
+    scoredAt?: string;
+  };
+  const ledger = readJson<{ horizon: number; forecasts: Rec[] }>(join(PUB, 'ledger.json'), { horizon: HORIZON, forecasts: [] });
+  const byId = new Map(all.map((e) => [e.id, composite(e, n)]));
+  for (const f of ledger.forecasts) {
+    if (f.status !== 'pending' || f.target > end) continue;
+    const idx = byId.get(f.id);
+    const actual = idx?.[daysBetween(gridStart, f.target)];
+    if (actual != null) Object.assign(f, { status: 'scored', actual: +actual.toFixed(4), scoredAt: new Date().toISOString() });
+    else if (daysBetween(f.target, end) > 5) f.status = 'void';
+  }
+  const have = new Set(ledger.forecasts.map((f) => f.key));
+  for (const a of analyses) {
+    const key = `${a.id}@${end}`;
+    if (have.has(key)) continue;
+    const r = (x: number) => +x.toFixed(4);
+    ledger.forecasts.push({
+      key,
+      id: a.id,
+      madeAt: new Date().toISOString(),
+      origin: end,
+      target: addDays(end, HORIZON),
+      stage: a.stage,
+      mid: r(a.forecast.mid[HORIZON - 1]),
+      low: r(a.forecast.low[HORIZON - 1]),
+      high: r(a.forecast.high[HORIZON - 1]),
+      naive: r(a.forecast.naive),
+      status: 'pending',
+    });
+  }
+  writeJson(join(PUB, 'ledger.json'), ledger);
+
+  const ratio = (s: Source) => stats[s][0] / Math.max(1, stats[s][0] + stats[s][1]);
+  const src = (s: Source, label: string) => ({
+    ok: ratio(s) >= 0.6,
+    note: `${label}: ${stats[s][0]} of ${stats[s][0] + stats[s][1]} trends fetched on the last run`,
+  });
+  const index: IndexFile = {
+    updated: new Date().toISOString(),
+    mode: 'live',
+    sources: { wiki: src('wiki', 'Wikipedia pageviews'), trends: src('trends', 'Google Trends (unofficial endpoint)'), hn: src('hn', 'Hacker News stories') },
+    categories: CATEGORIES.map((c) => ({ id: c.id, label: c.label, count: chunks.get(c.id)?.length ?? 0 })),
+    entities: all.map((e) => ({ id: e.id, name: e.name, category: e.category, origin: e.origin })),
+  };
+  writeJson(join(PUB, 'index.json'), index);
+  if (Object.keys(failures).length) log('http failures', JSON.stringify(failures));
+  log('done', all.length, 'trends,', ledger.forecasts.length, 'forecasts in ledger,', readdirSync(ARCHIVE).length, 'archive days');
+}
+
+main().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});

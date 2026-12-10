@@ -1,0 +1,175 @@
+import { BASE, detail, ledger, load } from '../app/engine.ts';
+import { dateAt, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import type { View } from '../app/router.ts';
+import { pulse } from '../core/forecast.ts';
+import { SOURCES, WEIGHTS } from '../core/types.ts';
+import type { Source } from '../core/types.ts';
+import { toggleWatch, watched } from '../app/watch.ts';
+import { drawChart, drawMini, geometry } from './chart.ts';
+
+const SRC_LABEL: Record<Source, string> = { wiki: 'Wikipedia pageviews', trends: 'Google Trends', hn: 'Hacker News stories' };
+const SRC_UNIT: Record<Source, string> = { wiki: 'views / day', trends: 'relative interest', hn: 'stories / day' };
+const SRC_COLOR: Record<Source, string> = { wiki: '--rising', trends: '--emerging', hn: '--peaking' };
+
+function extLink(source: Source, key: string): string {
+  const k = encodeURIComponent(key.replaceAll('"', ''));
+  const href = {
+    wiki: `https://en.wikipedia.org/wiki/${encodeURIComponent(key)}`,
+    hn: `https://hn.algolia.com/?type=story&q=${k}`,
+    trends: `https://trends.google.com/trends/explore?q=${k}`,
+  }[source];
+  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${esc(key.replaceAll('_', ' '))}</a>`;
+}
+
+export default async function view(root: HTMLElement, params: Record<string, string>): Promise<View> {
+  const [boot, d] = await Promise.all([load(), detail(params.id)]);
+  if (!d) {
+    root.innerHTML = `<div class="prose"><h1>Trend not found</h1><p class="muted">There is no trend with the ID <code>${esc(params.id)}</code>. It may have left the tracked set, since auto-detected trends rotate out. <a href="${BASE}">Back to the wave</a>.</p></div>`;
+    return { title: 'Trend not found · Swell' };
+  }
+  const { entity: e, analysis: a, series, start, n, backtest: bt } = d;
+  const catLabel = boot.index.categories.find((c) => c.id === e.category)?.label ?? e.category;
+  const row = boot.rows.find((r) => r.id === e.id)!;
+  const label = (i: number) => fmtDate(dateAt(start, i));
+  const fit = Array.from({ length: n + a.forecast.mid.length }, (_, t) => a.fit.base + a.fit.amp * pulse(t, a.fit.t0, a.fit.wl, a.fit.wr));
+  const confWhy = { low: 'few days inside the wave, or a wide range of plausible peaks', medium: 'some uncertainty about when the peak lands', high: 'the data pins the curve down well' }[a.confidence];
+
+  const last = n - 1;
+  const contrib = SOURCES.map((s) => {
+    const v = series[s]?.[last] ?? series[s]?.[last - 1];
+    const scale = e.scale[s];
+    return v != null && scale ? { s, rel: v / scale, w: WEIGHTS[s] } : null;
+  }).filter((x): x is { s: Source; rel: number; w: number } => !!x);
+  const wsum = contrib.reduce((t, c) => t + c.w, 0) || 1;
+
+  const own = bt.score;
+  const btLine = own.n
+    ? `On this trend's own history, Swell's 7-day forecasts landed inside the 80% band <b>${pct(own.coverage)}</b> of the time (${own.n} forecasts; a calibrated model scores about 80%). ${
+        own.skill > 0 ? `It beat "tomorrow looks like today" by ${pct(own.skill)}.` : `<b class="bad">It did not beat "tomorrow looks like today"</b> (${pct(own.skill)}).`
+      }`
+    : 'Not enough history yet to backtest this trend.';
+
+  root.innerHTML = `
+    <p><a href="${BASE}" class="muted">← All trends</a></p>
+    <header class="dhead">
+      <div><p class="eyebrow">${esc(catLabel)}${e.origin === 'detected' ? ' · auto-detected, first seen ' + fmtIso(e.firstSeen) : ''}</p>
+      <h1>${esc(e.name)}</h1></div>
+      <div class="row">
+        ${stageBadge(a.stage)}
+        <span class="stat"><span class="big">${row.window}</span><small>Window score, 0-100</small></span>
+        <span class="stat"><span style="font-size:var(--step-1)">${peakText(row)}</span><small>Confidence: ${a.confidence} (${confWhy})</small></span>
+        <button class="btn" id="watch" type="button" aria-pressed="${watched().has(e.id)}">Watch</button>
+        <button class="btn" id="share" type="button">Copy link</button>
+      </div>
+    </header>
+    <p class="note">${btLine} <a href="${BASE}ledger/">See the full ledger</a>.</p>
+    <section class="section" aria-labelledby="h-chart">
+      <h2 id="h-chart">Attention index and forecast</h2>
+      <p class="readout" id="readout" aria-hidden="true">Hover or use the arrow keys to read values.</p>
+      <div class="sr" id="live" aria-live="polite"></div>
+      <div class="chartbox">
+        <canvas id="chart" tabindex="0" role="img" aria-label="Chart of the attention index for ${esc(e.name)} over ${n} days with a 14-day forecast band. ${esc(STAGE_LABEL[a.stage])}. ${esc(peakText(row))}. Use left and right arrow keys to read values."></canvas>
+        <div class="legend">
+          <span style="--c:var(--text)"><i></i>Observed index (1.0 = typical)</span>
+          <span style="--c:var(--muted)"><i class="dash"></i>Fitted lifecycle curve</span>
+          <span style="--c:var(--peaking)"><i></i>Forecast</span>
+          <span style="--c:var(--peaking)"><i class="band"></i>80% forecast band</span>
+        </div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="h-src">
+      <h2 id="h-src">Source breakdown</h2>
+      <div class="grid c3">
+        ${SOURCES.map((s) => {
+          const v = series[s];
+          const c = contrib.find((x) => x.s === s);
+          if (!v || !e.keys[s]) return `<div class="card src"><h3>${SRC_LABEL[s]}</h3><p class="muted">${e.keys[s] ? 'No data collected for this trend yet. ' + (s === 'trends' ? 'Google Trends has no official API; its unofficial endpoint was unavailable when this was collected.' : '') : 'Not a meaningful source for this trend.'}</p></div>`;
+          const lastV = v[last] ?? v[last - 1];
+          return `<div class="card src"><h3><span>${SRC_LABEL[s]}</span><span class="muted">${(100 * (c ? (c.w / wsum) : 0)).toFixed(0)}% of index</span></h3>
+            <canvas data-src="${s}" role="img" aria-label="${SRC_LABEL[s]} for ${esc(e.name)}, latest ${lastV == null ? 'unknown' : Math.round(lastV)} ${SRC_UNIT[s]}"></canvas>
+            <dl class="kv"><dt>Latest</dt><dd>${lastV == null ? 'n/a' : Math.round(lastV).toLocaleString()} ${SRC_UNIT[s]}</dd>
+            <dt>vs typical</dt><dd>${c ? num(c.rel, 1) + '×' : 'n/a'}</dd>
+            <dt>Source key</dt><dd>${extLink(s, e.keys[s]!)}</dd></dl></div>`;
+        }).join('')}
+      </div>
+      <p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p>
+    </section>
+    <section class="section" aria-labelledby="h-led"><h2 id="h-led">This trend's forecasts in the public ledger</h2><div class="scroll-x" id="led"><p class="muted">Loading…</p></div></section>`;
+
+  const canvas = root.querySelector<HTMLCanvasElement>('#chart')!;
+  const readout = root.querySelector<HTMLElement>('#readout')!;
+  const live = root.querySelector<HTMLElement>('#live')!;
+  let hover: number | null = null;
+  const draw = () => {
+    drawChart(canvas, { analysis: a, fit, hover }, label);
+    root.querySelectorAll<HTMLCanvasElement>('canvas[data-src]').forEach((c) => {
+      const s = c.dataset.src as Source;
+      drawMini(c, series[s]!, getComputedStyle(document.documentElement).getPropertyValue(SRC_COLOR[s]).trim());
+    });
+  };
+  const text = (i: number): string => {
+    if (i < n) {
+      const parts = SOURCES.filter((s) => series[s]?.[i] != null).map((s) => `${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'} ${Math.round(series[s]![i]!).toLocaleString()}`);
+      return `<b>${label(i)}</b> · index <b>${a.index[i] == null ? 'n/a' : num(a.index[i]!)}</b> · ${parts.join(' · ')}`;
+    }
+    const k = i - n;
+    return `<b>${label(i)}</b> · forecast <b>${num(a.forecast.mid[k])}</b> (80% band ${num(a.forecast.low[k])} to ${num(a.forecast.high[k])}) · <span class="bad">not yet observed</span>`;
+  };
+  const set = (i: number | null, fromKeyboard = false) => {
+    hover = i;
+    readout.innerHTML = i == null ? 'Hover or use the arrow keys to read values.' : text(i);
+    if (fromKeyboard && i != null) live.textContent = readout.textContent;
+    draw();
+  };
+  const idxAt = (ev: PointerEvent) => geometry(canvas, a).at(ev.clientX - canvas.getBoundingClientRect().left);
+  canvas.addEventListener('pointermove', (ev) => set(idxAt(ev)));
+  canvas.addEventListener('pointerleave', () => set(null));
+  canvas.addEventListener('keydown', (ev) => {
+    const days = n + a.forecast.mid.length;
+    const cur = hover ?? n - 1;
+    const next = { ArrowLeft: cur - 1, ArrowRight: cur + 1, Home: 0, End: days - 1 }[ev.key as 'Home'];
+    if (ev.key === 'Escape') return set(null);
+    if (next == null) return;
+    ev.preventDefault();
+    set(Math.max(0, Math.min(days - 1, next)), true);
+  });
+  const ro = new ResizeObserver(draw);
+  ro.observe(canvas);
+  const onTheme = () => draw();
+  addEventListener('swell-theme', onTheme);
+  draw();
+
+  root.querySelector('#watch')!.addEventListener('click', (ev) => {
+    (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(toggleWatch(e.id)));
+  });
+  root.querySelector('#share')!.addEventListener('click', async (ev) => {
+    const b = ev.currentTarget as HTMLButtonElement;
+    if (navigator.share) await navigator.share({ title: `${e.name} on Swell`, url: location.href }).catch(() => {});
+    else {
+      await navigator.clipboard?.writeText(location.href);
+      b.textContent = 'Copied';
+      setTimeout(() => (b.textContent = 'Copy link'), 1500);
+    }
+  });
+
+  void ledger().then((l) => {
+    const mine = l.forecasts.filter((f) => f.id === e.id).reverse();
+    const host = root.querySelector('#led');
+    if (!host) return;
+    host.innerHTML = mine.length
+      ? `<table class="ltable"><thead><tr><th>Made</th><th>For</th><th>Forecast (80% band)</th><th>Actual</th><th>Result</th></tr></thead><tbody>${mine
+          .map(
+            (f) => `<tr><td>${fmtIso(f.origin)}</td><td>${fmtIso(f.target)}</td><td>${num(f.mid)} (${num(f.low)} to ${num(f.high)})</td><td>${f.actual == null ? 'pending' : num(f.actual)}</td><td>${f.status !== 'scored' ? (f.status === 'void' ? 'void (no data)' : 'pending') : f.actual! >= f.low && f.actual! <= f.high ? '<span class="good">inside band</span>' : '<span class="bad">missed</span>'}</td></tr>`,
+          )
+          .join('')}</tbody></table>`
+      : '<p class="muted">No forecasts logged for this trend yet.</p>';
+  });
+
+  return {
+    title: `${e.name}: ${STAGE_LABEL[a.stage]}, window ${row.window} · Swell`,
+    dispose: () => {
+      ro.disconnect();
+      removeEventListener('swell-theme', onTheme);
+    },
+  };
+}
