@@ -191,7 +191,7 @@ export function drawMini(c: HTMLCanvasElement, values: (number | null)[], color:
 export function drawLedgerChart(
   c: HTMLCanvasElement,
   pts: { x: number; y: number }[],
-  opts: { target?: number; xLabel: (x: number) => string; fmt: (y: number) => string; ymin?: number; ymax?: number },
+  opts: { target?: number; targetLabel?: string; xLabel: (x: number) => string; fmt: (y: number) => string; ymin?: number; ymax?: number },
 ) {
   const g = sizeCanvas(c);
   if (!g) return;
@@ -219,8 +219,10 @@ export function drawLedgerChart(
     g.stroke();
     g.fillText(opts.fmt(v), m.l - 6, Y(v));
   }
-  g.textAlign = 'center';
-  for (let k = 0; k <= 3; k++) g.fillText(opts.xLabel(xmin + ((xmax - xmin) / 3) * k), X(xmin + ((xmax - xmin) / 3) * k), H - 9);
+  for (let k = 0; k <= 3; k++) {
+    g.textAlign = k === 3 ? 'right' : 'center'; // keep the last label inside the canvas
+    g.fillText(opts.xLabel(xmin + ((xmax - xmin) / 3) * k), X(xmin + ((xmax - xmin) / 3) * k), H - 9);
+  }
   if (opts.target != null) {
     g.setLineDash([5, 4]);
     g.strokeStyle = cssVar('--muted');
@@ -230,7 +232,7 @@ export function drawLedgerChart(
     g.stroke();
     g.setLineDash([]);
     g.textAlign = 'left';
-    g.fillText('target', m.l + 6, Y(opts.target) - 8);
+    g.fillText(opts.targetLabel ?? 'target', m.l + 6, Y(opts.target) - 8);
   }
   g.strokeStyle = cssVar('--text');
   g.lineWidth = 2;

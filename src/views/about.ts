@@ -39,7 +39,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
 
     <h2 id="privacy">Privacy</h2>
-    <p>No cookies, no analytics, no third-party requests at runtime. The only thing stored in your browser is your theme choice and the offline cache.</p>
+    <p>No cookies, no analytics, no third-party requests at runtime. The only things stored in your browser are your theme choice, your watchlist and the offline cache.</p>
   </article>`;
   return { title: 'How Swell works · Swell' };
 }

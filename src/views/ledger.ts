@@ -45,7 +45,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <section class="section" aria-labelledby="h-bt"><h2 id="h-bt">Backtest on the stored history</h2>
       <p class="muted">Computed in your browser by a Web Worker from the ${boot.n} days of stored data. Every forecast below sees <em>only</em> the days up to its origin, then is compared with the value 7 days later.</p>
       <progress id="prog" max="1" value="0" aria-label="Backtest progress"></progress>
-      <div id="bt"></div>
+      <div id="bt" class="grid"></div>
     </section>
     <section class="section" aria-labelledby="h-rec"><h2 id="h-rec">Latest forecasts</h2>
       <div class="scroll-x"><table class="ltable"><thead><tr><th>Trend</th><th>Made</th><th>For</th><th>Forecast (80% band)</th><th>Actual</th><th>Result</th></tr></thead><tbody>
@@ -82,14 +82,14 @@ export default async function view(root: HTMLElement): Promise<View> {
         <div class="card"><h3>Auto-detected trends</h3><p class="muted">${verdict(r.splits.detected, 'results')}</p></div>
       </div>
       <p class="note"><b>Read this with care.</b> ${r.trends} trends and one 60-day window is a small sample. Trends were picked or detected <em>because</em> they were already moving, which flatters a model that extrapolates. Event-driven spikes (a death, a launch) cannot be forecast from the series alone. The live record above is the number to trust once it fills up.</p>`;
-    const mk = (id: string, pick: (t: (typeof r.timeline)[number]) => number, target: number | undefined, ymin: number, ymax: number, fmt: (y: number) => string) => {
+    const mk = (id: string, pick: (t: (typeof r.timeline)[number]) => number, target: number, ymin: number, ymax: number, fmt: (y: number) => string, targetLabel: string) => {
       const c = out.querySelector<HTMLCanvasElement>(id)!;
-      const draw = () => drawLedgerChart(c, r.timeline.map((t) => ({ x: x(t.origin), y: pick(t) })), { target, ymin, ymax, xLabel: (v) => fmtDate(new Date(v)), fmt });
+      const draw = () => drawLedgerChart(c, r.timeline.map((t) => ({ x: x(t.origin), y: pick(t) })), { target, targetLabel, ymin, ymax, xLabel: (v) => fmtDate(new Date(v)), fmt });
       draw();
       charts.push(draw);
     };
-    mk('#c1', (t) => t.coverage, TARGET, 0, 1, pct);
-    mk('#c2', (t) => Math.max(-1, Math.min(1, t.skill)), 0, -1, 1, (y) => `${y > 0 ? '+' : ''}${Math.round(y * 100)}%`);
+    mk('#c1', (t) => t.coverage, TARGET, 0, 1, pct, 'target 80%');
+    mk('#c2', (t) => Math.max(-1, Math.min(1, t.skill)), 0, -1, 1, (y) => `${y > 0 ? '+' : ''}${Math.round(y * 100)}%`, '"tomorrow = today"');
   });
   const redraw = () => charts.forEach((f) => f());
   addEventListener('resize', redraw);
