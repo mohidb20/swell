@@ -38,6 +38,7 @@ export async function create() {
   const pages: Item[] = [
     ['Wave', '', 'g w'],
     ['Search any topic', 'explore/', 'g e'],
+    ['Crypto and attention', 'markets/', 'g m'],
     ['Compare trends', 'compare/', 'g c'],
     ['Weekly digest', 'digest/', 'g d'],
     ['Landscape', 'landscape/', 'g s'],

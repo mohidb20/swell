@@ -1438,3 +1438,13 @@ ul.plain {
   display: block;
   font-size: var(--step--1);
 }
+.foot-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+}
+.chart-label {
+  margin: var(--s4) 0 var(--s2);
+  font: 500 var(--step--1) var(--font-ui);
+  color: var(--muted);
+}

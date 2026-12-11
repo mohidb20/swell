@@ -41,11 +41,14 @@ export default async function view(root: HTMLElement): Promise<View> {
     <h2 id="search">Search any topic</h2>
     <p>The <a href="${BASE}explore/">search page</a> is not limited to the ${boot.rows.length} stored trends. It asks Wikipedia and the Wikimedia pageviews API directly from your browser for any English article, gets every day of its views since July 2015, and runs the same lifecycle model in a worker on the last 90 days. It uses Wikipedia only, because Google Trends and Hacker News have no API a browser can read, so a lookup is a one-source view with no forecast ledger behind it. Tracked trends keep the full three-source view. History can be downloaded as CSV.</p>
 
+    <h2 id="topic">What a search adds</h2>
+    <p>Beyond the views history, a search asks Wikidata what the topic is. For an upcoming film, game or album it counts down to the release and compares the run-up with about a dozen past titles of similar global reach (a catalogue the daily job rebuilds weekly), reporting the typical peak and when it came. It also charts worldwide news coverage (GDELT) and compares Wikipedia language editions. Tracked trends additionally show Google Trends related searches and the countries searching most. The <a href="${BASE}markets/">crypto page</a> puts CoinGecko prices beside Wikipedia attention and reports whether changes in interest line up with changes in price, as a description of the last year and not a signal.</p>
+
     <h2 id="keys">Keyboard</h2>
-    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>e</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, search, compare, digest, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
+    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>e</kbd>, <kbd>m</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, search, crypto, compare, digest, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
 
     <h2 id="privacy">Privacy</h2>
-    <p>No cookies and no analytics. Browsing the stored trends makes no third-party requests. Searching sends what you type to Wikipedia (en.wikipedia.org and wikimedia.org), as any Wikipedia search would. The only things stored in your browser are your theme choice, your watchlist, a snapshot of trend stages for the &ldquo;since you last looked&rdquo; line, and the offline cache.</p>
+    <p>No cookies and no analytics. Browsing the stored trends makes no third-party requests. Searching sends what you type to Wikipedia and Wikidata, the news index GDELT, and, on the crypto page, CoinGecko, as any search on those sites would. The only things stored in your browser are your theme choice, your watchlist, a snapshot of trend stages for the &ldquo;since you last looked&rdquo; line, and the offline cache.</p>
   </article>`;
   return { title: 'How Swell works · Swell' };
 }
