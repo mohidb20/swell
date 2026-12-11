@@ -1384,3 +1384,38 @@ a.chip {
 h1:focus-visible {
   outline: none; /* the router moves focus here on navigation; a box around the title is noise */
 }
+
+/* topic card */
+.facts {
+  margin: var(--s2) 0 0;
+}
+.bars {
+  display: grid;
+  gap: var(--s2);
+  max-width: 40rem;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.bars li {
+  display: grid;
+  grid-template-columns: 7rem 1fr 3.5rem;
+  gap: var(--s3);
+  align-items: center;
+}
+.bars i {
+  height: 0.75rem;
+  width: var(--w);
+  min-width: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.bars b {
+  font-weight: 500;
+  text-align: right;
+}
+@media (max-width: 480px) {
+  .bars li {
+    grid-template-columns: 5.5rem 1fr 3rem;
+  }
+}

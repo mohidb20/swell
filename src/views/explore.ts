@@ -2,10 +2,12 @@ import { analyzeSeries, BASE, load } from '../app/engine.ts';
 import { dateAt, esc, fmtDate, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
-import { history, suggest, summary, topArticles } from '../app/wiki.ts';
+import { catalog, entity, history, languages, news, suggest, summary, topArticles, viewsRange } from '../app/wiki.ts';
+import type { Summary } from '../app/wiki.ts';
 import { bucket, byYear, iso, modelInput, stats } from '../core/explore.ts';
 import type { Hist } from '../core/explore.ts';
 import { pulse } from '../core/forecast.ts';
+import { around, classify, comparables, KIND_LABEL, lift, pattern, POST, PRE, RELEASE_KINDS, releaseOn } from '../core/release.ts';
 import type { Analysis } from '../core/types.ts';
 import { drawChart, drawLedgerChart } from './chart.ts';
 
@@ -134,7 +136,91 @@ export default async function view(root: HTMLElement): Promise<View> {
     render(s, h, a, m.scale, boot.rows.find((r) => r.name.toLowerCase() === s.title.toLowerCase()));
   }
 
-  function render(s: { title: string; key: string; description: string }, h: Hist, a: Analysis, typical: number, tracked?: { id: string }) {
+  /** Redraws for charts that arrive after the page does. */
+  const extra: (() => void)[] = [];
+
+  /** What the topic is, what is coming, news and language editions: each fills in on its own, and a failure only affects its own section. */
+  async function enrich(s: Summary, h: Hist, avg30: number) {
+    const slot = (id: string) => out.querySelector<HTMLElement>(`#${id}`)!;
+    const say = (id: string, html: string) => alive && (slot(id).innerHTML = html);
+    const fail = (id: string, title: string) => (err: unknown) => say(id, `<h2>${title}</h2><p class="muted">Not available right now: ${esc(String((err as Error).message ?? err))}.</p>`);
+
+    void (async () => {
+      const e = s.item ? await entity(s.item).catch(() => null) : null;
+      if (!alive) return;
+      const kind = classify(e?.kinds ?? []);
+      const rel = e ? releaseOn(e.times, Date.now()) : null;
+      const when = !rel ? '' : rel.days > 0 ? ` · releases ${dayDate(rel.date)}, in ${rel.days} ${rel.days === 1 ? 'day' : 'days'}` : rel.days === 0 ? ' · releases today' : ` · released ${dayDate(rel.date)}`;
+      slot('facts').textContent = kind === 'other' && !rel ? '' : KIND_LABEL[kind] + when;
+      if (!e || !rel || rel.days <= 0 || !RELEASE_KINDS.includes(kind)) return;
+      const box = slot('soon');
+      const level = h.views.slice(-7).reduce((a, b) => a + b, 0) / 7;
+      const head = `<h2 id="h-soon">Coming up</h2><p>${esc(s.title)} ${rel.days === 1 ? 'comes out tomorrow' : `comes out in ${rel.days} days`} (${dayDate(rel.date)}). It is getting ${whole.format(Math.round(level))} views a day now. The stage above only looks backwards at earlier buzz; a release date is an event the lifecycle model cannot see.</p>`;
+      box.hidden = false;
+      if (rel.days > PRE - 7) return void (box.innerHTML = `${head}<p class="muted">That is too far out to compare with the run-up of past releases.</p>`);
+      box.innerHTML = `${head}<p class="muted">Comparing with past releases…</p>`;
+      const cat = (await catalog().catch(() => null))?.[kind as 'film' | 'game' | 'album'] ?? [];
+      const picks = comparables(cat, { title: s.title, links: e.links }, Date.now(), 12);
+      const day = (d: string, n: number) => iso(Date.parse(d) + n * 864e5);
+      const got: ({ p: (typeof picks)[number]; l: ReturnType<typeof lift> } | null)[] = [];
+      let next = 0;
+      await Promise.all(
+        Array.from({ length: 4 }, async () => {
+          while (next < picks.length) {
+            const p = picks[next++];
+            const hist = await viewsRange(p.t.replaceAll(' ', '_'), day(p.d, -PRE - 1), day(p.d, POST + 1)).catch(() => null);
+            got.push(hist ? { p, l: lift(around(hist, p.d), rel.days) } : null);
+          }
+        }),
+      );
+      if (!alive) return;
+      const rows = got.filter((g): g is NonNullable<typeof g> => !!g && !!g.l).sort((a, b) => b.p.l - a.p.l);
+      const pat = pattern(rows.map((r) => r.l));
+      const unit = KIND_LABEL[kind].toLowerCase();
+      box.innerHTML = !pat
+        ? `${head}<p class="muted">Not enough comparable past ${unit}s with usable history to say how this one might rise.</p>`
+        : `${head}<p>Among ${pat.n} past ${unit}s with similar global reach, views peaked at a median <b>${pat.median.toFixed(1)}×</b> the level ${rel.days} days before release (the middle half: ${pat.lo.toFixed(1)}× to ${pat.hi.toFixed(1)}×), usually ${pat.offset === 0 ? 'on release day' : `${pat.offset} ${pat.offset === 1 ? 'day' : 'days'} after`}. For scale, that would be about ${compact.format(level * pat.median)} views a day at the peak. It is a pattern from past titles, not a forecast: franchise, marketing and reviews move individual cases a long way.</p>
+          <details class="fold"><summary>The ${pat.n} releases it is based on</summary><div class="scroll-x" tabindex="0" role="region" aria-label="Comparable releases, scrolls sideways"><table class="ltable"><thead><tr><th>Title</th><th>Released</th><th>Peak vs ${rel.days} days before</th><th>Peak day</th></tr></thead><tbody>${rows
+            .map((r) => `<tr><td><a href="${href(r.p.t)}">${esc(r.p.t)}</a></td><td>${dayDate(r.p.d)}</td><td>${r.l!.ratio.toFixed(1)}×</td><td>${r.l!.offset === 0 ? 'release day' : `+${r.l!.offset} days`}</td></tr>`)
+            .join('')}</tbody></table></div></details>`;
+    })().catch(fail('soon', 'Coming up'));
+
+    void news(s.title.replace(/\s*\(.*?\)\s*/g, ' ').trim())
+      .then((pts) => {
+        if (!alive) return;
+        if (!pts) return say('news', `<h2 id="h-news">In the news</h2><p class="muted">No worldwide news coverage found for “${esc(s.title)}” in the last three months.</p>`);
+        say('news', `<h2 id="h-news">In the news</h2><p class="muted">Share of worldwide news articles mentioning the phrase, per day for three months (GDELT). Phrase matching, so a name shared with something else will be mixed in.</p><div class="chartbox"><canvas id="newsc" role="img" aria-label="News coverage of ${esc(s.title)} over three months"></canvas></div>`);
+        const c = slot('newsc') as HTMLCanvasElement;
+        const f = () => drawLedgerChart(c, pts, { xLabel: (x) => fmtDate(new Date(x)), fmt: (y) => `${+y.toPrecision(2)}%` });
+        extra.push(f);
+        f();
+      })
+      .catch(fail('news', 'In the news'));
+
+    void (async () => {
+      const PREF = ['de', 'fr', 'es', 'ja', 'pt', 'ru', 'it', 'zh', 'ar', 'hi', 'ko', 'tr', 'id', 'pl', 'nl'];
+      const links = await languages(s.title);
+      const chosen = PREF.map((l) => links.find((x) => x.lang === l)).filter((x): x is { lang: string; title: string } => !!x).slice(0, 8);
+      if (!chosen.length) return say('world', `<h2 id="h-world">Around the world</h2><p class="muted">No other language editions for this article.</p>`);
+      const from = iso(Date.now() - 31 * 864e5);
+      const to = iso(Date.now() - 864e5);
+      const rows = (
+        await Promise.all(
+          chosen.map(async (c) => {
+            const v = await viewsRange(c.title.replaceAll(' ', '_'), from, to, c.lang).catch(() => null);
+            return v && v.views.length ? { lang: c.lang, avg: v.views.reduce((a, b) => a + b, 0) / 30 } : null;
+          }),
+        )
+      ).filter((r): r is { lang: string; avg: number } => !!r);
+      const all = [{ lang: 'en', avg: avg30 }, ...rows].sort((a, b) => b.avg - a.avg);
+      const top = all[0].avg || 1;
+      const name = new Intl.DisplayNames(['en'], { type: 'language' });
+      say('world', `<h2 id="h-world">Around the world</h2><p class="muted">Average views a day over the last 30 days, by Wikipedia language edition. A language is not a country (Spanish covers Spain and Latin America), and only the larger editions are checked.</p>
+        <ul class="bars">${all.map((r) => `<li><span>${esc(name.of(r.lang) ?? r.lang)}</span><i style="--w:${((r.avg / top) * 100).toFixed(1)}%"></i><b>${compact.format(r.avg)}</b></li>`).join('')}</ul>`);
+    })().catch(fail('world', 'Around the world'));
+  }
+
+  function render(s: Summary, h: Hist, a: Analysis, typical: number, tracked?: { id: string }) {
     const st = stats(h);
     const n = a.index.length;
     const start = iso(Date.parse(h.start) + (h.views.length - n) * 864e5);
@@ -144,7 +230,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     const ext = (u: string, t: string) => `<a href="${u}" target="_blank" rel="noopener noreferrer">${t}</a>`;
     const k = encodeURIComponent(s.title);
     out.innerHTML = `
-      <header class="dhead"><div><p class="eyebrow">${esc(s.description || 'Wikipedia article')}</p><h2 class="result-title">${esc(s.title)}</h2></div>
+      <header class="dhead"><div><p class="eyebrow">${esc(s.description || 'Wikipedia article')}</p><h2 class="result-title">${esc(s.title)}</h2><p class="muted facts" id="facts"></p></div>
         <div class="row">${stageBadge(a.stage)}
           <span class="stat"><span class="big">${a.window}</span><small>Window score, 0-100</small></span>
           <span class="stat"><span style="font-size:var(--step-1)">${esc(peakText(peakRow))}</span><small>Confidence: ${a.confidence}</small></span>
@@ -155,6 +241,7 @@ export default async function view(root: HTMLElement): Promise<View> {
         <div class="stat"><span class="big">${signed(st.vsPrev)}</span><small>vs the 30 days before</small></div>
         <div class="stat"><span class="big">${signed(st.vsYear)}</span><small>vs the same time last year</small></div>
         <div class="stat"><span class="big">${compact.format(st.peak.views)}</span><small>all-time peak, ${dayDate(st.peak.date)}</small></div></div>
+      <section class="section" id="soon" hidden aria-labelledby="h-soon"></section>
       <section class="section" aria-labelledby="h-now"><h2 id="h-now">Where it is now</h2>
         <p class="muted">Last ${n} days and a ${a.forecast.mid.length}-day forecast. 1.0 is this article's typical level over the past year (${whole.format(Math.round(typical))} views a day).</p>
         <div class="chartbox"><canvas id="now" role="img" aria-label="Attention index for ${esc(s.title)} over the last ${n} days with a forecast band. ${esc(STAGE_LABEL[a.stage])}. ${esc(peakText(peakRow))}."></canvas>
@@ -163,6 +250,8 @@ export default async function view(root: HTMLElement): Promise<View> {
         <div class="chips" id="ranges" role="group" aria-label="Time range">${RANGES.map((r) => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="${r.id === '1y'}">${r.label}</button>`).join('')}</div>
         <p class="muted" id="rnote"></p>
         <div class="chartbox"><canvas id="hist" role="img" aria-label="Daily pageviews for ${esc(s.title)}"></canvas></div></section>
+      <section class="section" id="news" aria-labelledby="h-news"><h2 id="h-news">In the news</h2><p class="muted">Looking…</p></section>
+      <section class="section" id="world" aria-labelledby="h-world"><h2 id="h-world">Around the world</h2><p class="muted">Looking…</p></section>
       <section class="section" aria-labelledby="h-year"><h2 id="h-year">Year by year</h2>
         <div class="scroll-x" tabindex="0" role="region" aria-label="Pageviews by year, scrolls sideways"><table class="ltable"><thead><tr><th>Year</th><th>Average a day</th><th>Total views</th><th>Busiest day</th></tr></thead><tbody>
         ${[...years].reverse().map((y) => `<tr><td>${y.year}${y.days < 360 ? ` <span class="muted">(${y.days} days)</span>` : ''}</td><td>${whole.format(Math.round(y.avg))}</td><td>${whole.format(y.total)}</td><td>${dayDate(y.peakDate)}: ${whole.format(y.peak)}</td></tr>`).join('')}</tbody></table></div></section>
@@ -172,6 +261,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     const hist = out.querySelector<HTMLCanvasElement>('#hist')!;
     let range: (typeof RANGES)[number] = RANGES[1];
     const draw = () => {
+      extra.forEach((f) => f());
       drawChart(now, { analysis: a, fit, hover: null }, (i) => fmtDate(dateAt(start, i)));
       const days = Math.min(range.days, h.views.length);
       const slice: Hist = { start: iso(Date.parse(h.start) + (h.views.length - days) * 864e5), views: h.views.slice(-days) };
@@ -198,6 +288,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     addEventListener('swell-theme', draw);
     cleanup.push(() => (ro.disconnect(), removeEventListener('swell-theme', draw)));
     draw();
+    void enrich(s, h, st.avg30);
   }
 
   (q ? show(q) : home()).catch((err) => {

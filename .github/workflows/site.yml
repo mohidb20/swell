@@ -32,6 +32,10 @@ jobs:
       - name: Collect data
         if: github.event_name != 'push'
         run: npm run collect
+      - name: Catalogue past releases
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run catalog
       - name: Archive data in the repository
         if: github.event_name != 'push'
         run: |

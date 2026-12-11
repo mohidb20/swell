@@ -1,5 +1,7 @@
 /** Browser-side Wikipedia lookups. All of these endpoints allow cross-origin reads and need no key. */
+import { BASE } from './engine.ts';
 import { iso, parseViews } from '../core/explore.ts';
+import type { Past } from '../core/release.ts';
 import type { Hist } from '../core/explore.ts';
 
 const WIKI = 'https://en.wikipedia.org';
@@ -20,6 +22,8 @@ export async function suggest(q: string, signal?: AbortSignal): Promise<string[]
 }
 
 export interface Summary {
+  /** Wikidata item, e.g. Q42: where the type and release date come from. */
+  item?: string;
   /** Display title, with spaces. */
   title: string;
   /** Page key, with underscores: what the pageviews API wants. */
@@ -30,8 +34,8 @@ export interface Summary {
 
 /** Follows redirects, so "NYC" and "New York City" resolve to the same article. */
 export async function summary(q: string): Promise<Summary | null> {
-  const j = await json<{ titles: { canonical: string; normalized: string }; description?: string; type: string }>(`${WIKI}/api/rest_v1/page/summary/${slug(q)}`);
-  return j && { title: j.titles.normalized, key: j.titles.canonical, description: j.description ?? '', type: j.type };
+  const j = await json<{ titles: { canonical: string; normalized: string }; description?: string; type: string; wikibase_item?: string }>(`${WIKI}/api/rest_v1/page/summary/${slug(q)}`);
+  return j && { item: j.wikibase_item, title: j.titles.normalized, key: j.titles.canonical, description: j.description ?? '', type: j.type };
 }
 
 const cache = new Map<string, Promise<Hist | null>>();
@@ -56,3 +60,54 @@ export async function topArticles(limit = 12): Promise<string[]> {
   }
   return [];
 }
+
+export interface Entity {
+  /** Wikidata "instance of" ids. */
+  kinds: string[];
+  times: { time: string; precision: number }[];
+  /** Wikipedia language editions: a rough measure of global reach. */
+  links: number;
+}
+
+export async function entity(id: string): Promise<Entity | null> {
+  const j = await json<{ entities: Record<string, { claims?: Record<string, { mainsnak: { datavalue?: { value: never } } }[]>; sitelinks?: Record<string, unknown> }> }>(
+    `https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${id}&props=claims|sitelinks&format=json&origin=*`,
+  );
+  const e = j?.entities[id];
+  if (!e) return null;
+  const vals = (p: string): Record<string, unknown>[] => (e.claims?.[p] ?? []).flatMap((c) => c.mainsnak.datavalue?.value ?? []) as Record<string, unknown>[];
+  return {
+    kinds: vals('P31').map((v) => String(v.id)),
+    times: vals('P577') as unknown as Entity['times'],
+    links: Object.keys(e.sitelinks ?? {}).filter((k) => /wiki$/.test(k) && k !== 'commonswiki').length,
+  };
+}
+
+/** Daily user views of one article in one language edition, between two ISO dates. */
+export async function viewsRange(key: string, from: string, to: string, lang = 'en'): Promise<Hist | null> {
+  const j = await json<{ items: { timestamp: string; views: number }[] }>(`${METRICS}/per-article/${lang}.wikipedia/all-access/user/${slug(key)}/daily/${from.replaceAll('-', '')}/${to.replaceAll('-', '')}`);
+  return j ? parseViews(j.items) : null;
+}
+
+export async function languages(title: string): Promise<{ lang: string; title: string }[]> {
+  const j = await json<{ query: { pages: Record<string, { langlinks?: { lang: string; '*': string }[] }> } }>(`${WIKI}/w/api.php?action=query&prop=langlinks&titles=${encodeURIComponent(title)}&lllimit=500&format=json&origin=*`);
+  return Object.values(j?.query.pages ?? {})[0]?.langlinks?.map((l) => ({ lang: l.lang, title: l['*'] })) ?? [];
+}
+
+/** Share of worldwide news (GDELT) mentioning the phrase, per day for three months. GDELT allows one request per 5 seconds. */
+export async function news(phrase: string): Promise<{ x: number; y: number }[] | null> {
+  // A rate-limited answer carries no CORS header, so the browser reports it as a failed fetch.
+  const r = await fetch(`https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(`"${phrase}"`)}&mode=timelinevol&timespan=3months&format=json`).catch(() => {
+    throw new Error('the news service is busy, try again in a few seconds');
+  });
+  const body = (await r.text()).trim();
+  if (!body.startsWith('{')) throw new Error('the news service is busy, try again in a few seconds');
+  const data = (JSON.parse(body) as { timeline?: { data: { date: string; value: number }[] }[] }).timeline?.[0]?.data;
+  if (!data?.length) return null;
+  return data.map((p) => ({ x: Date.parse(p.date.replace(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z$/, '$1-$2-$3T$4:$5:$6Z')), y: p.value }));
+}
+
+type Releases = Partial<Record<'film' | 'game' | 'album', Past[]>>;
+let releases: Promise<Releases> | undefined;
+/** Past releases by kind, built weekly by the collector. */
+export const catalog = () => (releases ??= fetch(`${BASE}data/releases.json`).then((r): Promise<Releases> => (r.ok ? r.json() : Promise.resolve({}))));

@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build && node scripts/postbuild.ts",
     "preview": "vite preview",
     "test": "vitest run",
-    "collect": "node scripts/collect.ts"
+    "collect": "node scripts/collect.ts",
+    "catalog": "node scripts/catalog.ts"
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
