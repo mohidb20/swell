@@ -207,8 +207,8 @@ async function main() {
     log('seeded registry with', registry.length, 'curated trends');
   }
   // fill up to the cap quickly (history is back-filled, so a new trend is useful at once), then only churn a few a day
-  const have = registry.filter((e) => e.origin === 'detected').length;
-  const fresh = await discover(end, registry, have < MAX_DETECTED ? Math.min(60, MAX_DETECTED - have + 10) : 10);
+  const nDetected = registry.filter((e) => e.origin === 'detected').length;
+  const fresh = await discover(end, registry, nDetected < MAX_DETECTED ? Math.min(60, MAX_DETECTED - nDetected + 10) : 10);
   log('discovered', fresh.map((e) => e.name).join(', ') || 'nothing new');
   registry.push(...fresh);
 
