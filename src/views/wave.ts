@@ -94,7 +94,7 @@ export default async function view(root: HTMLElement): Promise<View> {
           <button class="btn" type="submit">Search</button>
         </form>
         <p class="since" id="since" hidden></p>
-        <p class="muted" style="--i:4"><a href="${BASE}sky/">Or see every trend as a star in the sky →</a></p>
+        <p class="muted" style="--i:4"><a href="${BASE}map/">Or see which trends are worth acting on, on the opportunity map →</a></p>
       </div>
       <div class="orbs" aria-hidden="true"><i class="orb o-ring"></i><i class="orb o-cream"></i><i class="orb o-peach"></i><i class="orb o-sky"></i><i class="orb o-gold"></i></div>
       <div class="swell" id="swell"></div>

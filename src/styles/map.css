@@ -1,0 +1,116 @@
+.qcards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s3);
+  margin-top: var(--s4);
+}
+.qcard {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--raised-sm);
+  cursor: pointer;
+  font: inherit;
+  border-left: 5px solid var(--c);
+}
+.qcard b {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--step-0);
+}
+.qcard small {
+  color: var(--muted);
+  font-size: var(--step--1);
+  line-height: 1.35;
+}
+.qcard[aria-pressed='true'] {
+  box-shadow: var(--inset);
+}
+.q-act { --c: var(--emerging); }
+.q-watch { --c: var(--rising); }
+.q-late { --c: var(--peaking); }
+.q-skip { --c: var(--steady); }
+
+.mapbox {
+  position: relative;
+  margin-top: var(--s3);
+  padding: 8px;
+  border-radius: var(--r3);
+  background: var(--surface);
+  box-shadow: var(--raised);
+}
+#plot {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  touch-action: pan-y;
+}
+#plot svg {
+  display: block;
+  max-width: 100%;
+  font-family: inherit;
+}
+.mapbox .tip {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  font-size: var(--step--1);
+  line-height: 1.35;
+  background: var(--surface-hi, var(--surface));
+  color: var(--text);
+  box-shadow: var(--raised-sm);
+  margin: 8px;
+  white-space: nowrap;
+}
+.mapbox .tip[hidden] { display: none; }
+.zone { fill: color-mix(in srgb, var(--emerging) 12%, transparent); }
+.grid { stroke: var(--line); stroke-width: 1; }
+.grid.one { stroke: var(--muted); stroke-opacity: 0.55; }
+.sep { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
+.split { stroke: var(--text); stroke-opacity: 0.35; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.yl, .xl, .yt, .xt { fill: var(--muted); font-size: 12px; font-weight: 700; }
+.xl { fill: var(--text); font-size: 13px; }
+.ql { fill: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
+.dot { stroke: var(--surface); stroke-width: 1.5; fill-opacity: 0.85; transition: opacity 0.2s; }
+.dot.off { opacity: 0.12; }
+.dot.on { stroke: var(--text); stroke-width: 3; fill-opacity: 1; }
+.dot.s-emerging { fill: var(--emerging); }
+.dot.s-rising { fill: var(--rising); }
+.dot.s-peaking { fill: var(--peaking); }
+.dot.s-fading { fill: var(--fading); }
+.dl {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 800;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.pick { margin: var(--s3) 0; min-height: 3.2rem; }
+.pick .pinned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--inset-sm);
+}
+.pick p { margin: 0; }
+@media (max-width: 860px) {
+  .qcards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dot { transition: none; }
+}

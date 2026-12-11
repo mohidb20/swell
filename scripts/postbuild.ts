@@ -111,7 +111,7 @@ page('explore/', 'Search any topic · Swell', 'Look up any Wikipedia topic: how 
 page('markets/', 'Crypto: price next to attention · Swell', 'Crypto prices beside Wikipedia attention, and whether interest moves before the price.', 'home');
 page('compare/', 'Compare trends · Swell', 'Put up to four trends on one axis, by date or aligned on each trend\u2019s peak.', 'home');
 page('digest/', 'Weekly digest · Swell', 'What moved on the lifecycle wave in the last seven days, and how last week\u2019s calls turned out.', 'home');
-page('sky/', 'The sky: every trend as a star \u00b7 Swell', 'Every tracked trend as a star: size is attention above normal, colour is where it sits on its wave. Move over it to bring trends into focus.', 'home');
+page('map/', 'Opportunity map: which trends to act on \u00b7 Swell', 'Every tracked trend plotted by where it is on its wave and how far above normal its attention is, sorted into act now, watch, late and skip.', 'home');
 page('landscape/', 'Trend landscape · Swell', 'All tracked trends as terrain: category, lifecycle phase and attention.', 'home');
 page('about/', 'How Swell works · Swell', 'Sources, the attention index, the window score, forecasting method and known weaknesses.', 'home');
 for (const [id, { a, name }] of analyses) {
@@ -122,7 +122,7 @@ copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
 
 // ---- crawlers ----
 const lastmod = index.updated.slice(0, 10);
-const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'sky/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
+const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'map/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
 // ---- feed: one entry per data day, the trends with the most climb left ----
 const best = [...analyses].filter(([, { a }]) => a.window > 0).sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 8);
@@ -143,7 +143,7 @@ const files: string[] = [];
     } else if (/\.(js|css|woff2|json|svg|png|webmanifest)$/.test(f) && f !== 'sw.js') files.push(relative(DIST, p).replaceAll('\\', '/'));
   }
 })(DIST);
-const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'sky/', 'landscape/', 'about/'];
+const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'map/', 'landscape/', 'about/'];
 const version = createHash('sha1').update(files.map((f) => f + statSync(join(DIST, f)).size).join()).digest('hex').slice(0, 10);
 put(
   'sw.js',
