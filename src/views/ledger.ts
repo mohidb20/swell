@@ -2,12 +2,13 @@ import { backtest, BASE, ledger, load } from '../app/engine.ts';
 import type { LedgerRecord } from '../app/engine.ts';
 import { dateAt, esc, fmtDate, fmtIso, num, pct } from '../app/format.ts';
 import type { View } from '../app/router.ts';
-import { score } from '../core/backtest.ts';
-import type { Score } from '../core/backtest.ts';
+import { addTally, fromTally, tally } from '../core/backtest.ts';
+import type { Score, Tally } from '../core/backtest.ts';
 import { drawLedgerChart } from './chart.ts';
 
 const TARGET = 0.8;
 const PREVIEW = 12;
+const LISTED = 300; // rows in the page; the whole list would be thousands
 
 function verdict(s: Score, what: string): string {
   if (!s.n) return `No ${what} yet.`;
@@ -29,7 +30,12 @@ export default async function view(root: HTMLElement): Promise<View> {
   const led = await ledger();
   const scored = led.forecasts.filter((f) => f.status === 'scored' && f.actual != null);
   const pending = led.forecasts.filter((f) => f.status === 'pending');
-  const live = score(scored.map((f) => ({ mid: f.mid, low: f.low, high: f.high, naive: f.naive, actual: f.actual! })));
+  const byDay = new Map<string, Tally>(Object.entries(led.past ?? {}));
+  for (const f of scored) byDay.set(f.target, addTally(byDay.get(f.target), tally([{ ...f, actual: f.actual! }])));
+  const days = [...byDay].sort(([a], [b]) => a.localeCompare(b));
+  const live = fromTally(days.reduce((sum, [, t]) => addTally(sum, t), addTally(undefined, tally([]))));
+  const logged = led.forecasts.length + Object.values(led.past ?? {}).reduce((sum, t) => sum + t.n, 0);
+  const listed = led.forecasts.slice(-LISTED).reverse();
   const name = new Map(boot.rows.map((r) => [r.id, r.name]));
   const firstTarget = pending.length ? pending.map((f) => f.target).sort()[0] : null;
   const charts: (() => void)[] = [];
@@ -39,9 +45,9 @@ export default async function view(root: HTMLElement): Promise<View> {
       <h1>Every forecast, scored in public.</h1>
       <p class="muted">Each day Swell writes down a 7-day forecast for every trend <em>before</em> the outcome exists. When the date passes, a scheduled job scores it against what actually happened. Misses stay in the record.</p></section>
     <section class="section" aria-labelledby="h-live"><h2 id="h-live">Live record</h2>
-      ${live.n ? stats(live) + `<p>${verdict(live, 'live forecasts')}</p>` : `<p class="note"><b>No live forecast has reached its date yet.</b> ${led.forecasts.length} forecasts are logged and waiting${firstTarget ? `; the first batch is scored on ${fmtIso(firstTarget)}` : ''}. Until then the backtest below is the only evidence, and a backtest is not the same as a live record.</p>`}
-      ${live.n >= 2 ? `<div class="chartbox"><canvas id="live-chart" role="img" aria-label="Live hit rate by target date" style="aspect-ratio:16/6"></canvas></div>` : ''}
-      <p class="muted" style="font-size:var(--step--1)">${led.forecasts.length} logged · ${scored.length} scored · ${pending.length} pending · ${led.forecasts.length - scored.length - pending.length} void (source had no data on the target day)</p>
+      ${live.n ? stats(live) + `<p>${verdict(live, 'live forecasts')}</p>` : `<p class="note"><b>No live forecast has reached its date yet.</b> ${logged} forecasts are logged and waiting${firstTarget ? `; the first batch is scored on ${fmtIso(firstTarget)}` : ''}. Until then the backtest below is the only evidence, and a backtest is not the same as a live record.</p>`}
+      ${days.length >= 2 ? `<div class="chartbox"><canvas id="live-chart" role="img" aria-label="Live hit rate by target date" style="aspect-ratio:16/6"></canvas></div>` : ''}
+      <p class="muted" style="font-size:var(--step--1)">${logged.toLocaleString()} logged · ${live.n.toLocaleString()} scored · ${pending.length} pending · ${led.forecasts.length - scored.length - pending.length} void (source had no data on the target day)</p>
     </section>
     <section class="section" aria-labelledby="h-bt"><h2 id="h-bt">Backtest on the stored history</h2>
       <p class="muted">Computed in your browser by a Web Worker from the ${boot.n} days of stored data. Every forecast below sees <em>only</em> the days up to its origin, then is compared with the value 7 days later.</p>
@@ -50,8 +56,8 @@ export default async function view(root: HTMLElement): Promise<View> {
     </section>
     <section class="section" aria-labelledby="h-rec"><h2 id="h-rec">Latest forecasts</h2>
       <div class="scroll-x" tabindex="0" role="region" aria-label="Latest forecasts, scrolls sideways"><table class="ltable"><thead><tr><th>Trend</th><th>Made</th><th>For</th><th>Forecast (80% band)</th><th>Actual</th><th>Result</th></tr></thead><tbody id="recs">
-      ${[...led.forecasts].reverse().map((f) => rowHtml(f, name.get(f.id) ?? f.id)).join('')}</tbody></table></div>
-      ${led.forecasts.length > PREVIEW ? `<p><button type="button" class="chip" id="more" aria-expanded="false">Show all ${led.forecasts.length} forecasts</button></p>` : ''}</section>`;
+      ${listed.map((f) => rowHtml(f, name.get(f.id) ?? f.id)).join('')}</tbody></table></div>
+      ${listed.length > PREVIEW ? `<p><button type="button" class="chip" id="more" aria-expanded="false">Show the latest ${listed.length} forecasts</button></p>` : ''}</section>`;
 
   const recs = root.querySelector<HTMLTableSectionElement>('#recs')!;
   const fold = (open: boolean) => [...recs.rows].forEach((tr, i) => (tr.hidden = !open && i >= PREVIEW));
@@ -61,16 +67,14 @@ export default async function view(root: HTMLElement): Promise<View> {
     const open = more.getAttribute('aria-expanded') !== 'true';
     fold(open);
     more.setAttribute('aria-expanded', String(open));
-    more.textContent = open ? 'Show fewer' : `Show all ${led.forecasts.length} forecasts`;
+    more.textContent = open ? 'Show fewer' : `Show the latest ${listed.length} forecasts`;
   });
 
-  if (live.n >= 2) {
-    const byDay = new Map<string, LedgerRecord[]>();
-    for (const f of scored) byDay.set(f.target, [...(byDay.get(f.target) ?? []), f]);
-    let cum: LedgerRecord[] = [];
-    const pts = [...byDay].sort(([a], [b]) => a.localeCompare(b)).map(([t, fs]) => {
-      cum = cum.concat(fs);
-      return { x: Date.parse(t), y: cum.filter((f) => f.actual! >= f.low && f.actual! <= f.high).length / cum.length };
+  if (days.length >= 2) {
+    let cum: Tally | undefined;
+    const pts = days.map(([d, t]) => {
+      cum = addTally(cum, t);
+      return { x: Date.parse(d), y: cum.hit / cum.n };
     });
     const c = root.querySelector<HTMLCanvasElement>('#live-chart')!;
     const draw = () => drawLedgerChart(c, pts, { target: TARGET, ymin: 0, ymax: 1, xLabel: (x) => fmtDate(new Date(x)), fmt: (y) => pct(y) });

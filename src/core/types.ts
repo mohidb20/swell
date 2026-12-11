@@ -19,6 +19,8 @@ export interface Entity {
   desc?: string;
   /** Wikidata item, the stable identity of the thing across languages. */
   wd?: string;
+  /** The article's former title, if it was renamed: readers still arriving through the old one are counted too. */
+  alias?: string;
 }
 
 export type RawSeries = Partial<Record<Source, (number | null)[]>>;

@@ -4346,18 +4346,6 @@
   }
  },
  {
-  "name": "Magnificent Seven",
-  "category": "money",
-  "wiki": "Big_Tech",
-  "desc": "Largest and most influential technology companies in the world",
-  "wd": "Q3122864",
-  "median": 753,
-  "keys": {
-   "wiki": "Big_Tech",
-   "trends": "Magnificent Seven"
-  }
- },
- {
   "name": "Chegg",
   "category": "education",
   "wiki": "Chegg",
@@ -8631,18 +8619,6 @@
   }
  },
  {
-  "name": "Blood pressure",
-  "category": "health",
-  "wiki": "Hypertension",
-  "desc": "Long-term high blood pressure in the arteries",
-  "wd": "Q41861",
-  "median": 963,
-  "keys": {
-   "wiki": "Hypertension",
-   "trends": "high blood pressure"
-  }
- },
- {
   "name": "Cholesterol",
   "category": "health",
   "wiki": "Cholesterol",
@@ -9625,18 +9601,6 @@
   "keys": {
    "wiki": "Supreme_(brand)",
    "trends": "Supreme"
-  }
- },
- {
-  "name": "Off-White",
-  "category": "beauty",
-  "wiki": "Shades_of_white",
-  "desc": "Varieties of the color white",
-  "wd": "Q7460350",
-  "median": 321,
-  "keys": {
-   "wiki": "Shades_of_white",
-   "trends": "Off-White"
   }
  },
  {
@@ -11586,6 +11550,30 @@
   "keys": {
    "wiki": "Ukulele",
    "trends": "ukulele"
+  }
+ },
+ {
+  "name": "Big Tech",
+  "category": "money",
+  "wiki": "Big_Tech",
+  "desc": "Largest and most influential technology companies in the world",
+  "wd": "Q3122864",
+  "median": 750,
+  "keys": {
+   "wiki": "Big_Tech",
+   "trends": "Big Tech"
+  }
+ },
+ {
+  "name": "High blood pressure",
+  "category": "health",
+  "wiki": "Hypertension",
+  "desc": "Long-term high blood pressure in the arteries",
+  "wd": "Q41861",
+  "median": 930,
+  "keys": {
+   "wiki": "Hypertension",
+   "trends": "high blood pressure"
   }
  }
 ]

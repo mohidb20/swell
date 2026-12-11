@@ -92,12 +92,13 @@ for (const { e, c } of pick) {
   const from = addDays(end, -13).replaceAll('-', '');
   const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(e.keys.wiki)}/daily/${from}00/${end.replaceAll('-', '')}00`;
   let items: { timestamp: string; views: number }[] | null = null;
-  for (let i = 0; i < 3 && !items; i++) {
+  if (e.alias) continue; // a renamed page is the sum of two titles; the daily collection handles it
+  for (let i = 0; i < 4 && !items; i++) {
     try {
       const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
       if (r.ok) items = ((await r.json()) as { items: { timestamp: string; views: number }[] }).items;
       else if (r.status === 404) break;
-      else await sleep(2000 * (i + 1));
+      else await sleep(Math.min(90, Number(r.headers.get('retry-after')) || 2 * (i + 1)) * 1000);
     } catch {
       await sleep(2000 * (i + 1));
     }

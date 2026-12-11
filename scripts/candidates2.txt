@@ -41,7 +41,7 @@ Stock split|money|Stock split|stock split|
 Short squeeze|money|Short squeeze|short squeeze|
 GameStop|money|GameStop|GameStop|GameStop
 Palantir|money|Palantir Technologies|Palantir|Palantir
-Magnificent Seven|money|Magnificent Seven (stocks)|Magnificent Seven|
+Big Tech|money|Big Tech|Big Tech|
 Unemployment benefits|money|Unemployment benefits|unemployment benefits|
 Chegg|education|Chegg|Chegg|
 Duolingo|education|Duolingo|Duolingo|Duolingo
@@ -423,7 +423,7 @@ Depression|health|Major depressive disorder|depression|
 Autism|health|Autism|autism|
 Migraine|health|Migraine|migraine|
 Back pain|health|Back pain|back pain|
-Blood pressure|health|Hypertension|high blood pressure|
+High blood pressure|health|Hypertension|high blood pressure|
 Cholesterol|health|Cholesterol|cholesterol|
 Allergy|health|Allergy|allergies|
 Asthma|health|Asthma|asthma|
@@ -516,7 +516,7 @@ On Running|beauty|On (company)|On running shoes|
 Air Jordan|beauty|Air Jordan|Air Jordan|
 Yeezy|beauty|Yeezy|Yeezy|
 Supreme (brand)|beauty|Supreme (brand)|Supreme|
-Off-White|beauty|Off-White|Off-White|
+Off-White (brand)|beauty|Off-White (brand)|Off-White brand|
 Patagonia, Inc.|beauty|Patagonia, Inc.|Patagonia|
 The North Face|beauty|The North Face|North Face|
 Canada Goose|beauty|Canada Goose (clothing)|Canada Goose|

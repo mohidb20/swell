@@ -11,6 +11,8 @@ const REGISTRY = join(ROOT, 'data', 'registry.json');
 const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
 const trendsApi = createRequire(import.meta.url)('google-trends-api');
 const GEOS = ['US', 'GB', 'CA', 'AU', 'IN'];
+// shortcut: two Google calls per trend and Google throttles hard, so each run refreshes this many, stalest first; raise it if Google ever allows more.
+const BUDGET = 150;
 const sleep = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
 
 interface Extra {
@@ -65,13 +67,17 @@ async function main() {
   const startTime = new Date(Date.now() - 30 * 864e5);
   let blocked = 0;
   let done = 0;
-  for (const e of registry.filter((x) => x.origin === 'curated' && x.keys.trends)) {
+  // a refreshed id is moved to the end of byId, so the order of the file is the order of staleness
+  const age = new Map(Object.keys(out.byId).map((id, i) => [id, i]));
+  const queue = registry.filter((x) => x.origin === 'curated' && x.keys.trends).sort((a, b) => (age.get(a.id) ?? -1) - (age.get(b.id) ?? -1));
+  for (const e of queue.slice(0, BUDGET)) {
     if (blocked >= 3) break; // rate-limited: keep yesterday's values for the rest
     try {
       const keyword = e.keys.trends!;
       const rq = JSON.parse(await trendsApi.relatedQueries({ keyword, startTime })).default.rankedList as { rankedKeyword: { query: string; value: number; formattedValue: string }[] }[];
       await sleep(900);
       const geo = JSON.parse(await trendsApi.interestByRegion({ keyword, startTime, resolution: 'COUNTRY' })).default.geoMapData as { geoName: string; value: number[] }[];
+      delete out.byId[e.id];
       out.byId[e.id] = {
         q: (rq[0]?.rankedKeyword ?? []).slice(0, 6).map((k) => ({ q: k.query, v: k.value })),
         r: (rq[1]?.rankedKeyword ?? []).slice(0, 6).map((k) => ({ q: k.query, v: k.formattedValue })),

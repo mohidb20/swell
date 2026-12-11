@@ -21,7 +21,13 @@ export function fillGaps(v: (number | null)[]): number[] {
  */
 export function composite(e: Pick<ChunkEntity, 'scale' | 'series'>, n: number): (number | null)[] {
   const out: (number | null)[] = [];
+  // Wikipedia lags a day or so. Until it reports, a recent day would be judged on the other sources alone and jump for no real reason.
+  const lastWiki = e.series.wiki ? e.series.wiki.findLastIndex((x) => x != null) : n;
   for (let t = 0; t < n; t++) {
+    if (t > lastWiki) {
+      out.push(null);
+      continue;
+    }
     let sum = 0;
     let w = 0;
     for (const s of SOURCES) {

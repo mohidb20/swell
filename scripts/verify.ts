@@ -1,7 +1,7 @@
 /**
  * Verifies scripts/candidates.txt against the live Wikipedia API and writes data/verified.json.
  * A trend is accepted only if its page exists, is not a disambiguation page, is not a duplicate of another candidate,
- * and gets enough daily views over the last 90 days to be a stable signal. Run: npm run verify
+ * and gets enough daily views over the last 60 days to be a stable signal. Run: npm run verify
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -98,8 +98,17 @@ for (let i = 0; i < cands.length; i += 40) {
   await sleep(300);
 }
 
-const end = new Date(Date.now() - 864e5).toISOString().slice(0, 10).replaceAll('-', '');
-const start = new Date(Date.now() - 91 * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
+// 60 days of views, 50 articles per request
+const daily = new Map<string, number[]>();
+const pageTitles = [...new Set([...info.values()].filter((p) => p.missing === undefined).map((p) => p.title))];
+for (let i = 0; i < pageTitles.length; i += 50) {
+  const j = await getJson<{ query?: { pages?: { title: string; pageviews?: Record<string, number | null> }[] } }>(
+    `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageviews&pvipdays=60&titles=${encodeURIComponent(pageTitles.slice(i, i + 50).join('|'))}`,
+  );
+  if (!j) throw new Error('Wikipedia API unreachable');
+  for (const p of j.query?.pages ?? []) daily.set(p.title, Object.values(p.pageviews ?? {}).filter((v) => v != null));
+}
+
 const out: Verified[] = [...had];
 const rejected: string[] = [];
 const seen = new Map<string, string>(had.map((v) => [v.wiki.replaceAll('_', ' '), v.name]));
@@ -119,14 +128,9 @@ for (const c of cands) {
     continue;
   }
   const key = p.title.replaceAll(' ', '_');
-  const v = await getJson<{ items: { views: number }[] }>(
-    `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(key)}/daily/${start}00/${end}00`,
-  );
-  await sleep(350);
-  if (out.length % 25 === 0) console.log('verified', out.length, 'so far');
-  const views = (v?.items ?? []).map((x) => x.views).sort((a, b) => a - b);
+  const views = [...(daily.get(p.title) ?? [])].sort((a, b) => a - b);
   const median = views.length ? views[Math.floor(views.length / 2)] : 0;
-  if (views.length < 60) {
+  if (views.length < 55) {
     rejected.push(`${c.name}: only ${views.length} days of views`);
     continue;
   }

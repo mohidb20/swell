@@ -25,8 +25,17 @@ export interface Score {
 
 const sm = (p: number, a: number) => (Math.abs(p - a) / Math.max(1e-6, (Math.abs(p) + Math.abs(a)) / 2));
 
-export function score(ps: Pick<Prediction, 'mid' | 'low' | 'high' | 'naive' | 'actual'>[]): Score {
-  if (!ps.length) return { n: 0, coverage: 0, smape: 0, smapeNaive: 0, skill: 0 };
+type Scorable = Pick<Prediction, 'mid' | 'low' | 'high' | 'naive' | 'actual'>;
+
+/** Running totals a Score is made from. They add up, so old forecasts can be kept as one line per day. */
+export interface Tally {
+  n: number;
+  hit: number;
+  e: number;
+  en: number;
+}
+
+export function tally(ps: Scorable[]): Tally {
   let hit = 0;
   let e = 0;
   let en = 0;
@@ -35,7 +44,15 @@ export function score(ps: Pick<Prediction, 'mid' | 'low' | 'high' | 'naive' | 'a
     e += sm(p.mid, p.actual);
     en += sm(p.naive, p.actual);
   }
-  const n = ps.length;
+  return { n: ps.length, hit, e, en };
+}
+
+export const addTally = (a: Tally = { n: 0, hit: 0, e: 0, en: 0 }, b: Tally): Tally => ({ n: a.n + b.n, hit: a.hit + b.hit, e: a.e + b.e, en: a.en + b.en });
+
+export const score = (ps: Scorable[]): Score => fromTally(tally(ps));
+
+export function fromTally({ n, hit, e, en }: Tally): Score {
+  if (!n) return { n: 0, coverage: 0, smape: 0, smapeNaive: 0, skill: 0 };
   return { n, coverage: hit / n, smape: e / n, smapeNaive: en / n, skill: en > 0 ? 1 - e / en : 0 };
 }
 

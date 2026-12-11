@@ -74,8 +74,8 @@ describe('lifecycle stage', () => {
 
 describe('composite index', () => {
   it('re-normalises weights on days when a source is missing', () => {
-    const e = { scale: { wiki: 10, hn: 2 }, series: { wiki: [10, 20, null], hn: [2, null, 4] } };
-    const c = composite(e, 3);
+    const e = { scale: { wiki: 10, hn: 2 }, series: { wiki: [10, 20, null, 10], hn: [2, null, 4, 2] } };
+    const c = composite(e, 4);
     expect(c[0]).toBeCloseTo(1, 10);
     expect(c[1]).toBeCloseTo(2, 10); // wiki only
     expect(c[2]).toBeCloseTo(2, 10); // hn only

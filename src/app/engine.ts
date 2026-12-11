@@ -2,7 +2,7 @@ import type { Quality } from '../core/quality.ts';
 import type { Digest } from '../core/digest.ts';
 import type { Match } from '../core/similar.ts';
 import type { Analysis, Entity, IndexFile, RawSeries } from '../core/types.ts';
-import type { Prediction, Score } from '../core/backtest.ts';
+import type { Prediction, Score, Tally } from '../core/backtest.ts';
 
 export interface Row {
   id: string;
@@ -122,5 +122,6 @@ export interface LedgerRecord {
   scoredAt?: string;
 }
 
-export const ledger = async (): Promise<{ horizon: number; forecasts: LedgerRecord[] }> =>
+/** `past` holds totals per target day for forecasts settled over a week ago; `forecasts` the recent ones in full. */
+export const ledger = async (): Promise<{ horizon: number; past?: Record<string, Tally>; forecasts: LedgerRecord[] }> =>
   (await fetch(`${BASE}data/ledger.json`)).json();

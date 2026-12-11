@@ -8,6 +8,8 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { addTally, tally } from '../src/core/backtest.ts';
+import type { Tally } from '../src/core/backtest.ts';
 import { analyze, composite, medianScale } from '../src/core/lifecycle.ts';
 import { mentions, sameEntity, slug } from '../src/core/resolve.ts';
 import { SOURCES } from '../src/core/types.ts';
@@ -76,7 +78,7 @@ async function http(url: string, tries = 5): Promise<Response | null> {
       const told = Number(r.headers.get('retry-after'));
       if (r.status === 429 && paced) {
         wmStreak = 0;
-        wmGap = Math.min(2000, wmGap * 2);
+        wmGap = Math.min(7000, wmGap * 2); // anonymous clients get about 10 requests a minute
         wmCoolUntil = Math.max(wmCoolUntil, Date.now() + Math.min(told > 0 ? told : 10, 90) * 1000 + Math.random() * 500);
         log(`wikimedia rate limit: pausing all requests ${Math.min(told > 0 ? told : 10, 90)}s, spacing now ${wmGap}ms (${limited + 1} so far)`);
         i--; // a rate limit is not a failure of this request: wait out the shared pause and ask again (bounded below)
@@ -104,6 +106,52 @@ async function getWiki(title: string, start: string, end: string): Promise<DayMa
   const m: DayMap = new Map();
   for (const it of j.items) m.set(`${it.timestamp.slice(0, 4)}-${it.timestamp.slice(4, 6)}-${it.timestamp.slice(6, 8)}`, it.views);
   return m;
+}
+
+interface Batched {
+  days: DayMap;
+  redirect: boolean;
+}
+/**
+ * 60 days of views for 50 articles per request (the same numbers as getWiki, checked day by day). Yesterday is often still blank here: see the top-up in main.
+ * A title missing from the result was not fetched; an empty DayMap means the page does not exist.
+ */
+async function getWikiBatch(titles: string[]): Promise<Map<string, Batched>> {
+  const out = new Map<string, Batched>();
+  for (let i = 0; i < titles.length; i += 50) {
+    const batch = titles.slice(i, i + 50);
+    const r = await http(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageviews|info&pvipdays=${HISTORY}&titles=${encodeURIComponent(batch.join('|'))}`);
+    const text = r ? await r.text() : '';
+    if (!text.startsWith('{')) continue;
+    const q = (JSON.parse(text) as { query?: { normalized?: { from: string; to: string }[]; pages?: { title: string; missing?: boolean; redirect?: boolean; pageviews?: Record<string, number | null> }[] } }).query;
+    const norm = new Map((q?.normalized ?? []).map((x) => [x.from, x.to]));
+    const pages = new Map((q?.pages ?? []).map((p) => [p.title, p]));
+    for (const t of batch) {
+      const p = pages.get(norm.get(t) ?? t);
+      if (!p || (!p.missing && !p.pageviews)) continue;
+      out.set(t, { redirect: !!p.redirect, days: new Map(Object.entries(p.pageviews ?? {}).filter((x): x is [string, number] => x[1] != null)) });
+    }
+  }
+  return out;
+}
+
+/** Where each redirect now points (underscored titles). */
+async function redirectTargets(titles: string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  for (let i = 0; i < titles.length; i += 50) {
+    const batch = titles.slice(i, i + 50);
+    const r = await http(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.join('|'))}`);
+    const text = r ? await r.text() : '';
+    if (!text.startsWith('{')) continue;
+    const q = (JSON.parse(text) as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[] } }).query;
+    const norm = new Map((q?.normalized ?? []).map((x) => [x.from, x.to]));
+    const redir = new Map((q?.redirects ?? []).map((x) => [x.from, x.to]));
+    for (const t of batch) {
+      const to = redir.get(norm.get(t) ?? t);
+      if (to) out.set(t, to.replaceAll(' ', '_'));
+    }
+  }
+  return out;
 }
 
 /** Stories per day mentioning the query. Algolia caps results, so days older than the cap are left unknown. */
@@ -156,6 +204,9 @@ async function getTrends(keyword: string, start: string, end: string): Promise<D
     return 'blocked';
   }
 }
+
+/** The article, plus its former title if it was renamed (people still arrive through the redirect). */
+const wikiTitles = (e: Entity): string[] => [e.keys.wiki, e.alias].filter((t): t is string => !!t);
 
 async function pool<T, R>(items: T[], size: number, fn: (x: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
@@ -344,35 +395,64 @@ async function main() {
   const hist = (id: string) => prev.get(id) ?? ({ wiki: new Map(), trends: new Map(), hn: new Map() } as Record<Source, DayMap>);
 
   const wikiOk = new Set<string>();
-  const fetchWiki = async (e: Entity) => {
-    const m = await getWiki(e.keys.wiki!, start, end);
-    if (!m) return;
-    wikiOk.add(e.id);
-    if (!m.size) notFound.add(e.id);
-    m.forEach((v, d) => merged.get(e.id)!.wiki.set(d, v));
-  };
-  await pool(registry, 2, async (e) => {
-    const rec = hist(e.id);
-    merged.set(e.id, rec);
-    if (e.keys.wiki) await fetchWiki(e);
-    if (e.keys.hn) {
-      const m = await getHn(e.keys.hn, start, end);
-      note('hn', !!m);
-      m?.forEach((v, d) => rec.hn.set(d, v));
-    }
-  });
-  // Wikipedia rate-limits shared runner IPs. Retry only the requests that failed, in slower and slower rounds.
-  const wikiTrends = registry.filter((e) => e.keys.wiki);
-  for (const wait of [3000, 8000, 15000]) {
-    const failed = wikiTrends.filter((e) => !wikiOk.has(e.id));
-    if (!failed.length) break;
-    log(`retrying ${failed.length} Wikipedia pages after ${wait / 1000}s`);
-    await sleep(wait);
-    for (const e of failed) {
-      await fetchWiki(e);
-      await sleep(700);
+  const views = new Map<string, Batched>();
+  for (let round = 0; round < 3; round++) {
+    const todo = [...new Set(registry.flatMap(wikiTitles))].filter((t) => !views.has(t));
+    if (!todo.length) break;
+    log('wikipedia: fetching', todo.length, 'articles');
+    (await getWikiBatch(todo)).forEach((v, t) => views.set(t, v));
+    // A page that was renamed is now a redirect: its views are split between the old title and the new one, so follow the rename and count both.
+    const moved = registry.filter((e) => e.keys.wiki && views.get(e.keys.wiki)?.redirect);
+    const target = moved.length ? await redirectTargets(moved.map((e) => e.keys.wiki!)) : new Map<string, string>();
+    for (const e of moved) {
+      const to = target.get(e.keys.wiki!);
+      if (!to) continue;
+      if (registry.some((o) => o !== e && o.keys.wiki === to)) {
+        log('now redirects to a page already tracked:', e.name, '→', to);
+        if (e.origin === 'detected') registry = registry.filter((o) => o !== e);
+        else views.get(e.keys.wiki!)!.redirect = false;
+        continue;
+      }
+      log('page renamed:', e.name, e.keys.wiki, '→', to);
+      e.alias = e.keys.wiki;
+      e.keys.wiki = to;
+      delete e.scale.wiki; // frozen on a fraction of the real views
     }
   }
+  for (const e of registry) merged.set(e.id, hist(e.id));
+  const wikiTrends = registry.filter((e) => e.keys.wiki);
+  for (const e of wikiTrends) {
+    const main = views.get(e.keys.wiki!);
+    if (!main) continue;
+    wikiOk.add(e.id);
+    if (!main.days.size) notFound.add(e.id);
+    const old = e.alias ? views.get(e.alias)?.days : undefined;
+    main.days.forEach((v, d) => merged.get(e.id)!.wiki.set(d, v + (old?.get(d) ?? 0)));
+  }
+  await pool(registry.filter((e) => e.keys.hn), 4, async (e) => {
+    const m = await getHn(e.keys.hn!, start, end);
+    note('hn', !!m);
+    m?.forEach((v, d) => merged.get(e.id)!.hn.set(d, v));
+  });
+  // The batch endpoint lags a day behind the per-article one. Ask the slow one for yesterday, the moving trends first.
+  // shortcut: 15 minutes of it (about 150 trends at 10 requests a minute); the rest show yesterday tomorrow. Upgrade by registering an API client with Wikimedia.
+  const lastDay = existsSync(ARCHIVE) ? readdirSync(ARCHIVE).sort().pop() : undefined;
+  const calm = new Set((lastDay ? readJson<{ entities: { id: string; stage: string }[] }>(join(ARCHIVE, lastDay), { entities: [] }).entities : []).filter((x) => x.stage === 'steady').map((x) => x.id));
+  const behind = wikiTrends.filter((e) => wikiOk.has(e.id) && !merged.get(e.id)!.wiki.has(end)).sort((a, b) => Number(calm.has(a.id)) - Number(calm.has(b.id)));
+  const until = Date.now() + 15 * 60e3;
+  let topped = 0;
+  let blank = 0;
+  for (const e of behind) {
+    if (Date.now() > until || (blank >= 5 && !topped)) break; // five blanks in a row at the start: yesterday is not published yet
+    const days = await Promise.all(wikiTitles(e).map((t) => getWiki(t, addDays(end, -1), end)));
+    const v = days[0]?.get(end);
+    if (v == null) blank++;
+    else {
+      topped++;
+      merged.get(e.id)!.wiki.set(end, v + (days[1]?.get(end) ?? 0));
+    }
+  }
+  log('yesterday:', wikiTrends.length - behind.length + topped, 'of', wikiTrends.length, 'trends have it');
   stats.wiki = [wikiOk.size, wikiTrends.length - wikiOk.size];
   let trendsDown = 0;
   const lastTrends = (id: string) => [...merged.get(id)!.trends.keys()].sort().pop() ?? '';
@@ -470,7 +550,7 @@ async function main() {
     actual?: number;
     scoredAt?: string;
   };
-  const ledger = readJson<{ horizon: number; forecasts: Rec[] }>(join(PUB, 'ledger.json'), { horizon: HORIZON, forecasts: [] });
+  const ledger = readJson<{ horizon: number; past?: Record<string, Tally>; forecasts: Rec[] }>(join(PUB, 'ledger.json'), { horizon: HORIZON, forecasts: [] });
   const byId = new Map(all.map((e) => [e.id, composite(e, n)]));
   for (const f of ledger.forecasts) {
     if (f.status !== 'pending' || f.target > end) continue;
@@ -479,6 +559,11 @@ async function main() {
     if (actual != null) Object.assign(f, { status: 'scored', actual: +actual.toFixed(4), scoredAt: new Date().toISOString() });
     else if (daysBetween(f.target, end) > 5) f.status = 'void';
   }
+  // Every visitor downloads this file, so a forecast settled over a week ago is folded into its day's totals. The full record stays in the git history.
+  const cut = addDays(end, -7);
+  const past = (ledger.past ??= {});
+  for (const f of ledger.forecasts) if (f.target < cut && f.status === 'scored') past[f.target] = addTally(past[f.target], tally([{ ...f, actual: f.actual! }]));
+  ledger.forecasts = ledger.forecasts.filter((f) => f.target >= cut || f.status === 'pending');
   const have = new Set(ledger.forecasts.map((f) => f.key));
   for (const a of analyses) {
     const key = `${a.id}@${end}`;

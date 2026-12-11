@@ -22,7 +22,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <p>Not covered: TikTok, YouTube, Reddit, news. A trend that lives only there is invisible to Swell.</p>
 
     <h2 id="index">The attention index</h2>
-    <p>For each trend, each source is divided by that source's typical level (its median when the trend was first tracked, frozen from then on). The index is the weighted mean of the sources present that day (Wikipedia 50%, Trends 30%, HN 20%, renormalised when one is missing). 1.0 means "typical for this trend", 3.0 means three times typical.</p>
+    <p>For each trend, each source is divided by that source's typical level (its median when the trend was first tracked, frozen from then on). The index is the weighted mean of the sources present that day (Wikipedia 50%, Trends 30%, HN 20%, renormalised when one is missing; a recent day stays blank until Wikipedia reports it). 1.0 means "typical for this trend", 3.0 means three times typical.</p>
 
     <h2 id="stage">Stage and cross-source IDs</h2>
     <p>Each series is fitted with an asymmetric bell (baseline + a pulse that rises at one speed and decays at another). The fit gives a peak date and a range of equally plausible peak dates. If the peak is ahead, the trend is <b>emerging</b> or <b>rising</b>; within a couple of days either side it is <b>peaking</b>; behind us, <b>fading</b>. A trend with no real pulse is <b>steady</b> and is kept off the wave rather than forced onto it.</p>

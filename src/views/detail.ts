@@ -271,7 +271,8 @@ export default async function view(root: HTMLElement, params: Record<string, str
     analogueDraws.forEach((f) => f());
   });
 
-  void ledger().then((l) => {
+  // the ledger covers every trend, so it is only downloaded when someone opens this section
+  const loadLedger = () => void ledger().then((l) => {
     const mine = l.forecasts.filter((f) => f.id === e.id).reverse();
     const host = root.querySelector('#led');
     if (!host) return;
@@ -283,6 +284,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
           .join('')}</tbody></table>`
       : '<p class="muted">No forecasts logged for this trend yet.</p>';
   });
+  root.querySelector('#led')!.closest('details')!.addEventListener('toggle', loadLedger, { once: true });
 
   return {
     title: `${e.name}: ${STAGE_LABEL[a.stage]}, window ${row.window} · Swell`,
