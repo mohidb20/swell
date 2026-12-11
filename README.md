@@ -67,6 +67,8 @@ The model does not beat persistence at a 7-day horizon on this data, and the UI 
 | Model only when confidence is not low | −10% |
 | Model by stage: emerging / rising / peaking / fading / steady | +4% (12 forecasts) / −20% / −20% / −21% / −11% |
 
+Re-run on 2026-12-11 with 141 trends and 1,974 forecasts, the shipped model is −13% and the 25/75 blend is +1.3% (+1.5% on the first half of the data, +1.0% on the second). That is the same answer on a bigger sample, still inside noise.
+
 Nothing clears noise, so I kept the model rather than ship a 1% blend as "skill". Its value is the peak-date *range* and the honest band, not the point forecast. (The −15% here is on 819 forecasts across all 63 trends; the −12% above was the earlier 57-trend run.) The live ledger started on 2026-12-09; its first forecasts are scored on 2026-12-16. Until it fills up, the backtest is the only evidence and it is optimistic: trends were picked or detected *because* they were already moving.
 
 ## Architecture
