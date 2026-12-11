@@ -1,6 +1,6 @@
 import { BASE, load } from '../app/engine.ts';
 import type { Row } from '../app/engine.ts';
-import { esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { downloadCsv, esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { go } from '../app/router.ts';
 import { watched } from '../app/watch.ts';
@@ -88,6 +88,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <div class="bento" id="bento"></div>
     <div class="toolbar">
       <h2 style="margin:0;font-size:var(--step-2)">Trends <span class="muted" id="count" role="status"></span></h2>
+      <button class="btn" id="csv" type="button">Download CSV</button>
       <label class="catpick muted">Category
         <select id="cat">
           <option value="all">All categories</option>
@@ -224,6 +225,12 @@ export default async function view(root: HTMLElement): Promise<View> {
     refresh();
   });
 
+  root.querySelector('#csv')!.addEventListener('click', () =>
+    downloadCsv('swell-trends.csv', [
+      ['trend', 'category', 'stage', 'window_score', 'days_to_peak', 'days_to_peak_low', 'days_to_peak_high', 'days_since_peak', 'level_vs_typical', 'daily_growth'],
+      ...list.map((r) => [r.name, r.category, r.stage, r.window, r.daysToPeak?.mid ?? null, r.daysToPeak?.low ?? null, r.daysToPeak?.high ?? null, r.daysSincePeak, +r.level.toFixed(3), +r.growth.toFixed(4)]),
+    ]),
+  );
   root.querySelector('#hsearch')!.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = root.querySelector<HTMLInputElement>('#hq')!.value.trim();

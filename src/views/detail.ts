@@ -1,6 +1,6 @@
 import { BASE, detail, ledger, load, similar } from '../app/engine.ts';
 import { extras } from '../app/wiki.ts';
-import { dateAt, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { dateAt, downloadCsv, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { pulse } from '../core/forecast.ts';
 import { FOLLOW, WINDOW } from '../core/similar.ts';
@@ -63,6 +63,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
         <span class="stat"><span style="font-size:var(--step-1)">${peakText(row)}</span><small>Confidence: ${a.confidence} (${confWhy})</small></span>
         <a class="btn" href="${BASE}compare/?t=${e.id}">Compare</a>
         <button class="btn" id="watch" type="button" aria-pressed="${watched().has(e.id)}">Watch</button>
+        <button class="btn" id="csv" type="button">Download CSV</button>
         <button class="btn" id="share" type="button">Copy link</button>
       </div>
     </header>
@@ -159,6 +160,12 @@ export default async function view(root: HTMLElement, params: Record<string, str
   root.querySelector('#watch')!.addEventListener('click', (ev) => {
     (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(toggleWatch(e.id)));
   });
+  root.querySelector('#csv')!.addEventListener('click', () =>
+    downloadCsv(`${e.id}.csv`, [
+      ['date', 'attention_index', 'wikipedia_views', 'google_trends_relative', 'hacker_news_stories'],
+      ...Array.from({ length: n }, (_, i) => [dateAt(start, i).toISOString().slice(0, 10), a.index[i], series.wiki?.[i] ?? null, series.trends?.[i] ?? null, series.hn?.[i] ?? null]),
+    ]),
+  );
   root.querySelector('#share')!.addEventListener('click', async (ev) => {
     const b = ev.currentTarget as HTMLButtonElement;
     if (navigator.share) await navigator.share({ title: `${e.name} on Swell`, url: location.href }).catch(() => {});

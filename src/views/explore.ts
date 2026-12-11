@@ -1,5 +1,5 @@
 import { analyzeSeries, BASE, load } from '../app/engine.ts';
-import { dateAt, esc, fmtDate, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { dateAt, downloadCsv, esc, fmtDate, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
 import { catalog, entity, extras, history, languages, news, suggest, summary, topArticles, viewsRange } from '../app/wiki.ts';
@@ -293,10 +293,7 @@ ${ex && Object.keys(ex.trending).length ? `<section class="section"><h2>Trending
     });
     out.querySelector('#csv')!.addEventListener('click', () => {
       const t0 = Date.parse(h.start);
-      const csv = 'date,views\n' + h.views.map((v, i) => `${iso(t0 + i * 864e5)},${v}`).join('\n') + '\n';
-      const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: `${s.key}-pageviews.csv` });
-      link.click();
-      URL.revokeObjectURL(link.href);
+      downloadCsv(`${s.key}-pageviews.csv`, [['date', 'views'], ...h.views.map((v, i) => [iso(t0 + i * 864e5), v])]);
     });
     const ro = new ResizeObserver(draw);
     ro.observe(now);

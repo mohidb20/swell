@@ -121,6 +121,13 @@ copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
 const lastmod = index.updated.slice(0, 10);
 const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
+// ---- feed: one entry per data day, the trends with the most climb left ----
+const best = [...analyses].filter(([, { a }]) => a.window > 0).sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 8);
+const when = index.updated;
+put('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Swell: trends with room left</title><id>${SITE}</id><updated>${when}</updated><link href="${SITE}" /><link rel="self" href="${SITE}feed.xml" />
+<entry><title>${esc(`Swell, ${when.slice(0, 10)}: ${best.length} trends still climbing`)}</title><id>${SITE}#${when.slice(0, 10)}</id><updated>${when}</updated><link href="${SITE}" />
+<content type="html">${esc(`<ol>${best.map(([id, { a, name }]) => `<li><a href="${SITE}t/${id}/">${esc(name)}</a>: ${STAGE_LABEL[a.stage]}, window ${a.window}, ${peakText({ stage: a.stage, daysToPeak: a.daysToPeak, daysSincePeak: a.daysSincePeak })}</li>`).join('')}</ol>`)}</content></entry></feed>\n`);
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- service worker ----
