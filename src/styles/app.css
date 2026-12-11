@@ -865,15 +865,6 @@ html:not(.ready) .foot {
 .toolbar h2 {
   margin-right: auto;
 }
-.steady-strip {
-  margin-top: var(--s3);
-  font-size: var(--step--1);
-  color: var(--muted);
-}
-.steady-strip a {
-  display: inline-block;
-  margin: 0 var(--s3) var(--s1) 0;
-}
 
 .table {
   border-radius: var(--r2);
@@ -1586,7 +1577,6 @@ ul.plain {
   .card,
   .table,
   .chartbox,
-  .stage3d,
   .picks li,
   .note,
   .hero.home,
@@ -2039,9 +2029,6 @@ html {
 body::before {
   display: none;
 }
-:root[data-theme='dark'] .orbs {
-  filter: brightness(0.7) saturate(0.8);
-}
 
 /* the header is one raised, frosted bar; the open page is a pressed-in nav well */
 .top .page {
@@ -2185,80 +2172,7 @@ body::before {
   -webkit-background-clip: text;
   background-clip: text;
 }
-.orbs {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
-.orb {
-  position: absolute;
-  display: block;
-  border-radius: 50%;
-}
-.o-cream {
-  width: 11rem;
-  aspect-ratio: 1;
-  top: 2rem;
-  right: 25%;
-  background: radial-gradient(circle at 34% 28%, #fffaf0 0, #f8ebcf 42%, #efd6a8 100%);
-  box-shadow: inset -10px -12px 24px rgb(214 176 110 / 0.35), 14px 20px 32px rgb(130 145 180 / 0.4);
-}
-.o-peach {
-  width: 15rem;
-  aspect-ratio: 1;
-  top: 4rem;
-  right: -3.5rem;
-  background: radial-gradient(circle at 34% 28%, #fff4e8 0, #fadcc2 46%, #f1bf9a 100%);
-  box-shadow: inset -14px -16px 30px rgb(214 150 110 / 0.35), 16px 22px 36px rgb(130 145 180 / 0.35);
-}
-.o-sky {
-  width: 4.2rem;
-  aspect-ratio: 1;
-  top: 11rem;
-  right: 44%;
-  background: radial-gradient(circle at 34% 28%, #f0f8ff 0, #c4dbef 50%, #9fc0de 100%);
-  box-shadow: inset -6px -8px 14px rgb(100 140 180 / 0.35), 8px 12px 20px rgb(130 145 180 / 0.4);
-}
-.o-gold {
-  width: 5.5rem;
-  aspect-ratio: 1;
-  top: 1.5rem;
-  right: 6%;
-  background: radial-gradient(circle at 35% 28%, #fff0a8 0, #f6c33a 48%, #d79410 100%);
-  box-shadow: inset -8px -10px 18px rgb(160 90 0 / 0.35), 10px 14px 24px rgb(130 120 100 / 0.4);
-}
-.o-ring {
-  width: 8rem;
-  aspect-ratio: 1;
-  top: 1.5rem;
-  right: 43%;
-  border: 1.1rem solid #bcd3e6;
-  background: radial-gradient(circle, #f5cfe0 0 55%, #e8b6cd 100%);
-  box-shadow: inset 5px 6px 12px rgb(110 140 175 / 0.45), 10px 14px 24px rgb(130 145 180 / 0.4);
-}
-@media (max-width: 900px) {
-  .o-ring,
-  .o-sky {
-    display: none;
-  }
-  .o-cream {
-    width: 6rem;
-    right: 30%;
-    top: -1.5rem;
-  }
-  .o-peach {
-    width: 8rem;
-    top: -2rem;
-    right: -2.5rem;
-  }
-  .o-gold {
-    width: 3.2rem;
-    top: 4rem;
-    right: 5%;
-  }
-}
+
 /* the three top trends take the reference's pink, cream and blue card fills */
 .tile {
   background: linear-gradient(155deg, var(--surface-hi), var(--pink));
@@ -2457,13 +2371,9 @@ body::before {
 .chartbox canvas.tall {
   aspect-ratio: 16 / 7;
 }
-.stage3d canvas {
-  aspect-ratio: 16 / 7;
-}
 
 /* lists: no underline noise; the row is the target */
-.rank,
-.landlist {
+.rank{
   background: var(--surface);
   border-radius: var(--r2);
   box-shadow: var(--raised);
@@ -2474,28 +2384,18 @@ body::before {
 }
 .rank a,
 .ltable td a,
-.landlist a,
 .trend-list a {
   font-weight: 650;
   text-decoration: none;
 }
 .rank a:hover,
 .ltable td a:hover,
-.landlist a:hover,
 .trend-list a:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-.landlist {
-  box-shadow: none;
-  background: none;
-  padding: 0;
-  gap: var(--s2) var(--s5);
-}
-.sfold > .landlist {
-  margin: 0 var(--s5) var(--s5);
-}
+
 .ltable tbody tr:hover td {
   background: color-mix(in srgb, var(--text) 4%, transparent);
 }
@@ -2600,8 +2500,7 @@ kbd {
   .doc .prose {
     padding: var(--s5);
   }
-  .rank,
-  .landlist {
+  .rank{
     padding-inline: var(--s4);
   }
 }

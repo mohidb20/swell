@@ -518,9 +518,7 @@ kbd {
 .hero.home .sbox {
   width: min(100%, 34rem);
 }
-.orbs {
-  display: none;
-}
+
 .since {
   border-left: 0;
   padding: 0;
