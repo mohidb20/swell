@@ -5,18 +5,20 @@ import { go } from './router.ts';
 const html = document.documentElement;
 const themeBtn = document.getElementById('theme') as HTMLButtonElement;
 
-const isDark = () => (html.dataset.theme ? html.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches);
+// light is the default look; dark only when the visitor has picked it
+const isDark = () => html.dataset.theme === 'dark';
 
 export function toggleTheme() {
   const next = isDark() ? 'light' : 'dark';
-  html.dataset.theme = next;
+  if (next === 'dark') html.dataset.theme = 'dark';
+  else delete html.dataset.theme;
   try {
     localStorage.setItem('swell-theme', next);
   } catch {
     /* private mode: the choice just will not persist */
   }
   syncTheme();
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0a0c11' : '#f4f5f8');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#22262e' : '#e5e9f1');
   dispatchEvent(new Event('swell-theme'));
 }
 

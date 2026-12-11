@@ -95,6 +95,7 @@ export default async function view(root: HTMLElement): Promise<View> {
         </form>
         <p class="since" id="since" hidden></p>
       </div>
+      <div class="orbs" aria-hidden="true"><i class="orb o-ring"></i><i class="orb o-cream"></i><i class="orb o-peach"></i><i class="orb o-sky"></i><i class="orb o-gold"></i></div>
       <div class="swell" id="swell"></div>
     </section>
     <section class="top3" aria-labelledby="h-top">

@@ -54,106 +54,96 @@
   --step-3: clamp(2rem, 1.5rem + 2.4vw, 3.3rem);
   --step-4: clamp(2.5rem, 1.7rem + 4vw, 4.8rem);
 
-  /* Dark first: near-black, solid tiles with a hairline edge, colour carried by glow and gradient. */
-  color-scheme: dark;
-  --bg: #0a0c11;
-  --surface: #12151c;
-  --surface-2: #1a1e28;
-  --edge: rgb(255 255 255 / 0.09);
-  --line: rgb(255 255 255 / 0.08);
-  --shadow: rgb(0 0 0 / 0.55);
-  --text: #f3f5f9;
-  --muted: #a1aabd;
-  --accent: #ff8a4c;
-  --accent-2: #ff4f8b;
-  --on-accent: #1a0a04;
-  --emerging: #3ee6b8;
-  --rising: #5ab8ff;
-  --peaking: #ff9150;
-  --fading: #b99bff;
-  --steady: #a1aabd;
-  --band: rgb(255 255 255 / 0.06);
-  --glow-a: rgb(255 80 140 / 0.24);
-  --glow-b: rgb(110 90 255 / 0.30);
-  --glow-c: rgb(30 190 200 / 0.16);
-  /* compare lines: kept apart from the stage colours so a line never reads as a lifecycle stage */
-  --c1: #f4d35e;
-  --c2: #f27aa5;
-  --c3: #9be564;
-  --c4: #f3f5f9;
-  --fade: #3a4252; /* far end of the 3D terrain wires, as a hex the WebGL code can read */
-
-  /* depth: a hairline edge and one soft drop shadow, no paired highlights */
-  --raised-xs: 0 0 0 1px var(--edge);
-  --raised-sm: 0 0 0 1px var(--edge), 0 6px 16px -8px var(--shadow);
-  --raised: 0 0 0 1px var(--edge), 0 18px 40px -22px var(--shadow);
-  --raised-lg: 0 0 0 1px var(--edge), 0 30px 70px -26px var(--shadow);
-  --inset-sm: inset 0 0 0 1px var(--edge);
-  --inset: inset 0 0 0 1px var(--edge);
-  --groove: inset 0 0 0 1px var(--edge);
-  --convex: var(--surface-2);
-  --concave: var(--surface-2);
-  --glass: color-mix(in srgb, var(--bg) 62%, transparent);
-  --glow: color-mix(in srgb, var(--accent) 45%, transparent);
-  --grad: linear-gradient(135deg, var(--accent), var(--accent-2));
-}
-:root[data-theme='light'] {
+  /* Soft pastel neumorphism: one pale surface, every raised shape lit from the top left. */
   color-scheme: light;
-  --bg: #f4f5f8;
-  --surface: #ffffff;
-  --surface-2: #eceef4;
-  --edge: rgb(15 23 42 / 0.09);
-  --line: rgb(15 23 42 / 0.09);
-  --shadow: rgb(30 41 80 / 0.16);
-  --text: #0e1220;
-  --muted: #535c72;
-  --accent: #ab3206;
-  --accent-2: #b81c5a;
-  --on-accent: #ffffff;
-  --emerging: #0a735e;
-  --rising: #1257a8;
-  --peaking: #b03708;
-  --fading: #6140ad;
-  --steady: #535c72;
-  --band: rgb(15 23 42 / 0.06);
-  --glow-a: rgb(255 140 90 / 0.30);
-  --glow-b: rgb(140 120 255 / 0.26);
-  --glow-c: rgb(60 200 190 / 0.20);
+  --bg: #e5e9f1;
+  --surface: #e9edf5;
+  --surface-2: #dfe4ee;
+  --surface-hi: #f6f8fc;
+  --hi: rgb(255 255 255 / 0.95);
+  --lo: rgb(142 157 188 / 0.5);
+  --edge: rgb(120 135 165 / 0.2);
+  --line: rgb(80 95 130 / 0.16);
+  --shadow: rgb(120 135 165 / 0.45);
+  --text: #1c2237;
+  --muted: #586179;
+  --accent: #b0336a;
+  --accent-2: #c4572a;
+  --on-accent: #2a1830;
+  --emerging: #0a6f5a;
+  --rising: #1a55a3;
+  --peaking: #a8420a;
+  --fading: #5b3fa3;
+  --steady: #586179;
+  --band: rgb(80 95 130 / 0.07);
+  /* the reference palette */
+  --pink: #f5d2e0;
+  --peach: #f9dcc6;
+  --cream: #f8ecd1;
+  --sky: #cfe0f1;
+  --lav: #ddd7f0;
+  --gold: #f2b632;
+  --glow-a: rgb(245 210 224 / 0.8);
+  --glow-b: rgb(207 224 241 / 0.8);
+  --glow-c: rgb(249 220 198 / 0.7);
+  /* compare lines: kept apart from the stage colours so a line never reads as a lifecycle stage */
   --c1: #7d6200;
   --c2: #ad2860;
   --c3: #35700a;
-  --c4: #0e1220;
-  --fade: #cfd5e2;
+  --c4: #1c2237;
+  --fade: #c3cbdb; /* far end of the 3D terrain wires, as a hex the WebGL code can read */
+
+  --raised-xs: 3px 3px 7px var(--lo), -3px -3px 7px var(--hi);
+  --raised-sm: 6px 6px 14px var(--lo), -6px -6px 14px var(--hi);
+  --raised: 10px 10px 26px var(--lo), -10px -10px 26px var(--hi);
+  --raised-lg: 18px 18px 42px var(--lo), -14px -14px 34px var(--hi);
+  --inset-sm: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  --inset: inset 5px 5px 11px var(--lo), inset -5px -5px 11px var(--hi);
+  --groove: inset 2px 2px 5px var(--lo), inset -2px -2px 5px var(--hi);
+  --convex: linear-gradient(145deg, var(--surface-hi), var(--surface-2));
+  --concave: linear-gradient(145deg, var(--surface-2), var(--surface-hi));
+  --glass: color-mix(in srgb, var(--surface) 72%, transparent);
+  --glow: rgb(196 87 42 / 0.35);
+  --grad: linear-gradient(135deg, var(--pink), var(--peach));
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    color-scheme: light;
-    --bg: #f4f5f8;
-    --surface: #ffffff;
-    --surface-2: #eceef4;
-    --edge: rgb(15 23 42 / 0.09);
-    --line: rgb(15 23 42 / 0.09);
-    --shadow: rgb(30 41 80 / 0.16);
-    --text: #0e1220;
-    --muted: #535c72;
-    --accent: #ab3206;
-    --accent-2: #b81c5a;
-    --on-accent: #ffffff;
-    --emerging: #0a735e;
-    --rising: #1257a8;
-    --peaking: #b03708;
-    --fading: #6140ad;
-    --steady: #535c72;
-    --band: rgb(15 23 42 / 0.06);
-    --glow-a: rgb(255 140 90 / 0.30);
-    --glow-b: rgb(140 120 255 / 0.26);
-    --glow-c: rgb(60 200 190 / 0.20);
-    --c1: #7d6200;
-    --c2: #ad2860;
-    --c3: #35700a;
-    --c4: #0e1220;
-    --fade: #cfd5e2;
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #22262e;
+  --surface: #262b34;
+  --surface-2: #1e2229;
+  --surface-hi: #2f3440;
+  --hi: rgb(255 255 255 / 0.055);
+  --lo: rgb(6 8 12 / 0.6);
+  --edge: rgb(255 255 255 / 0.07);
+  --line: rgb(255 255 255 / 0.1);
+  --shadow: rgb(0 0 0 / 0.5);
+  --text: #eef0f6;
+  --muted: #a3abbf;
+  --accent: #f3a6c4;
+  --accent-2: #f6c3a0;
+  --on-accent: #2a1830;
+  --emerging: #5be0bd;
+  --rising: #7cb8f5;
+  --peaking: #ffa070;
+  --fading: #b9a2f5;
+  --steady: #a3abbf;
+  --band: rgb(255 255 255 / 0.06);
+  --pink: #4a3340;
+  --peach: #4b3b33;
+  --cream: #4a4636;
+  --sky: #313f52;
+  --lav: #3b3852;
+  --gold: #e0a52a;
+  --glow-a: rgb(120 70 100 / 0.5);
+  --glow-b: rgb(60 90 130 / 0.5);
+  --glow-c: rgb(120 90 60 / 0.4);
+  --c1: #f4d35e;
+  --c2: #f27aa5;
+  --c3: #9be564;
+  --c4: #eef0f6;
+  --fade: #3a4252;
+  --glow: rgb(243 166 196 / 0.3);
+  --grad: linear-gradient(135deg, #f3b7cf, #f6cfae);
 }
 
 /* ---------- base ---------- */
@@ -2090,4 +2080,329 @@ main {
   min-width: 0;
   background: var(--surface-2);
   box-shadow: none;
+}
+
+/* ---------- pastel neumorphism (matches the reference): the last word on every surface ---------- */
+html {
+  background: var(--bg);
+}
+body {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--bg) 70%, #fff) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 88%, #7d8aa8) 100%) fixed;
+}
+:root[data-theme='dark'] body {
+  background: linear-gradient(135deg, #272c35 0%, var(--bg) 45%, #1b1e25 100%) fixed;
+}
+body::before {
+  display: none;
+}
+:root[data-theme='dark'] .orbs {
+  filter: brightness(0.7) saturate(0.8);
+}
+
+/* the header is one raised, frosted bar; the open page is a pressed-in nav well */
+.top .page {
+  background: var(--glass);
+  box-shadow: var(--raised);
+}
+.nav a[aria-current='page'],
+.more:has([aria-current='page']) summary {
+  color: var(--text);
+  background: var(--surface-hi);
+  box-shadow: var(--raised-xs);
+}
+.nav a:hover,
+.more summary:hover,
+.more[open] summary {
+  background: transparent;
+  box-shadow: var(--inset-sm);
+}
+.menu {
+  background: var(--surface);
+  box-shadow: var(--raised-lg);
+}
+.icon-btn,
+.totop {
+  background: var(--convex);
+  box-shadow: var(--raised-xs);
+}
+.icon-btn:hover {
+  background: var(--convex);
+  color: var(--accent);
+}
+.icon-btn:active,
+.totop:active {
+  box-shadow: var(--inset-sm);
+  transform: none;
+}
+
+/* buttons and chips: raised when idle, pressed in when on */
+.btn,
+.chip {
+  background: var(--convex);
+  box-shadow: var(--raised-xs);
+  transition: box-shadow var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+.btn:hover,
+.chip:hover {
+  background: var(--convex);
+  color: var(--accent);
+}
+.btn:active,
+.chip:active,
+.btn[aria-pressed='true'],
+.chip[aria-pressed='true'] {
+  background: var(--concave);
+  box-shadow: var(--inset-sm);
+}
+.btn[aria-pressed='true'],
+.chip[aria-pressed='true'] {
+  color: var(--c, var(--accent));
+}
+.sbox .btn {
+  background: var(--grad);
+  color: var(--on-accent);
+  box-shadow: var(--raised-sm);
+}
+.sbox .btn:active {
+  box-shadow: var(--inset-sm);
+}
+
+/* fields are pressed-in wells with a hairline rim, like the reference's pill inputs */
+.sbox input,
+.hero.home .sbox input,
+.filter,
+.palette input,
+.catpick select,
+.add select {
+  background: var(--surface);
+  box-shadow: var(--inset-sm), 0 0 0 1px var(--edge);
+  border: 0;
+}
+.sbox ul {
+  background: var(--surface);
+  box-shadow: var(--raised);
+}
+
+/* every card, tile and panel sits on the surface */
+.card,
+.chartbox,
+.table,
+.scroll-x,
+.sfold {
+  background: var(--surface);
+  box-shadow: var(--raised);
+}
+.sfold .scroll-x {
+  box-shadow: none;
+  background: none;
+}
+.sfold .card {
+  background: var(--surface-2);
+  box-shadow: var(--inset-sm);
+}
+.note {
+  background: linear-gradient(var(--accent), var(--accent)) 14px 50% / 3px calc(100% - 28px) no-repeat, var(--surface);
+  box-shadow: var(--inset-sm);
+}
+.eyebrow,
+.live {
+  background: var(--surface);
+  box-shadow: var(--inset-sm);
+}
+.trow:hover,
+.trow:focus-visible {
+  background: var(--surface);
+  box-shadow: var(--inset-sm);
+}
+.meter i {
+  background: var(--surface);
+  box-shadow: var(--groove);
+}
+.meter i::after {
+  box-shadow: none;
+}
+.toast {
+  box-shadow: var(--raised-lg);
+}
+
+/* hero: a pastel card with soft 3D objects, as in the reference */
+.hero.home {
+  background: linear-gradient(165deg, var(--surface-hi) 0%, var(--lav) 42%, var(--pink) 100%);
+  box-shadow: var(--raised-lg);
+}
+.hero.home::before {
+  background: radial-gradient(60% 70% at 0% 0%, color-mix(in srgb, #fff 50%, transparent), transparent 70%);
+}
+.hero.home h1 {
+  font-weight: 800;
+}
+.hero h1 em {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.orbs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.orb {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.o-cream {
+  width: 11rem;
+  aspect-ratio: 1;
+  top: 2rem;
+  right: 25%;
+  background: radial-gradient(circle at 34% 28%, #fffaf0 0, #f8ebcf 42%, #efd6a8 100%);
+  box-shadow: inset -10px -12px 24px rgb(214 176 110 / 0.35), 14px 20px 32px rgb(130 145 180 / 0.4);
+}
+.o-peach {
+  width: 15rem;
+  aspect-ratio: 1;
+  top: 4rem;
+  right: -3.5rem;
+  background: radial-gradient(circle at 34% 28%, #fff4e8 0, #fadcc2 46%, #f1bf9a 100%);
+  box-shadow: inset -14px -16px 30px rgb(214 150 110 / 0.35), 16px 22px 36px rgb(130 145 180 / 0.35);
+}
+.o-sky {
+  width: 4.2rem;
+  aspect-ratio: 1;
+  top: 11rem;
+  right: 44%;
+  background: radial-gradient(circle at 34% 28%, #f0f8ff 0, #c4dbef 50%, #9fc0de 100%);
+  box-shadow: inset -6px -8px 14px rgb(100 140 180 / 0.35), 8px 12px 20px rgb(130 145 180 / 0.4);
+}
+.o-gold {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  top: 1.5rem;
+  right: 6%;
+  background: radial-gradient(circle at 35% 28%, #fff0a8 0, #f6c33a 48%, #d79410 100%);
+  box-shadow: inset -8px -10px 18px rgb(160 90 0 / 0.35), 10px 14px 24px rgb(130 120 100 / 0.4);
+}
+.o-ring {
+  width: 8rem;
+  aspect-ratio: 1;
+  top: 1.5rem;
+  right: 43%;
+  border: 1.1rem solid #bcd3e6;
+  background: radial-gradient(circle, #f5cfe0 0 55%, #e8b6cd 100%);
+  box-shadow: inset 5px 6px 12px rgb(110 140 175 / 0.45), 10px 14px 24px rgb(130 145 180 / 0.4);
+}
+@media (max-width: 900px) {
+  .o-ring,
+  .o-sky {
+    display: none;
+  }
+  .o-cream {
+    width: 6rem;
+    right: 30%;
+    top: -1.5rem;
+  }
+  .o-peach {
+    width: 8rem;
+    top: -2rem;
+    right: -2.5rem;
+  }
+  .o-gold {
+    width: 3.2rem;
+    top: 4rem;
+    right: 5%;
+  }
+}
+/* the three top trends take the reference's pink, cream and blue card fills */
+.tile {
+  background: linear-gradient(155deg, var(--surface-hi), var(--pink));
+  box-shadow: var(--raised);
+}
+.tile:nth-child(2) {
+  background: linear-gradient(155deg, var(--surface-hi), var(--cream));
+}
+.tile:nth-child(3) {
+  background: linear-gradient(155deg, var(--surface-hi), var(--sky));
+}
+.tile::before,
+.tile::after {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--raised-lg);
+  }
+}
+
+/* phones: a row of round pastel buttons, like the reference's bottom bar */
+@media (max-width: 860px) {
+  .dock {
+    gap: 0;
+    padding: 0.5rem 0.4rem 0.4rem;
+    background: var(--glass);
+    box-shadow: var(--raised);
+    border-radius: 32px;
+  }
+  .dock > a,
+  .dock summary {
+    min-height: 0;
+    gap: 0.2rem;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 0.66rem;
+    color: var(--muted);
+  }
+  .dock svg {
+    box-sizing: content-box;
+    width: 1.35rem;
+    height: 1.35rem;
+    padding: 0.7rem;
+    border-radius: 50%;
+    background: var(--tint, var(--surface));
+    box-shadow: var(--raised-xs);
+    color: var(--text);
+  }
+  .dock > :nth-child(1) {
+    --tint: var(--cream);
+  }
+  .dock > :nth-child(2) {
+    --tint: var(--peach);
+  }
+  .dock > :nth-child(3) {
+    --tint: var(--lav);
+  }
+  .dock > :nth-child(4) {
+    --tint: var(--pink);
+  }
+  .dock > :nth-child(5) {
+    --tint: var(--sky);
+  }
+  .dock > a[aria-current='page'],
+  .dock .more:has([aria-current='page']) summary {
+    color: var(--text);
+    background: none;
+  }
+  .dock > a[aria-current='page'] svg,
+  .dock .more:has([aria-current='page']) summary svg {
+    background: var(--surface-hi);
+    box-shadow: var(--raised-sm);
+    color: var(--accent);
+  }
+  .dock summary:hover {
+    box-shadow: none;
+  }
+  main {
+    padding-bottom: 8.5rem;
+  }
+  .foot {
+    padding-bottom: 8rem;
+  }
+  .toast,
+  .totop {
+    bottom: calc(7rem + env(safe-area-inset-bottom));
+  }
 }
