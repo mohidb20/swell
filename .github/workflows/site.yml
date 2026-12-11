@@ -47,6 +47,7 @@ jobs:
           git config user.email "swell-bot@users.noreply.github.com"
           git add data public/data
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
+          git pull -q --rebase # a code push may have landed while the data was being collected
           git push
       # Optional, slower jobs run after the audited data is already committed, so they can never cost a day of data.
       - name: Attention by Wikipedia language edition
@@ -66,6 +67,7 @@ jobs:
           git config user.email "swell-bot@users.noreply.github.com"
           git add data public/data
           git diff --cached --quiet || git commit -m "data: $(date -u +%F)"
+          git pull -q --rebase # a code push may have landed while the data was being collected
           git push
 
       - run: npm run build
