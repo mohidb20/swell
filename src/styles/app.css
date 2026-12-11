@@ -2084,13 +2084,11 @@ main {
 
 /* ---------- pastel neumorphism (matches the reference): the last word on every surface ---------- */
 html {
-  background: var(--bg);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--bg) 70%, #fff) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 88%, #7d8aa8) 100%) var(--bg);
+  min-height: 100%;
 }
-body {
-  background: linear-gradient(135deg, color-mix(in srgb, var(--bg) 70%, #fff) 0%, var(--bg) 45%, color-mix(in srgb, var(--bg) 88%, #7d8aa8) 100%) fixed;
-}
-:root[data-theme='dark'] body {
-  background: linear-gradient(135deg, #272c35 0%, var(--bg) 45%, #1b1e25 100%) fixed;
+:root[data-theme='dark'] {
+  background: linear-gradient(135deg, #272c35 0%, var(--bg) 45%, #1b1e25 100%) var(--bg);
 }
 body::before {
   display: none;
@@ -2405,4 +2403,263 @@ body::before {
   .totop {
     bottom: calc(7rem + env(safe-area-inset-bottom));
   }
+}
+
+/* ================= critique pass ================= */
+
+/* every page head and result head is the same pastel card with two soft spheres */
+.hero:not(.home),
+.dhead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  max-width: none;
+  margin-bottom: var(--s6);
+  padding: var(--s6) var(--s7);
+  border-radius: var(--r3);
+  background: linear-gradient(165deg, var(--surface-hi) 0%, var(--lav) 55%, var(--pink) 130%);
+  box-shadow: var(--raised-lg);
+}
+.hero:not(.home) > *,
+.dhead > * {
+  max-width: 46rem;
+}
+.dhead > .row {
+  max-width: none;
+}
+.hero:not(.home)::before,
+.hero:not(.home)::after,
+.dhead::before,
+.dhead::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero:not(.home)::before,
+.dhead::before {
+  width: 9rem;
+  aspect-ratio: 1;
+  top: -2.2rem;
+  right: 12%;
+  background: radial-gradient(circle at 34% 28%, #fffaf0 0, #f8ebcf 42%, #efd6a8 100%);
+  box-shadow: inset -8px -10px 20px rgb(214 176 110 / 0.35), 12px 16px 26px rgb(130 145 180 / 0.35);
+}
+.hero:not(.home)::after,
+.dhead::after {
+  width: 12rem;
+  aspect-ratio: 1;
+  bottom: -5rem;
+  right: -2.5rem;
+  background: radial-gradient(circle at 34% 28%, #fff4e8 0, #fadcc2 46%, #f1bf9a 100%);
+  box-shadow: inset -12px -14px 26px rgb(214 150 110 / 0.35), 14px 18px 30px rgb(130 145 180 / 0.3);
+}
+:root[data-theme='dark'] .hero:not(.home)::before,
+:root[data-theme='dark'] .hero:not(.home)::after,
+:root[data-theme='dark'] .dhead::before,
+:root[data-theme='dark'] .dhead::after {
+  filter: brightness(0.65) saturate(0.8);
+}
+.hero:not(.home) h1,
+.dhead h1,
+.result-title {
+  font-size: var(--step-3);
+  letter-spacing: -0.035em;
+}
+.hero:not(.home) .sbox {
+  margin-top: var(--s4);
+  max-width: 34rem;
+}
+.dhead > p:first-child {
+  margin-bottom: var(--s2);
+}
+/* once a result is showing, the search banner above it shrinks to the search box */
+.hero:has(~ #out .result-title) {
+  /* visually hidden, but its h1 stays for screen readers */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  box-shadow: none;
+}
+.eyebrow {
+  border-radius: 14px;
+  line-height: 1.35;
+}
+.gl {
+  align-self: center;
+  margin-right: var(--s1);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* calmer rhythm */
+.section {
+  margin-top: var(--s7);
+}
+.chartbox canvas {
+  aspect-ratio: 16 / 6.5;
+  min-height: 14rem;
+}
+.chartbox canvas.tall {
+  aspect-ratio: 16 / 7;
+}
+.stage3d canvas {
+  aspect-ratio: 16 / 7;
+}
+
+/* lists: no underline noise; the row is the target */
+.rank,
+.landlist {
+  background: var(--surface);
+  border-radius: var(--r2);
+  box-shadow: var(--raised);
+  padding: var(--s2) var(--s5);
+}
+.rank li:last-child {
+  border-bottom: 0;
+}
+.rank a,
+.ltable td a,
+.landlist a,
+.trend-list a {
+  font-weight: 800;
+  text-decoration: none;
+}
+.rank a:hover,
+.ltable td a:hover,
+.landlist a:hover,
+.trend-list a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.landlist {
+  box-shadow: none;
+  background: none;
+  padding: 0;
+  gap: var(--s2) var(--s5);
+}
+.sfold > .landlist {
+  margin: 0 var(--s5) var(--s5);
+}
+.ltable tbody tr:hover td {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+kbd {
+  display: inline-block;
+  margin: 0 0.1rem;
+  padding: 0.22rem 0.5rem;
+  line-height: 1.1;
+  box-shadow: var(--raised-xs);
+}
+
+/* about: prose with a sticky table of contents */
+.doc {
+  display: grid;
+  gap: var(--s7);
+  align-items: start;
+}
+.doc .prose {
+  padding: var(--s6) var(--s7);
+  max-width: none;
+  background: var(--surface);
+  border-radius: var(--r3);
+  box-shadow: var(--raised);
+}
+.doc .prose > * {
+  max-width: 46rem;
+}
+.doc .prose h1 {
+  font-size: var(--step-3);
+}
+.toc {
+  display: none;
+}
+@media (min-width: 1020px) {
+  .doc {
+    grid-template-columns: minmax(0, 54rem) 15rem;
+    justify-content: center;
+  }
+  .toc {
+    position: sticky;
+    top: 6rem;
+    display: grid;
+    gap: 2px;
+    padding: var(--s4);
+    border-radius: var(--r2);
+    background: var(--surface);
+    box-shadow: var(--raised);
+    font-size: var(--step--1);
+  }
+  .toc b {
+    padding: 0 var(--s3) var(--s2);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .toc a {
+    padding: 0.4rem var(--s3);
+    border-radius: 12px;
+    color: var(--muted);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .toc a:hover {
+    color: var(--text);
+    box-shadow: var(--inset-sm);
+  }
+}
+
+/* phones */
+@media (max-width: 860px) {
+  .hero:not(.home),
+  .dhead {
+    padding: var(--s5);
+    border-radius: 28px;
+  }
+  .hero:not(.home)::before,
+  .dhead::before {
+    width: 5rem;
+    top: -1.5rem;
+    right: 6%;
+  }
+  .hero:not(.home)::after,
+  .dhead::after {
+    width: 7rem;
+    bottom: -3.5rem;
+    right: -2rem;
+  }
+  .section {
+    margin-top: var(--s6);
+  }
+  .toolbar {
+    margin-top: var(--s6);
+  }
+  .grid.c4 {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s5) var(--s4);
+  }
+  .big {
+    font-size: clamp(1.9rem, 8vw, 2.4rem);
+  }
+  .doc .prose {
+    padding: var(--s5);
+  }
+  .rank,
+  .landlist {
+    padding-inline: var(--s4);
+  }
+}
+
+.rank + p {
+  margin-top: var(--s4);
 }

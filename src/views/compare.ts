@@ -38,11 +38,11 @@ export default async function view(root: HTMLElement): Promise<View> {
       <label class="add">Add a trend <select id="add"></select></label>
     </div>
     <div class="toolbar">
-      <div class="chips" role="group" aria-label="Horizontal axis">
+      <div class="chips" role="group" aria-label="Horizontal axis"><span class="gl" aria-hidden="true">Time</span>
         <button class="chip" type="button" data-x="date" aria-pressed="true">By date</button>
         <button class="chip" type="button" data-x="peak" aria-pressed="false">Aligned on each peak</button>
       </div>
-      <div class="chips" role="group" aria-label="Vertical scale">
+      <div class="chips" role="group" aria-label="Vertical scale"><span class="gl" aria-hidden="true">Scale</span>
         <button class="chip" type="button" data-y="index" aria-pressed="true">Index (1.0 = typical)</button>
         <button class="chip" type="button" data-y="own" aria-pressed="false">Each to its own peak</button>
       </div>

@@ -79,9 +79,9 @@ export default async function view(root: HTMLElement): Promise<View> {
     <p class="note" id="why" hidden></p>
     <div class="stage3d"><canvas id="cv" tabindex="0" role="img" aria-label="Terrain of ${t.points.length} trends by category, lifecycle phase and attention. The same information is in the list below."></canvas><div class="tip" id="tip" hidden></div></div>
     <p class="muted" style="font-size:var(--step--1)">Drag to orbit, scroll to zoom, arrow keys to rotate. This is an overview, not an instrument: read exact values on each trend's page.</p>
-    <section class="section" aria-labelledby="h-list"><h2 id="h-list">The same data as a list</h2>
-      <ul class="prose" style="list-style:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));max-width:none">
-      ${[...t.points].sort((a, b) => b.h - a.h).map((p) => `<li><a href="${BASE}t/${p.id}/">${esc(p.name)}</a> <span class="muted">${STAGE_LABEL[p.stage]}</span></li>`).join('')}</ul></section>`;
+    <section class="section" aria-labelledby="h-list"><details class="sfold"><summary><h2 id="h-list">The same data as a list</h2></summary>
+      <ul class="prose landlist" style="list-style:none;padding:0;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));max-width:none">
+      ${[...t.points].sort((a, b) => b.h - a.h).map((p) => `<li><a href="${BASE}t/${p.id}/">${esc(p.name)}</a> <span class="muted">${STAGE_LABEL[p.stage]}</span></li>`).join('')}</ul></details></section>`;
 
   let cv = root.querySelector<HTMLCanvasElement>('#cv')!;
   const tip = root.querySelector<HTMLElement>('#tip')!;

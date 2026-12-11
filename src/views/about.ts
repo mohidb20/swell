@@ -5,7 +5,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   const boot = await load();
   const s = boot.index.sources;
   const live = (k: 'wiki' | 'trends' | 'hn') => (s[k].ok ? 'working' : '<b>unavailable on the last run</b>');
-  root.innerHTML = `<article class="prose">
+  root.innerHTML = `<div class="doc"><article class="prose">
     <p class="eyebrow">Method and honesty</p>
     <h1>How Swell works, and how wrong it can be.</h1>
     <p class="muted">Swell is a free, static site. A scheduled GitHub Action collects public data once a day, archives it in this repository as JSON, and rebuilds the site. There is no server, no account, no tracking.</p>
@@ -52,6 +52,7 @@ export default async function view(root: HTMLElement): Promise<View> {
 
     <h2 id="privacy">Privacy</h2>
     <p>No cookies and no analytics. Browsing the stored trends makes no third-party requests. Searching sends what you type to Wikipedia and Wikidata, the news index GDELT, and, on the crypto page, CoinGecko, as any search on those sites would. The only things stored in your browser are your theme choice, your watchlist, a snapshot of trend stages for the &ldquo;since you last looked&rdquo; line, and the offline cache.</p>
-  </article>`;
+  </article><nav class="toc" aria-label="On this page"></nav></div>`;
+  root.querySelector('.toc')!.innerHTML = `<b>On this page</b>${[...root.querySelectorAll('h2[id]')].map((h) => `<a href="#${h.id}">${h.textContent}</a>`).join('')}`;
   return { title: 'How Swell works · Swell' };
 }
