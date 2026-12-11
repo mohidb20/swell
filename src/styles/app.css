@@ -2244,12 +2244,6 @@ body::before {
     color: var(--text);
     background: none;
   }
-  .dock > a[aria-current='page'] svg,
-  .dock .more:has([aria-current='page']) summary svg {
-    background: var(--surface-hi);
-    box-shadow: var(--raised-sm);
-    color: var(--accent);
-  }
   .dock summary:hover {
     box-shadow: none;
   }
