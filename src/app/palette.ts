@@ -41,6 +41,7 @@ export async function create() {
     ['Crypto and attention', 'markets/', 'g m'],
     ['Compare trends', 'compare/', 'g c'],
     ['Weekly digest', 'digest/', 'g d'],
+    ['the sky', 'sky/', 'g o'],
     ['Landscape', 'landscape/', 'g s'],
     ['Forecast ledger', 'ledger/', 'g l'],
     ['How it works', 'about/', 'g a'],

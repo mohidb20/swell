@@ -30,7 +30,7 @@ function syncTheme() {
 let palette: Promise<{ open(): void }> | undefined;
 export const openPalette = () => (palette ??= import('./palette.ts').then((m) => m.create())).then((p) => p.open());
 
-const GO: Record<string, string> = { w: '', e: 'explore/', m: 'markets/', l: 'ledger/', s: 'landscape/', a: 'about/', c: 'compare/', d: 'digest/' };
+const GO: Record<string, string> = { w: '', e: 'explore/', m: 'markets/', l: 'ledger/', s: 'landscape/', o: 'sky/', a: 'about/', c: 'compare/', d: 'digest/' };
 
 export async function mountShell() {
   syncTheme();

@@ -36,6 +36,7 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 
 **Tier 2**
 - Forecast ledger: a 7-day forecast per trend is logged daily with a timestamp and auto-scored when its date passes. A backtest over the stored 60 days runs in a Web Worker.
+- The sky (`/sky/`): every trend as a star on a 2D canvas, built from the same data. Size is attention above normal, colour is lifecycle stage, distance from a cluster's core is how far from its peak, and a ring marks a window score of 40+. The pointer is a lens that brings nearby stars into focus; stage chips dim the rest; arrow keys travel between stars; "Save this sky" exports a PNG with the date and sources. Twinkle, drift and the time-of-day tint are decoration and the page says so. The layout is pure code in `src/core/sky.ts` (tested); the concept, the five rejected or deferred alternatives and the open items are in [docs/CONCEPT.md](docs/CONCEPT.md). It pauses off screen and in hidden tabs, drops resolution if frames run slow, and draws still frames under reduced motion.
 - Landscape: raw WebGL terrain (no library), lazy-loaded, with a 2D canvas fallback for reduced motion, data saver, low memory/cores or no WebGL.
 - Build-time Open Graph card (PNG) and static HTML per trend.
 - Installable PWA, offline after the first visit.
