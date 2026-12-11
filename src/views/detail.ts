@@ -62,6 +62,8 @@ export default async function view(root: HTMLElement, params: Record<string, str
         ${stageBadge(a.stage)}
         <span class="stat"><span class="big">${row.window}</span><small>Window score, 0-100</small></span>
         <span class="stat"><span style="font-size:var(--step-1)">${peakText(row)}</span><small>Confidence: ${a.confidence} (${confWhy})</small></span>
+      </div>
+      <div class="row acts">
         <a class="btn" href="${BASE}compare/?t=${e.id}">Compare</a>
         <button class="btn" id="watch" type="button" aria-pressed="${watched().has(e.id)}">Watch</button>
         <button class="btn" id="csv" type="button">Download CSV</button>

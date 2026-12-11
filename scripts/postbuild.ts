@@ -9,9 +9,12 @@ import { fileURLToPath } from 'node:url';
 import { Resvg } from '@resvg/resvg-js';
 import wawoff2 from 'wawoff2';
 import { peakText, STAGE_LABEL } from '../src/app/format.ts';
+import { backtestAll } from '../src/core/backtest.ts';
+import { digest } from '../src/core/digest.ts';
 import { analyze } from '../src/core/lifecycle.ts';
 import { quadrant, xOf } from '../src/core/map.ts';
-import type { Analysis, Chunk, IndexFile, Stage } from '../src/core/types.ts';
+import { toRow } from '../src/core/rows.ts';
+import type { Analysis, Chunk, ChunkEntity, IndexFile, Stage } from '../src/core/types.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
@@ -25,10 +28,20 @@ const put = (rel: string, data: string | Buffer) => {
 };
 
 const index: IndexFile = JSON.parse(readFileSync(join(DIST, 'data', 'index.json'), 'utf8'));
+const entities: ChunkEntity[] = [];
 const analyses = new Map<string, { a: Analysis; name: string; category: string; catId: string; start: string; n: number; about: string; wd: string }>();
 for (const c of index.categories.filter((c) => c.count)) {
   const chunk: Chunk = JSON.parse(readFileSync(join(DIST, 'data', 'chunks', `${c.id}.json`), 'utf8'));
-  for (const e of chunk.entities) analyses.set(e.id, { a: analyze(e, chunk.n), name: e.name, category: c.label, catId: c.id, start: chunk.start, n: chunk.n, about: e.desc ?? '', wd: e.wd ?? '' });
+  for (const e of chunk.entities) entities.push(e), analyses.set(e.id, { a: analyze(e, chunk.n), name: e.name, category: c.label, catId: c.id, start: chunk.start, n: chunk.n, about: e.desc ?? '', wd: e.wd ?? '' });
+}
+
+// ---- what the app's lists need, worked out once here rather than on every visitor's phone ----
+{
+  const { start, n } = analyses.values().next().value!;
+  const byId = new Map([...analyses].map(([id, v]) => [id, v.a]));
+  const snapshot = { index, start, n, rows: entities.map((e) => toRow(e, byId.get(e.id)!, n)), digest: digest(entities, byId, n) };
+  put('data/backtest.json', JSON.stringify(backtestAll(entities, start, n)));
+  put('data/snapshot.json', JSON.stringify(snapshot, (_, v) => (typeof v === 'number' ? Math.round(v * 1e4) / 1e4 : v)));
 }
 
 // ---- fonts for the card renderer (resvg reads TTF, the web fonts are WOFF2) ----

@@ -13,13 +13,13 @@ const LISTED = 300; // rows in the page; the whole list would be thousands
 function verdict(s: Score, what: string): string {
   if (!s.n) return `No ${what} yet.`;
   const cov = Math.abs(s.coverage - TARGET) <= 0.08 ? 'well calibrated' : s.coverage < TARGET ? '<span class="bad">overconfident: the real value escaped the band too often</span>' : 'cautious: the band is wider than it needs to be';
-  const skill = s.skill > 0.02 ? `<span class="good">${pct(s.skill)} lower error than "tomorrow looks like today"</span>` : s.skill < -0.02 ? `<span class="bad">${pct(-s.skill)} higher error than "tomorrow looks like today"</span>` : 'no better than "tomorrow looks like today"';
-  return `${pct(s.coverage)} of actuals landed in the 80% band (${cov}), and the point forecast had ${skill}.`;
+  const skill = s.skill > 0.02 ? `had <span class="good">${pct(s.skill)} lower error than "tomorrow looks like today"</span>` : s.skill < -0.02 ? `had <span class="bad">${pct(-s.skill)} higher error than "tomorrow looks like today"</span>` : 'was no better than "tomorrow looks like today"';
+  return `${pct(s.coverage)} of actuals landed in the 80% band (${cov}), and the point forecast ${skill}.`;
 }
 
 function stats(s: Score): string {
   return `<div class="grid c4">
-    <div class="stat"><span class="big">${s.n}</span><small>forecasts scored</small></div>
+    <div class="stat"><span class="big">${s.n.toLocaleString()}</span><small>forecasts scored</small></div>
     <div class="stat"><span class="big ${Math.abs(s.coverage - TARGET) <= 0.08 ? 'good' : 'bad'}">${pct(s.coverage)}</span><small>inside the 80% band (target 80%)</small></div>
     <div class="stat"><span class="big">${pct(s.smape)}</span><small>average error (sMAPE)</small></div>
     <div class="stat"><span class="big ${s.skill > 0 ? 'good' : 'bad'}">${s.skill > 0 ? '+' : ''}${pct(s.skill)}</span><small>error vs "tomorrow = today" (positive is better)</small></div></div>`;
@@ -47,10 +47,10 @@ export default async function view(root: HTMLElement): Promise<View> {
     <section class="section" aria-labelledby="h-live"><h2 id="h-live">Live record</h2>
       ${live.n ? stats(live) + `<p>${verdict(live, 'live forecasts')}</p>` : `<p class="note"><b>No live forecast has reached its date yet.</b> ${logged} forecasts are logged and waiting${firstTarget ? `; the first batch is scored on ${fmtIso(firstTarget)}` : ''}. Until then the backtest below is the only evidence, and a backtest is not the same as a live record.</p>`}
       ${days.length >= 2 ? `<div class="chartbox"><canvas id="live-chart" role="img" aria-label="Live hit rate by target date" style="aspect-ratio:16/6"></canvas></div>` : ''}
-      <p class="muted" style="font-size:var(--step--1)">${logged.toLocaleString()} logged · ${live.n.toLocaleString()} scored · ${pending.length} pending · ${led.forecasts.length - scored.length - pending.length} void (source had no data on the target day)</p>
+      <p class="muted" style="font-size:var(--step--1)">${logged.toLocaleString()} logged · ${live.n.toLocaleString()} scored · ${pending.length.toLocaleString()} pending · ${led.forecasts.length - scored.length - pending.length} void (source had no data on the target day)</p>
     </section>
     <section class="section" aria-labelledby="h-bt"><h2 id="h-bt">Backtest on the stored history</h2>
-      <p class="muted">Computed in your browser by a Web Worker from the ${boot.n} days of stored data. Every forecast below sees <em>only</em> the days up to its origin, then is compared with the value 7 days later.</p>
+      <p class="muted">Worked out at every deploy from the ${boot.n} days of stored data. Every forecast below sees <em>only</em> the days up to its origin, then is compared with the value 7 days later.</p>
       <progress id="prog" max="1" value="0" aria-label="Backtest progress"></progress>
       <div id="bt" class="grid"></div>
     </section>
@@ -98,7 +98,7 @@ export default async function view(root: HTMLElement): Promise<View> {
         <div class="card"><h3>Curated trends</h3><p class="muted">${verdict(r.splits.curated, 'results')}</p></div>
         <div class="card"><h3>Auto-detected trends</h3><p class="muted">${verdict(r.splits.detected, 'results')}</p></div>
       </div>
-      <p class="note"><b>Read this with care.</b> ${r.trends} trends and one 60-day window is a small sample. Trends were picked or detected <em>because</em> they were already moving, which flatters a model that extrapolates. Event-driven spikes (a death, a launch) cannot be forecast from the series alone. The live record above is the number to trust once it fills up.</p>`;
+      <p class="note"><b>Read this with care.</b> ${r.trends.toLocaleString()} trends and one ${r.n}-day window is a small sample. Trends were picked or detected <em>because</em> they were already moving, which flatters a model that extrapolates. Event-driven spikes (a death, a launch) cannot be forecast from the series alone. The live record above is the number to trust once it fills up.</p>`;
     const mk = (id: string, pick: (t: (typeof r.timeline)[number]) => number, target: number, ymin: number, ymax: number, fmt: (y: number) => string, targetLabel: string) => {
       const c = out.querySelector<HTMLCanvasElement>(id)!;
       const draw = () => drawLedgerChart(c, r.timeline.map((t) => ({ x: x(t.origin), y: pick(t) })), { target, targetLabel, ymin, ymax, xLabel: (v) => fmtDate(new Date(v)), fmt });

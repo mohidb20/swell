@@ -34,7 +34,7 @@ export default async function view(root: HTMLElement): Promise<View> {
       <datalist id="coins"></datalist>
       <button class="btn" type="submit">Search</button>
     </form>
-    <div id="out" role="status" aria-live="polite"></div>`;
+    <div id="out" class="hold" role="status" aria-live="polite"></div>`;
   const input = root.querySelector<HTMLInputElement>('#q')!;
   const list = root.querySelector<HTMLDataListElement>('#coins')!;
   const out = root.querySelector<HTMLElement>('#out')!;

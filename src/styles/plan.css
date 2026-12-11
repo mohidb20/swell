@@ -188,3 +188,18 @@
 .doc .prose code {
   overflow-wrap: anywhere;
 }
+
+/* live results arrive after the page: hold their space so the footer does not jump */
+.hold {
+  min-height: 100svh;
+}
+
+.note + .note,
+.controls + .cat,
+.dhead .acts {
+  margin-top: var(--s4);
+}
+.dhead .acts {
+  max-width: none;
+  gap: var(--s2);
+}

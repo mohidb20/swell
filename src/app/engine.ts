@@ -1,27 +1,11 @@
 import type { Quality } from '../core/quality.ts';
 import type { Digest } from '../core/digest.ts';
+import type { Row } from '../core/rows.ts';
 import type { Match } from '../core/similar.ts';
 import type { Analysis, Entity, IndexFile, RawSeries } from '../core/types.ts';
-import type { Prediction, Score, Tally } from '../core/backtest.ts';
+import type { BacktestSummary, Prediction, Score, Tally } from '../core/backtest.ts';
 
-export interface Row {
-  id: string;
-  name: string;
-  category: string;
-  origin: Entity['origin'];
-  stage: Analysis['stage'];
-  phase: number;
-  window: number;
-  daysToPeak: Analysis['daysToPeak'];
-  daysSincePeak: number | null;
-  confidence: Analysis['confidence'];
-  level: number;
-  growth: number;
-  spark: (number | null)[];
-  /** Wikipedia's one-line description of the page. */
-  desc: string;
-  quality: Quality['grade'];
-}
+export type { Row };
 
 export interface Boot {
   index: IndexFile;
@@ -38,15 +22,6 @@ export interface Detail {
   analysis: Analysis;
   quality: Quality;
   backtest: { score: Score; predictions: Prediction[] };
-}
-
-export interface BacktestSummary {
-  start: string;
-  n: number;
-  overall: Score;
-  timeline: ({ origin: number } & Score)[];
-  trends: number;
-  splits: { curated: Score; detected: Score };
 }
 
 export const BASE = import.meta.env.BASE_URL;

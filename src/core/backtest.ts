@@ -1,5 +1,6 @@
 import { fitPulse, forecast } from './forecast.ts';
-import { fillGaps } from './lifecycle.ts';
+import { composite, fillGaps } from './lifecycle.ts';
+import type { ChunkEntity } from './types.ts';
 
 export interface Prediction {
   id: string;
@@ -86,4 +87,38 @@ export function backtest(
     });
   }
   return out;
+}
+
+export interface BacktestSummary {
+  start: string;
+  n: number;
+  overall: Score;
+  timeline: ({ origin: number } & Score)[];
+  trends: number;
+  splits: { curated: Score; detected: Score };
+}
+
+/** Every trend's backtest, summed up. Slow (seconds for 1,000 trends). */
+export function backtestAll(entities: ChunkEntity[], start: string, n: number, onProgress?: (p: number) => void): BacktestSummary {
+  const predictions: Prediction[] = [];
+  entities.forEach((e, i) => {
+    predictions.push(...backtest(e.id, composite(e, n), 7));
+    if (i % 10 === 9) onProgress?.(i / entities.length);
+  });
+  const byOrigin = new Map<number, Prediction[]>();
+  for (const p of predictions) {
+    const day = byOrigin.get(p.origin);
+    if (day) day.push(p);
+    else byOrigin.set(p.origin, [p]);
+  }
+  const origin = new Map(entities.map((e) => [e.id, e.origin]));
+  const split = (o: string) => score(predictions.filter((p) => origin.get(p.id) === o));
+  return {
+    start,
+    n,
+    overall: score(predictions),
+    timeline: [...byOrigin].sort((a, b) => a[0] - b[0]).map(([o, ps]) => ({ origin: o, ...score(ps) })),
+    trends: new Set(predictions.map((p) => p.id)).size,
+    splits: { curated: split('curated'), detected: split('detected') },
+  };
 }

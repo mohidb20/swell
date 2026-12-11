@@ -417,7 +417,8 @@ async function main() {
       log('page renamed:', e.name, e.keys.wiki, '→', to);
       e.alias = e.keys.wiki;
       e.keys.wiki = to;
-      delete e.scale.wiki; // frozen on a fraction of the real views
+      delete e.scale.wiki; // frozen on a fraction of the real views, and so is the stored history
+      prev.get(e.id)?.wiki.clear();
     }
   }
   for (const e of registry) merged.set(e.id, hist(e.id));
