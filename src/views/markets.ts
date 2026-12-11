@@ -25,7 +25,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   const cleanup: (() => void)[] = [];
 
   root.innerHTML = `
-    <section class="hero"><p class="eyebrow">Crypto</p>
+    <section class="hero${id ? ' tucked' : ''}"><p class="eyebrow">Crypto</p>
       <h1>Price next to attention.</h1>
       <p class="muted">Prices from CoinGecko, attention from Wikipedia pageviews. Does interest move before the price, after it, or not at all? Not financial advice.</p></section>
     <form class="sbox" role="search" id="f">

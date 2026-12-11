@@ -2328,8 +2328,8 @@ body::before {
 .dhead > p:first-child {
   margin-bottom: var(--s2);
 }
-/* once a result is showing, the search banner above it shrinks to the search box */
-.hero:has(~ #out .result-title) {
+/* looking one thing up: the search banner above it shrinks to the search box */
+.hero.tucked {
   /* visually hidden, but its h1 stays for screen readers */
   position: absolute;
   width: 1px;

@@ -31,7 +31,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   const cleanup: (() => void)[] = [];
 
   root.innerHTML = `
-    <section class="hero"><p class="eyebrow">Search</p>
+    <section class="hero${q ? ' tucked' : ''}"><p class="eyebrow">Search</p>
       <h1>Look up any topic.</h1>
       <p class="muted">Every English Wikipedia article, from 2015 to yesterday: how it is doing now, where it sits on the wave, and how it got here.</p></section>
     <form class="sbox" role="search" id="f">
@@ -40,7 +40,7 @@ export default async function view(root: HTMLElement): Promise<View> {
       <button class="btn" type="submit">Search</button>
       <ul id="sugg" role="listbox" hidden></ul>
     </form>
-    <div id="out" role="status" aria-live="polite"></div>`;
+    <div id="out" class="hold" role="status" aria-live="polite"></div>`;
 
   const input = root.querySelector<HTMLInputElement>('#q')!;
   const list = root.querySelector<HTMLUListElement>('#sugg')!;
