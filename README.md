@@ -32,7 +32,7 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 - Trend detail: interactive chart (hover or arrow keys), history, forecast band, per-source breakdown, share link.
 - Search any topic: any English Wikipedia article, looked up live in the browser (autocomplete, daily views since 2015, 3-month to all-time chart, year-by-year table, CSV download) and run through the same lifecycle model. Wikipedia only, since Google Trends and Hacker News have no browser-readable API.
 - Filter and sort the trend list, toast confirmations, back-to-top, touch-sized targets, a sideways-scrolling phone nav, and loading skeletons.
-- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, and dark and light themes in a neumorphic style (soft raised and pressed surfaces, with text kept at WCAG AA contrast and real edges under `prefers-contrast: more`).
+- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, and dark and light themes in a dark-first bento style (floating glass header, a bottom dock on phones, soft colour glows, text kept at WCAG AA contrast and real edges under `prefers-contrast: more`).
 
 **Tier 2**
 - Forecast ledger: a 7-day forecast per trend is logged daily with a timestamp and auto-scored when its date passes. A backtest over the stored 60 days runs in a Web Worker.

@@ -1,6 +1,6 @@
 import { BASE, load } from '../app/engine.ts';
 import type { Row } from '../app/engine.ts';
-import { downloadCsv, esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { ago as agoIso, downloadCsv, esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { go } from '../app/router.ts';
 import { watched } from '../app/watch.ts';
@@ -8,7 +8,7 @@ import { since, snapshot } from '../core/since.ts';
 import type { Seen } from '../core/since.ts';
 
 const ROW_H = 64;
-type SortKey = 'window' | 'name' | 'phase' | 'peak';
+type SortKey = 'window' | 'name' | 'phase';
 type Pick = 'all' | Row['stage'];
 const TABS: Pick[] = ['all', 'emerging', 'rising', 'peaking', 'fading', 'steady'];
 /** Where each stage sits along the lifecycle (0 = just started, 1 = long gone). */
@@ -29,7 +29,7 @@ const HINT: Record<Pick, string> = {
   steady: 'No active wave: attention is at its usual level.',
 };
 /** Sorts whose natural direction is high to low; the rest read low to high. */
-const DESC: Record<SortKey, boolean> = { window: true, name: false, phase: false, peak: false };
+const DESC: Record<SortKey, boolean> = { window: true, name: false, phase: false };
 
 function spark(r: Row): string {
   const v = r.spark.filter((x): x is number => x != null);
@@ -85,7 +85,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   root.innerHTML = `
     <section class="hero home">
       <div class="copy">
-        <p class="eyebrow" style="--i:0">Trend lifecycle</p>
+        <p class="live" style="--i:0"><i class="dot${boot.index.mode === 'live' ? '' : ' off'}"></i>${boot.index.mode === 'live' ? 'Live' : 'Demo'} · ${rows.length} trends · updated ${agoIso(boot.index.updated)}</p>
         <h1 style="--i:1">Every trend rides a <em>wave</em>.</h1>
         <p class="lede" style="--i:2">Where each trend is in its life, and how much of the climb is left.</p>
         <form class="sbox" role="search" id="hsearch" style="--i:3">
@@ -97,14 +97,14 @@ export default async function view(root: HTMLElement): Promise<View> {
       </div>
       <div class="swell" id="swell"></div>
     </section>
-    <div class="chips stages" id="stages" role="group" aria-label="Lifecycle stage"></div>
-    <p class="hint muted" id="hint" role="status"></p>
-    <div class="bento" id="bento"></div>
+    <section class="top3" aria-labelledby="h-top">
+      <h2 class="kicker" id="h-top">Most room to climb</h2>
+      <div class="bento" id="bento"></div>
+    </section>
     <div class="toolbar">
-      <h2 style="margin:0;font-size:var(--step-2)">Trends <span class="muted" id="count" role="status"></span></h2>
+      <h2 style="margin:0;font-size:var(--step-2)">All trends <span class="muted" id="count" role="status"></span></h2>
       <label class="sr" for="flt">Filter trends by name</label>
       <input class="filter" id="flt" type="search" placeholder="Filter by name" autocomplete="off" spellcheck="false" enterkeyhint="search" />
-      <button class="btn" id="csv" type="button">Download CSV</button>
       <label class="catpick muted">Category
         <select id="cat">
           <option value="all">All categories</option>
@@ -113,17 +113,18 @@ export default async function view(root: HTMLElement): Promise<View> {
         </select>
       </label>
     </div>
+    <div class="chips stages" id="stages" role="group" aria-label="Lifecycle stage"></div>
+    <p class="hint muted" id="hint" role="status"></p>
     <div class="table">
       <div class="thead" role="group" aria-label="Sort trends">
         <button type="button" data-sort="name" aria-pressed="false">Trend</button>
         <button type="button" data-sort="phase" aria-pressed="false">Stage</button>
         <button type="button" data-sort="window" aria-pressed="true" data-dir="down">Window</button>
-        <button type="button" class="c-peak" data-sort="peak" aria-pressed="false">Days to peak</button>
         <span class="c-spark">30 days</span>
       </div>
       <div class="vscroll" id="vs" role="region" aria-label="Trends list" tabindex="-1"><div class="vsize" id="vsize"></div></div>
     </div>
-    <p class="muted fine">Window score: 0-100, how much of the climb is still ahead. <a href="${BASE}about/#window">How it is computed</a></p>`;
+    <p class="muted fine">Window score: 0-100, how much of the climb is still ahead. <a href="${BASE}about/#window">How it is computed</a> · <button class="linkbtn" id="csv" type="button">Download this list as CSV</button></p>`;
 
   const vs = root.querySelector<HTMLElement>('#vs')!;
   const vsize = root.querySelector<HTMLElement>('#vsize')!;
@@ -145,7 +146,6 @@ export default async function view(root: HTMLElement): Promise<View> {
     const d = flip ? -1 : 1;
     if (sort === 'name') return d * a.name.localeCompare(b.name);
     if (sort === 'phase') return d * ((a.stage === 'steady' ? 2 : a.phase) - (b.stage === 'steady' ? 2 : b.phase));
-    if (sort === 'peak') return d * ((a.daysToPeak?.mid ?? 999) - (b.daysToPeak?.mid ?? 999) || b.window - a.window);
     return d * (b.window - a.window || b.level - a.level);
   };
 
@@ -159,7 +159,7 @@ export default async function view(root: HTMLElement): Promise<View> {
 
   /** The few trends with the most climb left in the current view. */
   function renderBento() {
-    const top = [...visible()].filter((r) => r.window >= 1).sort((a, b) => b.window - a.window || b.level - a.level).slice(0, 3);
+    const top = [...rows].filter((r) => r.window >= 1).sort((a, b) => b.window - a.window || b.level - a.level).slice(0, 3);
     bentoEl.hidden = !top.length;
     bentoEl.innerHTML = top
       .map(
@@ -180,10 +180,9 @@ export default async function view(root: HTMLElement): Promise<View> {
     for (let i = from; i < to; i++) {
       const r = list[i];
       out += `<a class="trow s-${r.stage}" href="${BASE}t/${r.id}/" data-i="${i}" style="top:${i * ROW_H}px;height:${ROW_H}px" aria-label="${esc(r.name)}, ${STAGE_LABEL[r.stage]}, window ${r.window}, ${peakText(r)}">
-        <span class="name"><b>${esc(r.name)}</b><small>${esc(boot.index.categories.find((c) => c.id === r.category)?.label ?? '')}${r.origin === 'detected' ? '<span class="auto"> · auto-detected</span>' : ''}</small></span>
+        <span class="name"><b>${esc(r.name)}</b><small>${esc(boot.index.categories.find((c) => c.id === r.category)?.label ?? '')}${r.stage === 'steady' ? '' : ` · ${esc(peakText(r))}`}</small></span>
         ${stageBadge(r.stage)}
         <span class="meter" style="--v:${r.window}"><i></i><b>${r.window}</b></span>
-        <span class="c-peak muted">${r.stage === 'steady' ? 'None' : peakText(r)}</span>
         <span class="c-spark">${spark(r)}</span></a>`;
     }
     vsize.innerHTML = list.length ? out : `<div class="empty"><p>${q ? `No trend matches “${esc(q)}”.` : 'Nothing here yet.'}</p>${q ? `<button class="btn" type="button" id="clearq">Clear filter</button> <a class="btn" href="${BASE}explore/?q=${encodeURIComponent(q)}">Search Wikipedia for it</a>` : cat === 'watch' ? '<p class="muted">Open a trend and press Watch to collect it here.</p>' : ''}</div>`;

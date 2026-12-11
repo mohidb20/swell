@@ -16,13 +16,12 @@ export function toggleTheme() {
     /* private mode: the choice just will not persist */
   }
   syncTheme();
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#22262e' : '#e5eaf2');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#0a0c11' : '#f4f5f8');
   dispatchEvent(new Event('swell-theme'));
 }
 
 function syncTheme() {
-  themeBtn.textContent = isDark() ? 'Dark' : 'Light';
-  themeBtn.setAttribute('aria-pressed', String(!isDark()));
+  themeBtn.dataset.mode = isDark() ? 'dark' : 'light';
   themeBtn.setAttribute('aria-label', `Theme: ${isDark() ? 'dark' : 'light'}. Switch to ${isDark() ? 'light' : 'dark'}`);
 }
 
@@ -36,7 +35,7 @@ export async function mountShell() {
   themeBtn.addEventListener('click', toggleTheme);
   document.getElementById('open-palette')!.addEventListener('click', () => void openPalette());
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
-  document.getElementById('kbd-hint')!.textContent = mac ? '⌘ K' : 'Ctrl K';
+  document.getElementById('kbd-hint')!.textContent = mac ? 'Command K' : 'Control K';
 
   const top = document.getElementById('totop')!;
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -45,6 +44,11 @@ export async function mountShell() {
     scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
     document.getElementById('app')!.focus({ preventScroll: true });
   });
+
+  // the "More" menus close on a click elsewhere, on Escape, and when you navigate
+  const menus = () => document.querySelectorAll<HTMLDetailsElement>('details.more[open]');
+  addEventListener('click', (e) => menus().forEach((d) => d.contains(e.target as Node) && !(e.target as Element).closest('a') ? 0 : d.removeAttribute('open')));
+  addEventListener('keydown', (e) => e.key === 'Escape' && menus().forEach((d) => (d.removeAttribute('open'), d.querySelector('summary')?.focus())));
 
   let chord = 0;
   addEventListener('keydown', (e) => {
@@ -75,4 +79,5 @@ export async function mountShell() {
   const label = { wiki: 'Wikipedia', trends: 'Google Trends', hn: 'Hacker News' };
   const live = boot.index.mode === 'live';
   // One calm line when everything works; a source is only named when it is down.
-  document.getElementById('ribbon')!.innerHTML = `<div class="page"><span><i class="dot${bad.length ? ' off' : ''}"></i><b>${live ? 'Live data' : 'Demo data'}</b> · ${boot.rows.length} trends · updated ${ago(boot.index.updated)}</span>${bad.length ? `<a href="${BASE}about/#sources">${bad.map((s) => label[s]).join(' and ')} unavailable today</a>` : ''}</div>`;}
+  document.getElementById('ribbon')!.innerHTML = `<span><i class="dot${bad.length ? ' off' : ''}"></i><b>${live ? 'Live data' : 'Demo data'}</b> · ${boot.rows.length} trends · updated ${ago(boot.index.updated)}</span>${bad.length ? ` <a href="${BASE}about/#sources">${bad.map((s) => label[s]).join(' and ')} unavailable today</a>` : ''}`;
+}

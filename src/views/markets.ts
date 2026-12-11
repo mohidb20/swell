@@ -72,8 +72,13 @@ export default async function view(root: HTMLElement): Promise<View> {
     const top = await topCoins();
     if (!alive) return;
     out.innerHTML = `<section class="section"><h2>Largest by market value</h2>
-      <div class="scroll-x" tabindex="0" role="region" aria-label="Top coins, scrolls sideways"><table class="ltable"><thead><tr><th>Coin</th><th>Price</th><th>24 hours</th><th>7 days</th><th>30 days</th><th>Market value</th></tr></thead><tbody>
-      ${top.map((c) => `<tr><td><a href="${href(c.id)}">${esc(c.name)}</a> <span class="muted">${esc(c.symbol)}</span></td><td>${usd(c.price)}</td><td>${signed(c.d1)}</td><td>${signed(c.d7)}</td><td>${signed(c.d30)}</td><td>$${compact.format(c.cap)}</td></tr>`).join('')}</tbody></table></div></section>`;
+      <div class="scroll-x" tabindex="0" role="region" aria-label="Top coins, scrolls sideways"><table class="ltable coins"><thead><tr><th>Coin</th><th>Price</th><th>24 hours</th><th>7 days</th></tr></thead><tbody>
+      ${top.map((c, i) => `<tr${i >= 10 ? ' hidden data-more' : ''}><td><a href="${href(c.id)}">${esc(c.name)}</a> <span class="muted">${esc(c.symbol)}</span></td><td>${usd(c.price)}</td><td>${signed(c.d1)}</td><td>${signed(c.d7)}</td></tr>`).join('')}</tbody></table></div>
+      ${top.length > 10 ? `<button class="btn" id="morecoins" type="button">Show ${top.length - 10} more</button>` : ''}</section>`;
+    out.querySelector('#morecoins')?.addEventListener('click', (e) => {
+      out.querySelectorAll('tr[data-more]').forEach((r) => r.removeAttribute('hidden'));
+      (e.currentTarget as HTMLElement).remove();
+    });
   }
 
   async function show(coinId: string) {

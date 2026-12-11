@@ -101,12 +101,12 @@ export default async function view(root: HTMLElement, params: Record<string, str
       <details class="fold"><summary>How the three sources are matched</summary><p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p></details>
     </section>
     <section class="section" id="gt" hidden aria-labelledby="h-gt"></section>
-    <section class="section" aria-labelledby="h-sim">
-      <h2 id="h-sim">Similar past trends</h2>
+    <section class="section" aria-labelledby="h-sim"><details class="sfold" id="simfold">
+      <summary><h2 id="h-sim">Similar past trends</h2></summary>
       <p class="muted">Other trends whose last ${WINDOW} days had the closest shape to this one's (shape only, not size), and what they did in the ${FOLLOW} days after. These are analogies from the ${boot.rows.length} trends and ${n} days stored here, not forecasts.</p>
       <div class="grid c2" id="sim"><p class="muted">Looking…</p>${SKEL}</div>
-    </section>
-    <section class="section" aria-labelledby="h-led"><h2 id="h-led">This trend's forecasts in the public ledger</h2><div class="scroll-x" id="led" tabindex="0" role="region" aria-label="This trend's forecasts, scrolls sideways"><p class="muted">Loading…</p></div></section>`;
+    </details></section>
+    <section class="section" aria-labelledby="h-led"><details class="sfold"><summary><h2 id="h-led">This trend's forecasts in the public ledger</h2></summary><div class="scroll-x" id="led" tabindex="0" role="region" aria-label="This trend's forecasts, scrolls sideways"><p class="muted">Loading…</p></div></details></section>`;
 
   const canvas = root.querySelector<HTMLCanvasElement>('#chart')!;
   const readout = root.querySelector<HTMLElement>('#readout')!;
@@ -151,6 +151,8 @@ export default async function view(root: HTMLElement, params: Record<string, str
     analogueDraws.forEach((f) => f());
   });
   ro.observe(canvas);
+  // the mini charts have no width while their section is closed, so draw them when it opens
+  root.querySelector('#simfold')!.addEventListener('toggle', () => analogueDraws.forEach((f) => f()));
   const onTheme = () => {
     draw();
     analogueDraws.forEach((f) => f());
