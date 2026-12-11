@@ -1,4 +1,5 @@
 import './styles/app.css';
+import './styles/premotio.css';
 import { start } from './app/router.ts';
 import { mountShell } from './app/shell.ts';
 

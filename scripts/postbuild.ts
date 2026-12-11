@@ -34,18 +34,18 @@ for (const c of index.categories.filter((c) => c.count)) {
 const fontDir = join(ROOT, 'node_modules', '.cache', 'swell-fonts');
 mkdirSync(fontDir, { recursive: true });
 const fontFiles: string[] = [];
-// resvg cannot pick a weight inside a variable font, so the cards use three static Nunito weights
-for (const w of [600, 800, 900]) {
-  const out = `nunito-${w}.ttf`;
+// resvg cannot pick a weight inside a variable font, so the cards use three static Inter Tight weights
+for (const w of [500, 600, 800]) {
+  const out = `inter-tight-${w}.ttf`;
   const target = join(fontDir, out);
-  if (!existsSync(target)) writeFileSync(target, Buffer.from(await wawoff2.decompress(readFileSync(join(ROOT, 'scripts', 'og-fonts', `nunito-${w}.woff2`)))));
+  if (!existsSync(target)) writeFileSync(target, Buffer.from(await wawoff2.decompress(readFileSync(join(ROOT, 'scripts', 'og-fonts', `inter-tight-${w}.woff2`)))));
   fontFiles.push(target);
 }
 const render = (svg: string, width = 1200) =>
-  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Nunito' } }).render().asPng();
+  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Inter Tight' } }).render().asPng();
 
 // ---- share cards ----
-const COLOR: Record<Stage, string> = { emerging: '#6ee0c4', rising: '#5bb4ff', peaking: '#ff7a4a', fading: '#b79cf0', steady: '#8fa9b0' };
+const COLOR: Record<Stage, string> = { emerging: '#1d7a46', rising: '#0066cc', peaking: '#b8430a', fading: '#8944ab', steady: '#636366' };
 
 function card(id: string): string {
   const { a, name, category } = analyses.get(id)!;
@@ -61,29 +61,29 @@ function card(id: string): string {
   const band = `M${X(n - 1)} ${Y(vals[n - 1])}${a.forecast.high.map((v, k) => `L${X(n + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}${[...a.forecast.low].reverse().map((v, k) => `L${X(days - 1 - k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}Z`;
   const c = COLOR[a.stage];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="#0a0c11"/>
-    <path d="M72 92c18 0 22-44 40-44s22 44 40 44 22-26 36-26" fill="none" stroke="#ff7a4a" stroke-width="7" stroke-linecap="round"/>
-    <text x="236" y="90" font-family="Nunito" font-weight="900" font-size="52" fill="#e8f1ee">Swell</text>
-    <text x="1128" y="86" font-family="Nunito" font-weight="600" font-size="20" fill="#8fa9b0" text-anchor="end" letter-spacing="3">TREND LIFECYCLE</text>
-    <text x="72" y="190" font-family="Nunito" font-weight="600" font-size="24" fill="#8fa9b0" letter-spacing="4">${esc(category.toUpperCase())}</text>
-    <text x="72" y="${190 + size * 0.9}" font-family="Nunito" font-weight="900" font-size="${size}" fill="#e8f1ee">${esc(name)}</text>
+    <rect width="1200" height="630" fill="#f5f5f7"/>
+    <path d="M72 92c18 0 22-44 40-44s22 44 40 44 22-26 36-26" fill="none" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round"/>
+    <text x="236" y="90" font-family="Inter Tight" font-weight="800" font-size="52" fill="#1d1d1f">Swell</text>
+    <text x="1128" y="86" font-family="Inter Tight" font-weight="600" font-size="20" fill="#636366" text-anchor="end" letter-spacing="3">TREND LIFECYCLE</text>
+    <text x="72" y="190" font-family="Inter Tight" font-weight="600" font-size="24" fill="#636366" letter-spacing="4">${esc(category.toUpperCase())}</text>
+    <text x="72" y="${190 + size * 0.9}" font-family="Inter Tight" font-weight="800" font-size="${size}" fill="#1d1d1f">${esc(name)}</text>
     <circle cx="86" cy="${190 + size * 0.9 + 52}" r="11" fill="${c}"/>
-    <text x="112" y="${190 + size * 0.9 + 60}" font-family="Nunito" font-size="30" font-weight="800" fill="${c}" letter-spacing="3">${STAGE_LABEL[a.stage].toUpperCase()}</text>
-    <text x="${112 + STAGE_LABEL[a.stage].length * 24 + 24}" y="${190 + size * 0.9 + 60}" font-family="Nunito" font-weight="600" font-size="30" fill="#8fa9b0">${esc(peakText(row))}</text>
-    <path d="${band}" fill="#ff7a4a" fill-opacity=".13"/>
-    <path d="M${X(n - 1)} ${Y(vals[n - 1])}${a.forecast.mid.map((v, k) => `L${X(n + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="#ff7a4a" stroke-width="3.5"/>
-    <path d="${line}" fill="none" stroke="#e8f1ee" stroke-width="3.5" stroke-linejoin="round"/>
-    <text x="1128" y="470" font-family="Nunito" font-weight="900" font-size="190" fill="#e8f1ee" text-anchor="end">${a.window}</text>
-    <text x="1128" y="510" font-family="Nunito" font-weight="600" font-size="22" fill="#8fa9b0" text-anchor="end" letter-spacing="3">WINDOW SCORE</text>
-    <text x="72" y="610" font-family="Nunito" font-weight="600" font-size="20" fill="#8fa9b0">Real data: Wikipedia · Hacker News · Google Trends. Forecast accuracy is public.</text>
+    <text x="112" y="${190 + size * 0.9 + 60}" font-family="Inter Tight" font-size="30" font-weight="800" fill="${c}" letter-spacing="3">${STAGE_LABEL[a.stage].toUpperCase()}</text>
+    <text x="${112 + STAGE_LABEL[a.stage].length * 24 + 24}" y="${190 + size * 0.9 + 60}" font-family="Inter Tight" font-weight="600" font-size="30" fill="#636366">${esc(peakText(row))}</text>
+    <path d="${band}" fill="${c}" fill-opacity=".14"/>
+    <path d="M${X(n - 1)} ${Y(vals[n - 1])}${a.forecast.mid.map((v, k) => `L${X(n + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="${c}" stroke-width="3.5"/>
+    <path d="${line}" fill="none" stroke="#1d1d1f" stroke-width="3.5" stroke-linejoin="round"/>
+    <text x="1128" y="470" font-family="Inter Tight" font-weight="800" font-size="190" fill="#1d1d1f" text-anchor="end">${a.window}</text>
+    <text x="1128" y="510" font-family="Inter Tight" font-weight="600" font-size="22" fill="#636366" text-anchor="end" letter-spacing="3">WINDOW SCORE</text>
+    <text x="72" y="610" font-family="Inter Tight" font-weight="600" font-size="20" fill="#636366">Real data: Wikipedia · Hacker News · Google Trends. Forecast accuracy is public.</text>
   </svg>`;
 }
 
-const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0a0c11"/>
-  <path d="M72 470c130 0 170-330 300-330s170 330 300 330 160-190 240-190" fill="none" stroke="#ff7a4a" stroke-width="10" stroke-linecap="round"/>
-  <text x="72" y="130" font-family="Nunito" font-weight="900" font-size="150" fill="#e8f1ee">Swell</text>
-  <text x="72" y="210" font-family="Nunito" font-weight="600" font-size="34" fill="#8fa9b0">Where every trend sits on its wave.</text>
-  <text x="72" y="590" font-family="Nunito" font-weight="600" font-size="24" fill="#8fa9b0">${analyses.size} trends · real data · public forecast ledger</text></svg>`;
+const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f5f5f7"/>
+  <path d="M72 470c130 0 170-330 300-330s170 330 300 330 160-190 240-190" fill="none" stroke="#1d1d1f" stroke-width="10" stroke-linecap="round"/>
+  <text x="72" y="130" font-family="Inter Tight" font-weight="800" font-size="150" fill="#1d1d1f">Swell</text>
+  <text x="72" y="210" font-family="Inter Tight" font-weight="600" font-size="34" fill="#636366">Where every trend sits on its wave.</text>
+  <text x="72" y="590" font-family="Inter Tight" font-weight="600" font-size="24" fill="#636366">${analyses.size} trends · real data · public forecast ledger</text></svg>`;
 
 put('og/home.png', render(home));
 for (const id of analyses.keys()) put(`og/${id}.png`, render(card(id)));
@@ -116,6 +116,8 @@ page('markets/', 'Crypto: price next to attention · Swell', 'Crypto prices besi
 page('compare/', 'Compare trends · Swell', 'Put up to four trends on one axis, by date or aligned on each trend\u2019s peak.', 'home');
 page('digest/', 'Weekly digest · Swell', 'What moved on the lifecycle wave in the last seven days, and how last week\u2019s calls turned out.', 'home');
 page('map/', 'Opportunity map: which trends to act on \u00b7 Swell', 'Every tracked trend plotted by where it is on its wave and how far above normal its attention is, sorted into act now, watch, late and skip.', 'home');
+page('calendar/', 'Peak calendar: when each trend peaks \u00b7 Swell', 'When each trend is expected to peak, with the range, and which peaks you can still reach given how long your content takes to publish.', 'home');
+page('brief/', 'Trend brief \u00b7 Swell', 'A one-page brief that sorts trends into act now, watch and late, ready to copy, download or print.', 'home');
 page('landscape/', 'Trend landscape · Swell', 'All tracked trends as terrain: category, lifecycle phase and attention.', 'home');
 page('about/', 'How Swell works · Swell', 'Sources, the attention index, the window score, forecasting method and known weaknesses.', 'home');
 const day = (start: string, i: number) => new Date(Date.parse(start) + i * 864e5).toISOString().slice(0, 10);
@@ -162,6 +164,8 @@ Swell is an open-source portfolio project, not financial advice. Data is rebuilt
 
 - [Home, ranked list of ${analyses.size} trends](${SITE}): every trend with its lifecycle stage and window score
 - [Opportunity map](${SITE}map/): trends sorted into act now, watch, late and skip
+- [Peak calendar](${SITE}calendar/): when each trend is expected to peak and which peaks a team can still reach
+- [Trend brief](${SITE}brief/): a one-page brief sorted into act now, watch and late
 - [Weekly digest](${SITE}digest/): what changed stage in the last seven days
 - [Forecast ledger](${SITE}ledger/): every forecast Swell made, scored against what happened, misses included
 - [How it works](${SITE}about/): sources, the attention index, the window score, forecasting method and known weaknesses
@@ -185,7 +189,7 @@ Wikimedia pageviews API, Google Trends, Hacker News (Algolia) API.
 
 // ---- crawlers ----
 const lastmod = index.updated.slice(0, 10);
-const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'map/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
+const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'map/', 'calendar/', 'brief/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
 // ---- feed: one entry per data day, the trends with the most climb left ----
 const best = [...analyses].filter(([, { a }]) => a.window > 0).sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 8);
@@ -206,7 +210,7 @@ const files: string[] = [];
     } else if (/\.(js|css|woff2|json|svg|png|webmanifest)$/.test(f) && f !== 'sw.js') files.push(relative(DIST, p).replaceAll('\\', '/'));
   }
 })(DIST);
-const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'map/', 'landscape/', 'about/'];
+const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'map/', 'calendar/', 'brief/', 'landscape/', 'about/'];
 const version = createHash('sha1').update(files.map((f) => f + statSync(join(DIST, f)).size).join()).digest('hex').slice(0, 10);
 put(
   'sw.js',

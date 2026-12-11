@@ -1,30 +1,5 @@
 /* ---------- design tokens ---------- */
-/* Nunito: a rounded sans with a full weight range in one 39 KB file (SIL OFL). */
-@font-face {
-  font-family: 'Nunito';
-  src: url('../fonts/nunito.woff2') format('woff2');
-  font-weight: 200 1000;
-  font-display: swap;
-}
-/* Metric-matched fallback so the swap barely moves anything */
-@font-face {
-  font-family: 'Swell Fallback';
-  src: local('Arial');
-  font-weight: 100 699;
-  size-adjust: 102%;
-  ascent-override: 99%;
-  descent-override: 35%;
-  line-gap-override: 0%;
-}
-@font-face {
-  font-family: 'Swell Fallback';
-  src: local('Arial Bold'), local('Arial-BoldMT');
-  font-weight: 700 1000;
-  size-adjust: 88%;
-  ascent-override: 115%;
-  descent-override: 40%;
-  line-gap-override: 0%;
-}
+/* fonts are declared in premotio.css */
 
 :root {
   --font-ui: 'Nunito', 'Swell Fallback', ui-rounded, system-ui, sans-serif;
@@ -176,7 +151,7 @@ h2,
 h3 {
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 800;
+  font-weight: 650;
   line-height: 1.08;
   letter-spacing: -0.025em;
   text-wrap: balance;
@@ -288,7 +263,7 @@ main {
   border-radius: 99px;
   color: var(--muted);
   font-size: var(--step--1);
-  font-weight: 800;
+  font-weight: 650;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -368,7 +343,7 @@ main {
   color: var(--text);
   cursor: pointer;
   font-size: var(--step--1);
-  font-weight: 800;
+  font-weight: 650;
   text-decoration: none;
 }
 .btn[aria-pressed='true'] {
@@ -399,7 +374,7 @@ kbd {
 }
 .ribbon b {
   color: var(--text);
-  font-weight: 800;
+  font-weight: 650;
 }
 .dot {
   display: inline-block;
@@ -438,7 +413,7 @@ html:not(.ready) .foot {
   align-items: center;
   gap: 0.4rem;
   font-size: var(--step--1);
-  font-weight: 800;
+  font-weight: 650;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--c, var(--muted));
@@ -489,7 +464,7 @@ html:not(.ready) .foot {
 .meter b {
   min-width: 2ch;
   text-align: right;
-  font-weight: 800;
+  font-weight: 650;
 }
 .chips {
   display: flex;
@@ -507,7 +482,7 @@ html:not(.ready) .foot {
   color: var(--text);
   cursor: pointer;
   font-size: var(--step--1);
-  font-weight: 700;
+  font-weight: 600;
   transition: background-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 .chip:hover {
@@ -517,7 +492,7 @@ html:not(.ready) .foot {
   background: color-mix(in srgb, var(--c, var(--accent)) 16%, var(--surface));
   box-shadow: inset 0 0 0 1.5px var(--c, var(--accent));
   color: var(--c, var(--accent));
-  font-weight: 800;
+  font-weight: 650;
 }
 .card {
   background: var(--surface);
@@ -614,7 +589,7 @@ html:not(.ready) .foot {
 }
 .hero.home h1 {
   font-size: clamp(2.7rem, 1.5rem + 5.4vw, 5.6rem);
-  font-weight: 900;
+  font-weight: 650;
   line-height: 0.98;
   letter-spacing: -0.045em;
 }
@@ -637,7 +612,7 @@ html:not(.ready) .foot {
   border-radius: 99px;
   background: color-mix(in srgb, var(--text) 8%, transparent);
   font-size: var(--step--1);
-  font-weight: 800;
+  font-weight: 650;
   color: var(--muted);
 }
 .lede {
@@ -871,7 +846,7 @@ html:not(.ready) .foot {
   border: 0;
   border-radius: 99px;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
 }
 .fine {
   margin-top: var(--s4);
@@ -917,7 +892,7 @@ html:not(.ready) .foot {
 .thead {
   min-height: 2.8rem;
   font-size: var(--step--1);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--muted);
 }
 .thead button {
@@ -1744,7 +1719,7 @@ ul.plain {
   background: var(--convex);
   box-shadow: var(--raised-lg);
   font-size: var(--step--1);
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   pointer-events: none;
   opacity: 0;
@@ -1855,7 +1830,7 @@ html {
   border-radius: 99px;
   background: color-mix(in srgb, var(--text) 8%, transparent);
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 650;
 }
 main {
   padding-block: var(--s6) var(--s8);
@@ -1909,7 +1884,7 @@ main {
   box-shadow: var(--raised);
 }
 .ltable th {
-  font-weight: 700;
+  font-weight: 600;
 }
 .ltable td,
 .ltable th {
@@ -2002,7 +1977,7 @@ main {
     border-radius: 99px;
     color: var(--muted);
     font-size: 0.72rem;
-    font-weight: 800;
+    font-weight: 650;
     letter-spacing: 0.01em;
   }
   .dock > a[aria-current='page'],
@@ -2232,7 +2207,7 @@ body::before {
   background: radial-gradient(60% 70% at 0% 0%, color-mix(in srgb, #fff 50%, transparent), transparent 70%);
 }
 .hero.home h1 {
-  font-weight: 800;
+  font-weight: 650;
 }
 .hero h1 em {
   background: linear-gradient(135deg, var(--accent), var(--accent-2));
@@ -2494,7 +2469,7 @@ body::before {
   align-self: center;
   margin-right: var(--s1);
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 650;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--muted);
@@ -2530,7 +2505,7 @@ body::before {
 .ltable td a,
 .landlist a,
 .trend-list a {
-  font-weight: 800;
+  font-weight: 650;
   text-decoration: none;
 }
 .rank a:hover,
@@ -2610,7 +2585,7 @@ kbd {
     padding: 0.4rem var(--s3);
     border-radius: 12px;
     color: var(--muted);
-    font-weight: 700;
+    font-weight: 600;
     text-decoration: none;
   }
   .toc a:hover {

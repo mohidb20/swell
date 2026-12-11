@@ -161,7 +161,7 @@ export default async function view(root: HTMLElement): Promise<View> {
       return;
     }
     const { r } = sel;
-    pickEl.innerHTML = `<div class="pinned"><div><strong>${esc(r.name)}</strong> ${stageBadge(r.stage)}<br><span class="muted">${esc(catLabel.get(r.category) ?? '')} · ${r.level.toFixed(1)}× normal attention · window ${r.window} of 100 · ${esc(peakText(r))} · <b>${ADVICE[sel.q].name}</b></span></div><a class="btn" href="${BASE}t/${r.id}/">Open this trend</a></div>`;
+    pickEl.innerHTML = `<div class="pinned"><div><strong>${esc(r.name)}</strong> ${stageBadge(r.stage)}<br><span class="muted">${esc(catLabel.get(r.category) ?? '')} · ${r.level.toFixed(1)}× normal attention · window ${r.window} of 100 · ${esc(peakText(r))} · <b>${ADVICE[sel.q].name}</b></span></div><a class="btn pri" href="${BASE}t/${r.id}/">Open this trend</a></div>`;
   }
 
   function sync() {

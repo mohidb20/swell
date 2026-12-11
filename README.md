@@ -24,6 +24,10 @@ Similar past trends on a trend page: [detail-sim](docs/img/detail-sim.png). Comp
 
 Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile](docs/img/wave-mobile.png).
 
+## Design language
+
+Swell follows the design language of premotio.com and app.premotio.com (measured from their published CSS: neutral `#f5f5f7` / `#1d1d1f` light and true-black dark surfaces, Inter Tight, very large weight-500 headlines at 0.9 line height, hairline borders instead of shadows, glass pill chrome, inverse pill buttons, `cubic-bezier(.16,1,.3,1)` motion, spring presses). Only the language is used: no brand assets, copy or imagery. Instrument Serif italic is used for one accent word in the home headline. The tokens live in `src/styles/premotio.css`, which is the last stylesheet and overrides the older `app.css`; the old layers are still in `app.css` and are the first thing to delete in a cleanup.
+
 ## What it does
 
 **Tier 1**
@@ -40,6 +44,8 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 - The map's view lives in the address (`?cat=&zone=&t=`), arrow keys travel between dots, and the list downloads as CSV. Forced-colors mode redraws the chart in system colours.
 - Embeds: every trend has a small standalone card at `/embed/<id>/` (stage, window score, chart with forecast band, source and date, linking back), with copy-paste iframe code on the trend page. Static, no tracking, `noindex`.
 - Search and AI citation: every page ships real HTML text (a definition, the numbers, dates, sources) that is hidden once the app runs, trend pages carry schema.org `Dataset` JSON-LD, the home page `WebSite`, and `/llms.txt` summarises the site and today's top trends. Not added: speculation-rules prefetch, because in-app links are handled by the router and never navigate, so it would do nothing.
+- Peak calendar (`/calendar/`): when each trend with a coming peak is expected to peak, with the plausible range, and a slider for how many days your team needs to publish, so each trend reads "Catch it", "Maybe" or "Too soon". State is in the URL.
+- Trend brief (`/brief/`): a one-page brief (act now / watch / late, same rules as the map) for everything, one category or your watchlist, to copy as Markdown, download or print to PDF. Every line is built from data fields; nothing is invented advice.
 - Landscape: raw WebGL terrain (no library), lazy-loaded, with a 2D canvas fallback for reduced motion, data saver, low memory/cores or no WebGL.
 - Build-time Open Graph card (PNG) and static HTML per trend.
 - Installable PWA, offline after the first visit.

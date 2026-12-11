@@ -18,7 +18,7 @@ export function toggleTheme() {
     /* private mode: the choice just will not persist */
   }
   syncTheme();
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#22262e' : '#e5e9f1');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#000000' : '#f5f5f7');
   dispatchEvent(new Event('swell-theme'));
 }
 
@@ -30,7 +30,7 @@ function syncTheme() {
 let palette: Promise<{ open(): void }> | undefined;
 export const openPalette = () => (palette ??= import('./palette.ts').then((m) => m.create())).then((p) => p.open());
 
-const GO: Record<string, string> = { w: '', e: 'explore/', m: 'markets/', l: 'ledger/', s: 'landscape/', o: 'map/', a: 'about/', c: 'compare/', d: 'digest/' };
+const GO: Record<string, string> = { w: '', e: 'explore/', m: 'markets/', l: 'ledger/', s: 'landscape/', o: 'map/', p: 'calendar/', b: 'brief/', a: 'about/', c: 'compare/', d: 'digest/' };
 
 export async function mountShell() {
   syncTheme();

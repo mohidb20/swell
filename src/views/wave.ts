@@ -69,6 +69,15 @@ function swell(rows: Row[], pick: Pick): string {
     </defs>${bands}</svg>`;
 }
 
+/** Two rows of the trends with the most climb left, repeated once so the loop is seamless. Decorative: the real list is below. */
+function ticker(rows: Row[]): string {
+  const live = rows.filter((r) => r.stage !== 'steady').sort((a, b) => b.window - a.window || b.level - a.level);
+  const card = (r: Row) => `<span style="--c:var(--${r.stage})"><i></i>${esc(r.name)}<small>${STAGE_LABEL[r.stage]}${r.window ? ` · ${r.window}` : ''}</small></span>`;
+  const line = (list: Row[]) => `<div class="row">${[...list, ...list].map(card).join('')}</div>`;
+  if (live.length < 8) return '';
+  return `<div class="ticker" aria-hidden="true">${line(live.slice(0, 12))}${line(live.slice(12, 24).length >= 6 ? live.slice(12, 24) : live.slice(0, 12).reverse())}</div>`;
+}
+
 const ago = (h: number) => (h < 24 ? 'earlier today' : `${Math.round(h / 24)} day${Math.round(h / 24) === 1 ? '' : 's'} ago`);
 
 export default async function view(root: HTMLElement): Promise<View> {
@@ -86,7 +95,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <section class="hero home">
       <div class="copy">
         <p class="live" style="--i:0"><i class="dot${boot.index.mode === 'live' ? '' : ' off'}"></i>${boot.index.mode === 'live' ? 'Live' : 'Demo'} · ${rows.length} trends · updated ${agoIso(boot.index.updated)}</p>
-        <h1 style="--i:1">Every trend rides a <em>wave</em>.</h1>
+        <h1 aria-label="Every trend rides a wave.">${['Every', 'trend', 'rides', 'a', '<em>wave</em>.'].map((x, n) => `<span class="w" aria-hidden="true" style="--n:${n}"><span>${x}</span></span>`).join(' ')}</h1>
         <p class="lede" style="--i:2">Where each trend is in its life, and how much of the climb is left.</p>
         <form class="sbox" role="search" id="hsearch" style="--i:3">
           <label class="sr" for="hq">Search any topic</label>
@@ -96,7 +105,7 @@ export default async function view(root: HTMLElement): Promise<View> {
         <p class="since" id="since" hidden></p>
         <p class="muted" style="--i:4"><a href="${BASE}map/">Or see which trends are worth acting on, on the opportunity map →</a></p>
       </div>
-      <div class="orbs" aria-hidden="true"><i class="orb o-ring"></i><i class="orb o-cream"></i><i class="orb o-peach"></i><i class="orb o-sky"></i><i class="orb o-gold"></i></div>
+      ${ticker(rows)}
       <div class="swell" id="swell"></div>
     </section>
     <section class="top3" aria-labelledby="h-top">

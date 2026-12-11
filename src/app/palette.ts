@@ -42,6 +42,8 @@ export async function create() {
     ['Compare trends', 'compare/', 'g c'],
     ['Weekly digest', 'digest/', 'g d'],
     ['the opportunity map', 'map/', 'g o'],
+    ['the peak calendar', 'calendar/', 'g p'],
+    ['the trend brief', 'brief/', 'g b'],
     ['Landscape', 'landscape/', 'g s'],
     ['Forecast ledger', 'ledger/', 'g l'],
     ['How it works', 'about/', 'g a'],

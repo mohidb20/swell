@@ -1,0 +1,133 @@
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+  margin-top: var(--s5);
+}
+.controls .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  font-weight: 600;
+}
+.lead output {
+  display: inline-block;
+  min-width: 5.5ch;
+  font-variant-numeric: tabular-nums;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.lead input[type='range'] {
+  width: min(16rem, 100%);
+  accent-color: var(--text);
+}
+.summary {
+  margin: var(--s4) 0;
+  font-size: var(--step-1);
+  letter-spacing: -0.02em;
+}
+#cal svg {
+  display: block;
+  max-width: 100%;
+}
+#cal .grid {
+  stroke: var(--line);
+}
+#cal .xl,
+#cal .st,
+#cal .more {
+  fill: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+#cal .nm {
+  fill: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+#cal a:hover .nm {
+  text-decoration: underline;
+}
+#cal a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+#cal .rng {
+  fill: var(--c);
+  fill-opacity: 0.2;
+}
+#cal .bar {
+  stroke: var(--c);
+  stroke-width: 2;
+}
+#cal .pk {
+  fill: var(--c);
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+#cal .lead {
+  stroke: var(--focus);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+#cal .crow.no {
+  opacity: 0.5;
+}
+#cal .crow.yes .st {
+  fill: var(--text);
+  font-weight: 700;
+}
+.briefdoc {
+  max-width: 52rem;
+  margin: var(--s5) 0;
+  padding: var(--s6);
+  border: 1px solid var(--line);
+  border-radius: var(--r2);
+  background: var(--surface);
+}
+.briefdoc h2 {
+  font-size: var(--step-2);
+  margin: 0 0 var(--s2);
+}
+.briefdoc h3 {
+  margin: var(--s6) 0 var(--s1);
+  font-size: var(--step-1);
+}
+.briefdoc ul {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s3) 0 0;
+  padding-left: 1.2rem;
+}
+@media print {
+  .top,
+  .dock,
+  .foot,
+  .noprint,
+  .skip,
+  .toast,
+  .totop {
+    display: none !important;
+  }
+  body,
+  html {
+    background: #fff;
+    color: #000;
+  }
+  .briefdoc {
+    max-width: none;
+    border: 0;
+    padding: 0;
+  }
+  .hero {
+    border: 0;
+  }
+}
