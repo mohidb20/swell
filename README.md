@@ -49,7 +49,7 @@ Swell follows the design language of premotio.com and app.premotio.com (measured
 - Verified catalogue (`npm run verify`): about 950 curated trends across 18 categories. Every candidate in `scripts/candidates*.txt` is checked against the live Wikipedia API: the page must exist, must not be a disambiguation page, must not duplicate another, and must get at least 150 views a day. Roughly one candidate in ten is rejected. The result is `data/verified.json`, which the daily job merges into the registry. If a page is renamed, the collector follows it and counts both titles.
 - Identity and quality: each trend carries Wikipedia's one-line description and its Wikidata id, shown on the trend page and in its JSON-LD. A data-quality grade (`src/core/quality.ts`, tested) rates each trend high, medium or low from gaps, volume, number of sources, stale series and isolated one-day spikes that look like automated traffic.
 - Daily audit (`npm run audit`): after each collection the job checks ids, grids, finite non-negative values, freshness, ledger consistency and archive continuity, then re-fetches a deterministic sample of trends from Wikipedia and compares the last 14 days with what is stored (2% tolerance). A failed check fails the job, so that day's data is not committed or deployed. The result is `public/data/health.json` and is shown on the About page.
-- Language editions (`npm run regions`, weekly): every trend's Wikipedia views split across 11 language editions, using Wikidata to find the article in each language.
+- Language editions (`npm run regions`, 120 trends a day in turn): every trend's Wikipedia views split across 11 language editions, using Wikidata to find the article in each language.
 - Category pages (`/c/<category>/`) with their own Atom feeds (`/feed/<category>.xml`) and a feed of act-now trends (`/feed/act-now.xml`).
 - The old 3D landscape page was retired (it was a gimmick next to the opportunity map); `/landscape/` redirects to `/map/`.
 - Build-time Open Graph card (PNG) and static HTML per trend.
@@ -122,7 +122,7 @@ Lighthouse (local production build with all 1,147 trends, headless Chrome, defau
 ## Known limits and risks
 
 - **Google Trends has no public API.** Swell uses an unofficial endpoint, which can break at any time. The collector retries, stops after four blocked keywords in a row and keeps the previous values. Each run refreshes at most 320 series, stalest first (`TRENDS_BUDGET`), so a trend's Trends value is usually a few days old and its data-quality grade says so.
-- **Wikipedia allows anonymous clients about 10 requests a minute.** The collector asks for 50 articles per request, so 1,150 trends take about three minutes. That endpoint is a day behind, so a slower one is asked for yesterday, the moving trends first, for 15 minutes; the rest show yesterday's value a day later.
+- **Wikipedia allows anonymous clients about 10 requests a minute.** The collector asks for 50 articles per request, so 1,150 trends take 3 minutes when Wikipedia has them cached and up to about 25 when it does not (it looks up five uncached articles per request). Where yesterday is still blank, a slower endpoint is asked for it, the moving trends first, for 15 minutes; the rest show it a day later.
 - **60 days of history** is too short to learn seasonality: Christmas looks like a one-off pulse.
 - **Events cannot be forecast** from a series alone (a launch, a death).
 - About 1,150 trends: ~950 curated and verified, plus up to 200 auto-detected ones that rotate. Not covered: TikTok, YouTube, Reddit.
@@ -133,7 +133,7 @@ Lighthouse (local production build with all 1,147 trends, headless Chrome, defau
 
 ```powershell
 npm install
-npm test            # 68 tests: scoring, forecast, backtest causality, entity resolution, similar trends, digest
+npm test            # 70 tests: scoring, forecast, backtest causality, entity resolution, similar trends, digest
 npm run collect     # fetch data (30-40 minutes, mostly polite waiting)
 npm run dev
 npm run build       # type-check, bundle, generate trend pages, cards and service worker

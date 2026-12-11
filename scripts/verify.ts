@@ -6,6 +6,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pageviews } from './pageviews.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
@@ -101,12 +102,9 @@ for (let i = 0; i < cands.length; i += 40) {
 // 60 days of views, 50 articles per request
 const daily = new Map<string, number[]>();
 const pageTitles = [...new Set([...info.values()].filter((p) => p.missing === undefined).map((p) => p.title))];
-for (let i = 0; i < pageTitles.length; i += 50) {
-  const j = await getJson<{ query?: { pages?: { title: string; pageviews?: Record<string, number | null> }[] } }>(
-    `https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageviews&pvipdays=60&titles=${encodeURIComponent(pageTitles.slice(i, i + 50).join('|'))}`,
-  );
-  if (!j) throw new Error('Wikipedia API unreachable');
-  for (const p of j.query?.pages ?? []) daily.set(p.title, Object.values(p.pageviews ?? {}).filter((v) => v != null));
+for (const [t, p] of await pageviews('en', pageTitles, 60, getJson)) {
+  if (!p.pageviews) throw new Error(`no answer from Wikipedia for ${t}`); // never reject a page we could not check
+  daily.set(t, Object.values(p.pageviews).filter((x) => x != null));
 }
 
 const out: Verified[] = [...had];

@@ -88,6 +88,7 @@ async function main() {
     } catch (err) {
       if (blocked === 0) console.log('[extras] first failure:', e.name, String(err).slice(0, 120));
       blocked++; // Google answers a throttled call with an HTML page, which does not parse
+      await sleep(45000 * blocked); // the daily series were fetched just before this, so give the limit time to clear
     }
     await sleep(900);
   }

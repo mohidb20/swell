@@ -14,6 +14,7 @@ import { analyze, composite, medianScale } from '../src/core/lifecycle.ts';
 import { mentions, sameEntity, slug } from '../src/core/resolve.ts';
 import { SOURCES } from '../src/core/types.ts';
 import type { Chunk, ChunkEntity, Entity, IndexFile, RawSeries, Source } from '../src/core/types.ts';
+import { pageviews } from './pageviews.ts';
 import { ADULT, CATEGORIES, FILTER, SEED } from './seed.ts';
 import type { Verified } from './verify.ts';
 
@@ -108,29 +109,26 @@ async function getWiki(title: string, start: string, end: string): Promise<DayMa
   return m;
 }
 
+/** JSON, or null. A rate-limited Wikipedia API can answer 200 with plain text. */
+async function httpJson(url: string): Promise<unknown> {
+  const r = await http(url);
+  const text = r ? await r.text() : '';
+  return text.startsWith('{') ? JSON.parse(text) : null;
+}
+
 interface Batched {
   days: DayMap;
   redirect: boolean;
 }
 /**
- * 60 days of views for 50 articles per request (the same numbers as getWiki, checked day by day). Yesterday is often still blank here: see the top-up in main.
- * A title missing from the result was not fetched; an empty DayMap means the page does not exist.
+ * 60 days of views, many articles per request (the same numbers as getWiki, checked day by day). Yesterday is often still blank here: see the top-up in main.
+ * A title missing from the result was not answered for; an empty DayMap means the page does not exist.
  */
 async function getWikiBatch(titles: string[]): Promise<Map<string, Batched>> {
   const out = new Map<string, Batched>();
-  for (let i = 0; i < titles.length; i += 50) {
-    const batch = titles.slice(i, i + 50);
-    const r = await http(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&prop=pageviews|info&pvipdays=${HISTORY}&titles=${encodeURIComponent(batch.join('|'))}`);
-    const text = r ? await r.text() : '';
-    if (!text.startsWith('{')) continue;
-    const q = (JSON.parse(text) as { query?: { normalized?: { from: string; to: string }[]; pages?: { title: string; missing?: boolean; redirect?: boolean; pageviews?: Record<string, number | null> }[] } }).query;
-    const norm = new Map((q?.normalized ?? []).map((x) => [x.from, x.to]));
-    const pages = new Map((q?.pages ?? []).map((p) => [p.title, p]));
-    for (const t of batch) {
-      const p = pages.get(norm.get(t) ?? t);
-      if (!p || (!p.missing && !p.pageviews)) continue;
-      out.set(t, { redirect: !!p.redirect, days: new Map(Object.entries(p.pageviews ?? {}).filter((x): x is [string, number] => x[1] != null)) });
-    }
+  for (const [t, p] of await pageviews('en', titles, HISTORY, httpJson)) {
+    const days = new Map(Object.entries(p.pageviews ?? {}).filter((x): x is [string, number] => x[1] != null));
+    if (p.missing || days.size) out.set(t, { redirect: !!p.redirect, days });
   }
   return out;
 }
@@ -140,10 +138,8 @@ async function redirectTargets(titles: string[]): Promise<Map<string, string>> {
   const out = new Map<string, string>();
   for (let i = 0; i < titles.length; i += 50) {
     const batch = titles.slice(i, i + 50);
-    const r = await http(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.join('|'))}`);
-    const text = r ? await r.text() : '';
-    if (!text.startsWith('{')) continue;
-    const q = (JSON.parse(text) as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[] } }).query;
+    const j = await httpJson(`https://en.wikipedia.org/w/api.php?action=query&format=json&formatversion=2&redirects=1&titles=${encodeURIComponent(batch.join('|'))}`);
+    const q = (j as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[] } } | null)?.query;
     const norm = new Map((q?.normalized ?? []).map((x) => [x.from, x.to]));
     const redir = new Map((q?.redirects ?? []).map((x) => [x.from, x.to]));
     for (const t of batch) {

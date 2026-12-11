@@ -245,7 +245,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
     const total = rows.reduce((s, [, v]) => s + v, 0);
     host.innerHTML = `<h2 id="h-lg">Which language communities are reading it</h2>
       <p class="muted">Share of Wikipedia views in ${rows.length} language editions over the last ${x!.days} days. A language is not a country (Spanish covers Spain and Mexico, English covers many), so read it as a hint about where attention is, not a map.</p>
-      <ul class="bars">${rows.map(([l, v]) => `<li><span>${LANG[l] ?? l}</span><i style="--w:${((v / rows[0][1]) * 100).toFixed(0)}%"></i><b>${Math.round((v / total) * 100)}%</b></li>`).join('')}</ul>`;
+      <ul class="bars">${rows.map(([l, v]) => `<li><span>${LANG[l] ?? l}</span><i style="--w:${((v / rows[0][1]) * 100).toFixed(0)}%"></i><b>${v / total < 0.005 ? '&lt;1' : Math.round((v / total) * 100)}%</b></li>`).join('')}</ul>`;
     host.hidden = false;
   });
 
