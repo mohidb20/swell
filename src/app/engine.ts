@@ -1,3 +1,4 @@
+import type { Quality } from '../core/quality.ts';
 import type { Digest } from '../core/digest.ts';
 import type { Match } from '../core/similar.ts';
 import type { Analysis, Entity, IndexFile, RawSeries } from '../core/types.ts';
@@ -17,6 +18,9 @@ export interface Row {
   level: number;
   growth: number;
   spark: (number | null)[];
+  /** Wikipedia's one-line description of the page. */
+  desc: string;
+  quality: Quality['grade'];
 }
 
 export interface Boot {
@@ -32,6 +36,7 @@ export interface Detail {
   start: string;
   n: number;
   analysis: Analysis;
+  quality: Quality;
   backtest: { score: Score; predictions: Prediction[] };
 }
 
@@ -42,12 +47,6 @@ export interface BacktestSummary {
   timeline: ({ origin: number } & Score)[];
   trends: number;
   splits: { curated: Score; detected: Score };
-}
-
-export interface Terrain {
-  N: number;
-  heights: Float32Array;
-  points: { id: string; name: string; stage: Analysis['stage']; x: number; z: number; h: number; m: number }[];
 }
 
 export const BASE = import.meta.env.BASE_URL;
@@ -89,7 +88,6 @@ export const backtest = async (onProgress?: (p: number) => void) => {
   if (onProgress) progressListeners.add(onProgress);
   return call<BacktestSummary>('backtest').finally(() => onProgress && progressListeners.delete(onProgress));
 };
-export const terrain = async (cats: string[]) => (await load(), call<Terrain>('landscape', cats));
 
 export interface Curve {
   id: string;

@@ -13,7 +13,11 @@
     "test": "vitest run",
     "collect": "node scripts/collect.ts",
     "catalog": "node scripts/catalog.ts",
-    "extras": "node scripts/extras.ts"
+    "extras": "node scripts/extras.ts",
+    "verify": "node scripts/verify.ts",
+    "audit": "node scripts/audit.ts",
+    "qa": "node qa/axe.mjs && node qa/overflow.mjs && node qa/e2e.mjs",
+    "regions": "node scripts/regions.ts"
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",
@@ -22,7 +26,9 @@
     "@fontsource/inter-tight": "^5.3.1",
     "@resvg/resvg-js": "^2.6.2",
     "@types/node": "^26.6.12",
+    "axe-core": "^4.14.1",
     "google-trends-api": "^4.9.2",
+    "puppeteer-core": "^26.1.0",
     "typescript": "^7.0.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",

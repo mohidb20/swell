@@ -7,6 +7,15 @@ export const CATEGORIES = [
   { id: 'sport', label: 'Sport' },
   { id: 'markets', label: 'Markets' },
   { id: 'world', label: 'World & seasons' },
+  { id: 'gaming', label: 'Gaming' },
+  { id: 'music', label: 'Music' },
+  { id: 'social', label: 'Social & apps' },
+  { id: 'business', label: 'Business & work' },
+  { id: 'health', label: 'Health & wellness' },
+  { id: 'food', label: 'Food & drink' },
+  { id: 'beauty', label: 'Style & beauty' },
+  { id: 'travel', label: 'Travel' },
+  { id: 'auto', label: 'Cars & mobility' },
   { id: 'detected', label: 'Just surfaced' },
 ] as const;
 
@@ -59,4 +68,8 @@ export const SEED: [string, string, Keys][] = [
   ['Ozempic', 'world', { wiki: 'Semaglutide', hn: 'Ozempic', trends: 'Ozempic' }],
 ];
 
-export const FILTER = /^(Main_Page|Special:|Wikipedia:|Portal:|Help:|File:|Category:|Template:|Talk:|User:|-$|\.|Deaths_in_|List_of_)/;
+/** Pages that top the views chart without being a topic anyone can act on. */
+/** Explicit adult content: never auto-surfaced on a marketing tool, however much traffic it gets. */
+export const ADULT = /(^|_)(sex|sexual|xxx+|porn\w*|pornhub|xvideos|xnxx|xhamster|onlyfans|erotic\w*|hentai|nude|nudity|naked|fetish|bdsm|escort|brazzers|redtube)(_|$|\()/i;
+
+export const FILTER = /^(Main_Page|Special:|Wikipedia:|Portal:|Help:|File:|Category:|Template:|Talk:|User:|-$|\.|Deaths_in_|Lists?_of_|Index_of_|Outline_of_|\d{4}$|\d{4}_in_|(January|February|March|April|May|June|July|August|September|October|November|December)_\d+$|\d+_(January|February|March|April|May|June|July|August|September|October|November|December)$)/;

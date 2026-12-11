@@ -4,6 +4,7 @@ import type { Prediction } from '../core/backtest.ts';
 import { digest } from '../core/digest.ts';
 import type { Digest } from '../core/digest.ts';
 import { analyze } from '../core/lifecycle.ts';
+import { quality } from '../core/quality.ts';
 import { similar } from '../core/similar.ts';
 import type { Analysis, Chunk, ChunkEntity, IndexFile } from '../core/types.ts';
 
@@ -48,6 +49,8 @@ async function init(b: string) {
       level: a.level,
       growth: a.growth,
       spark: a.index.slice(-SPARK_DAYS).map(r3),
+      desc: e.desc ?? '',
+      quality: quality(e.series, n).grade,
     };
   });
   return { index, start, n, rows };
@@ -59,11 +62,12 @@ function detail(id: string) {
   if (!e || !a) return null;
   const own = backtest(id, a.index, 7);
   return {
-    entity: { id: e.id, name: e.name, category: e.category, origin: e.origin, firstSeen: e.firstSeen, keys: e.keys, scale: e.scale },
+    entity: { id: e.id, name: e.name, category: e.category, origin: e.origin, firstSeen: e.firstSeen, keys: e.keys, scale: e.scale, desc: e.desc, wd: e.wd },
     series: e.series,
     start,
     n,
     analysis: { ...a, index: a.index.map(r3) },
+    quality: quality(e.series, n),
     backtest: { score: score(own), predictions: own },
   };
 }
@@ -90,51 +94,6 @@ function runBacktest() {
     trends: new Set(predictions.map((p) => p.id)).size,
     splits: { curated: split('curated'), detected: split('detected') },
   };
-}
-
-/**
- * Terrain heights and point positions: categories are bands along x, lifecycle phase runs along z,
- * height is attention level; neighbours in a band are relaxed apart so peaks do not collapse into one.
- */
-function landscape(cats: string[]) {
-  const pts = entities
-    .map((e) => ({ e, a: analyses.get(e.id)! }))
-    .filter(({ a }) => a.stage !== 'steady')
-    .map(({ e, a }, i) => {
-      const band = Math.max(0, cats.indexOf(e.category));
-      const x = ((band + 0.5) / cats.length) * 2 - 1 + 0.07 * Math.sin(i * 7.3);
-      return { id: e.id, name: e.name, stage: a.stage, x, z: a.phase * 2 - 1, h: Math.log1p(a.level) / Math.log1p(12), m: a.growth };
-    });
-  for (let it = 0; it < 40; it++) {
-    for (const p of pts) {
-      for (const q of pts) {
-        if (p === q) continue;
-        const dx = p.x - q.x;
-        const dz = p.z - q.z;
-        const d = Math.hypot(dx, dz) || 1e-3;
-        if (d < 0.09) {
-          const push = (0.09 - d) * 0.25;
-          p.x += (dx / d) * push;
-          p.z += (dz / d) * push;
-        }
-      }
-      p.x = Math.max(-1, Math.min(1, p.x));
-      p.z = Math.max(-1, Math.min(1, p.z));
-    }
-  }
-  const N = 56;
-  const heights = new Float32Array(N * N);
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < N; j++) {
-      const gx = (i / (N - 1)) * 2 - 1;
-      const gz = (j / (N - 1)) * 2 - 1;
-      let h = 0;
-      // tallest hill wins: summing 20 trends that share a stage would stack them into a flat-topped tower
-      for (const p of pts) h = Math.max(h, p.h * Math.exp(-(((gx - p.x) ** 2 + (gz - p.z) ** 2) / 0.012)));
-      heights[j * N + i] = h;
-    }
-  }
-  return { N, heights, points: pts };
 }
 
 /** Index and forecast per trend, for the compare chart. Unknown IDs are dropped. */
@@ -172,7 +131,6 @@ const handlers: Record<string, (p: never) => unknown> = {
   adhoc: adhoc as (p: never) => unknown,
   digest: week,
   backtest: runBacktest,
-  landscape: landscape as (p: never) => unknown,
 };
 
 ctx.onmessage = async (ev: MessageEvent) => {

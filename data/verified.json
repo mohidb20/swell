@@ -1,0 +1,3965 @@
+[
+ {
+  "name": "ChatGPT",
+  "category": "tech",
+  "wiki": "ChatGPT",
+  "desc": "Generative AI chatbot by OpenAI",
+  "wd": "Q115564437",
+  "median": 52345,
+  "keys": {
+   "wiki": "ChatGPT",
+   "trends": "ChatGPT",
+   "hn": "ChatGPT"
+  }
+ },
+ {
+  "name": "Claude",
+  "category": "tech",
+  "wiki": "Claude_(AI)",
+  "desc": "Large language models by Anthropic",
+  "wd": "Q118876059",
+  "median": 5546,
+  "keys": {
+   "wiki": "Claude_(AI)",
+   "trends": "Claude AI",
+   "hn": "Claude"
+  }
+ },
+ {
+  "name": "Gemini",
+  "category": "tech",
+  "wiki": "Gemini_(language_model)",
+  "desc": "Large language model developed by Google",
+  "wd": "Q123688361",
+  "median": 864,
+  "keys": {
+   "wiki": "Gemini_(language_model)",
+   "trends": "Gemini AI",
+   "hn": "Gemini"
+  }
+ },
+ {
+  "name": "DeepSeek",
+  "category": "tech",
+  "wiki": "DeepSeek",
+  "desc": "Chinese artificial intelligence company",
+  "wd": "Q131577453",
+  "median": 2670,
+  "keys": {
+   "wiki": "DeepSeek",
+   "trends": "DeepSeek",
+   "hn": "DeepSeek"
+  }
+ },
+ {
+  "name": "OpenAI",
+  "category": "tech",
+  "wiki": "OpenAI",
+  "desc": "American artificial intelligence company",
+  "wd": "Q21708200",
+  "median": 7979,
+  "keys": {
+   "wiki": "OpenAI",
+   "trends": "OpenAI",
+   "hn": "OpenAI"
+  }
+ },
+ {
+  "name": "Anthropic",
+  "category": "tech",
+  "wiki": "Anthropic",
+  "desc": "American artificial intelligence company",
+  "wd": "Q116758847",
+  "median": 8295,
+  "keys": {
+   "wiki": "Anthropic",
+   "trends": "Anthropic",
+   "hn": "Anthropic"
+  }
+ },
+ {
+  "name": "Grok",
+  "category": "tech",
+  "wiki": "Grok_(chatbot)",
+  "desc": "Large language model family by SpaceX Super Intelligence",
+  "wd": "Q123361035",
+  "median": 1519,
+  "keys": {
+   "wiki": "Grok_(chatbot)",
+   "trends": "Grok AI",
+   "hn": "Grok"
+  }
+ },
+ {
+  "name": "Perplexity AI",
+  "category": "tech",
+  "wiki": "Perplexity_AI",
+  "desc": "American artificial intelligence company",
+  "wd": "Q124333951",
+  "median": 2020,
+  "keys": {
+   "wiki": "Perplexity_AI",
+   "trends": "Perplexity AI",
+   "hn": "Perplexity"
+  }
+ },
+ {
+  "name": "Midjourney",
+  "category": "tech",
+  "wiki": "Midjourney",
+  "desc": "Image-generating machine learning model",
+  "wd": "Q113070628",
+  "median": 476,
+  "keys": {
+   "wiki": "Midjourney",
+   "trends": "Midjourney",
+   "hn": "Midjourney"
+  }
+ },
+ {
+  "name": "Sora",
+  "category": "tech",
+  "wiki": "Sora_(text-to-video_model)",
+  "desc": "OpenAI text-to-video models (2024–2026)",
+  "wd": "Q124544998",
+  "median": 474,
+  "keys": {
+   "wiki": "Sora_(text-to-video_model)",
+   "trends": "Sora OpenAI",
+   "hn": "Sora"
+  }
+ },
+ {
+  "name": "Llama",
+  "category": "tech",
+  "wiki": "Llama_(language_model)",
+  "desc": "Large language model by Meta AI (2023–2026)",
+  "wd": "Q116894231",
+  "median": 418,
+  "keys": {
+   "wiki": "Llama_(language_model)",
+   "trends": "Llama AI",
+   "hn": "Llama"
+  }
+ },
+ {
+  "name": "Mistral AI",
+  "category": "tech",
+  "wiki": "Mistral_AI",
+  "desc": "French artificial intelligence company",
+  "wd": "Q119718658",
+  "median": 1072,
+  "keys": {
+   "wiki": "Mistral_AI",
+   "trends": "Mistral AI",
+   "hn": "Mistral"
+  }
+ },
+ {
+  "name": "Hugging Face",
+  "category": "tech",
+  "wiki": "Hugging_Face",
+  "desc": "American machine learning company",
+  "wd": "Q108943604",
+  "median": 2845,
+  "keys": {
+   "wiki": "Hugging_Face",
+   "trends": "Hugging Face",
+   "hn": "\"Hugging Face\""
+  }
+ },
+ {
+  "name": "GitHub Copilot",
+  "category": "tech",
+  "wiki": "GitHub_Copilot",
+  "desc": "Artificial intelligence tool",
+  "wd": "Q107435063",
+  "median": 262,
+  "keys": {
+   "wiki": "GitHub_Copilot",
+   "trends": "GitHub Copilot",
+   "hn": "Copilot"
+  }
+ },
+ {
+  "name": "Cursor",
+  "category": "tech",
+  "wiki": "Cursor_(company)",
+  "desc": "American software company",
+  "wd": "Q135683783",
+  "median": 1026,
+  "keys": {
+   "wiki": "Cursor_(company)",
+   "trends": "Cursor AI",
+   "hn": "Cursor"
+  }
+ },
+ {
+  "name": "Nvidia",
+  "category": "tech",
+  "wiki": "Nvidia",
+  "desc": "American multinational technology company",
+  "wd": "Q182477",
+  "median": 5454,
+  "keys": {
+   "wiki": "Nvidia",
+   "trends": "Nvidia",
+   "hn": "Nvidia"
+  }
+ },
+ {
+  "name": "AMD",
+  "category": "tech",
+  "wiki": "AMD",
+  "desc": "American multinational semiconductor company",
+  "wd": "Q128896",
+  "median": 1670,
+  "keys": {
+   "wiki": "AMD",
+   "trends": "AMD",
+   "hn": "AMD"
+  }
+ },
+ {
+  "name": "Intel",
+  "category": "tech",
+  "wiki": "Intel",
+  "desc": "American multinational technology company",
+  "wd": "Q248",
+  "median": 1195,
+  "keys": {
+   "wiki": "Intel",
+   "trends": "Intel",
+   "hn": "Intel"
+  }
+ },
+ {
+  "name": "Apple Vision Pro",
+  "category": "tech",
+  "wiki": "Apple_Vision_Pro",
+  "desc": "Mixed reality headset by Apple",
+  "wd": "Q117715451",
+  "median": 274,
+  "keys": {
+   "wiki": "Apple_Vision_Pro",
+   "trends": "Apple Vision Pro",
+   "hn": "\"Vision Pro\""
+  }
+ },
+ {
+  "name": "iPhone 17",
+  "category": "tech",
+  "wiki": "IPhone_17",
+  "desc": "2025 smartphone by Apple",
+  "wd": "Q136193312",
+  "median": 924,
+  "keys": {
+   "wiki": "IPhone_17",
+   "trends": "iPhone 17",
+   "hn": "\"iPhone 17\""
+  }
+ },
+ {
+  "name": "Android",
+  "category": "tech",
+  "wiki": "Android_(operating_system)",
+  "desc": "Operating system for mobile devices",
+  "wd": "Q94",
+  "median": 3662,
+  "keys": {
+   "wiki": "Android_(operating_system)",
+   "trends": "Android",
+   "hn": "Android"
+  }
+ },
+ {
+  "name": "Windows 11",
+  "category": "tech",
+  "wiki": "Windows_11",
+  "desc": "2021 Microsoft operating system version",
+  "wd": "Q107269746",
+  "median": 1738,
+  "keys": {
+   "wiki": "Windows_11",
+   "trends": "Windows 11",
+   "hn": "\"Windows 11\""
+  }
+ },
+ {
+  "name": "Linux",
+  "category": "tech",
+  "wiki": "Linux",
+  "desc": "Family of Unix-like operating systems that use the Linux kernel",
+  "wd": "Q388",
+  "median": 3185,
+  "keys": {
+   "wiki": "Linux",
+   "trends": "Linux",
+   "hn": "Linux"
+  }
+ },
+ {
+  "name": "Rust",
+  "category": "tech",
+  "wiki": "Rust_(programming_language)",
+  "desc": "General-purpose programming language",
+  "wd": "Q575650",
+  "median": 3250,
+  "keys": {
+   "wiki": "Rust_(programming_language)",
+   "trends": "Rust programming",
+   "hn": "Rust"
+  }
+ },
+ {
+  "name": "Python",
+  "category": "tech",
+  "wiki": "Python_(programming_language)",
+  "desc": "General-purpose programming language",
+  "wd": "Q28865",
+  "median": 3702,
+  "keys": {
+   "wiki": "Python_(programming_language)",
+   "trends": "Python programming",
+   "hn": "Python"
+  }
+ },
+ {
+  "name": "TypeScript",
+  "category": "tech",
+  "wiki": "TypeScript",
+  "desc": "Programming language and superset of JavaScript",
+  "wd": "Q978185",
+  "median": 544,
+  "keys": {
+   "wiki": "TypeScript",
+   "trends": "TypeScript",
+   "hn": "TypeScript"
+  }
+ },
+ {
+  "name": "Kubernetes",
+  "category": "tech",
+  "wiki": "Kubernetes",
+  "desc": "Open-source container software",
+  "wd": "Q22661306",
+  "median": 876,
+  "keys": {
+   "wiki": "Kubernetes",
+   "trends": "Kubernetes",
+   "hn": "Kubernetes"
+  }
+ },
+ {
+  "name": "Docker",
+  "category": "tech",
+  "wiki": "Docker_(software)",
+  "desc": "Software for deploying containerized applications",
+  "wd": "Q15206305",
+  "median": 688,
+  "keys": {
+   "wiki": "Docker_(software)",
+   "trends": "Docker",
+   "hn": "Docker"
+  }
+ },
+ {
+  "name": "WebAssembly",
+  "category": "tech",
+  "wiki": "WebAssembly",
+  "desc": "Assembly language and bytecode for web browsers",
+  "wd": "Q20155677",
+  "median": 473,
+  "keys": {
+   "wiki": "WebAssembly",
+   "trends": "WebAssembly",
+   "hn": "WebAssembly"
+  }
+ },
+ {
+  "name": "Quantum computing",
+  "category": "tech",
+  "wiki": "Quantum_computing",
+  "desc": "Computer hardware technology that uses quantum mechanics",
+  "wd": "Q17995793",
+  "median": 1656,
+  "keys": {
+   "wiki": "Quantum_computing",
+   "trends": "quantum computing",
+   "hn": "\"quantum computing\""
+  }
+ },
+ {
+  "name": "Raspberry Pi",
+  "category": "tech",
+  "wiki": "Raspberry_Pi",
+  "desc": "Series of low-cost single-board computers",
+  "wd": "Q245",
+  "median": 1129,
+  "keys": {
+   "wiki": "Raspberry_Pi",
+   "trends": "Raspberry Pi",
+   "hn": "\"Raspberry Pi\""
+  }
+ },
+ {
+  "name": "Tesla",
+  "category": "tech",
+  "wiki": "Tesla,_Inc.",
+  "desc": "American electric vehicle and clean energy company",
+  "wd": "Q478214",
+  "median": 2858,
+  "keys": {
+   "wiki": "Tesla,_Inc.",
+   "trends": "Tesla",
+   "hn": "Tesla"
+  }
+ },
+ {
+  "name": "Humanoid robot",
+  "category": "tech",
+  "wiki": "Humanoid_robot",
+  "desc": "Human-like robots",
+  "wd": "Q584529",
+  "median": 265,
+  "keys": {
+   "wiki": "Humanoid_robot",
+   "trends": "humanoid robot",
+   "hn": "\"humanoid robot\""
+  }
+ },
+ {
+  "name": "Self-driving car",
+  "category": "tech",
+  "wiki": "Self-driving_car",
+  "desc": "Vehicle operated with reduced or no human input on public roads",
+  "wd": "Q741490",
+  "median": 404,
+  "keys": {
+   "wiki": "Self-driving_car",
+   "trends": "self driving car",
+   "hn": "\"self-driving\""
+  }
+ },
+ {
+  "name": "Starlink",
+  "category": "tech",
+  "wiki": "Starlink",
+  "desc": "SpaceX satellite Internet constellation",
+  "wd": "Q19867977",
+  "median": 2178,
+  "keys": {
+   "wiki": "Starlink",
+   "trends": "Starlink",
+   "hn": "Starlink"
+  }
+ },
+ {
+  "name": "5G",
+  "category": "tech",
+  "wiki": "5G",
+  "desc": "Fifth-generation mobile telecommunications standard",
+  "wd": "Q1363408",
+  "median": 755,
+  "keys": {
+   "wiki": "5G",
+   "trends": "5G",
+   "hn": "5G"
+  }
+ },
+ {
+  "name": "Cybersecurity",
+  "category": "tech",
+  "wiki": "Computer_security",
+  "desc": "Protection of computer systems from information disclosure, theft or damage",
+  "wd": "Q3510521",
+  "median": 604,
+  "keys": {
+   "wiki": "Computer_security",
+   "trends": "cybersecurity",
+   "hn": "cybersecurity"
+  }
+ },
+ {
+  "name": "Ransomware",
+  "category": "tech",
+  "wiki": "Ransomware",
+  "desc": "Malicious software used in ransom demands",
+  "wd": "Q926331",
+  "median": 370,
+  "keys": {
+   "wiki": "Ransomware",
+   "trends": "ransomware",
+   "hn": "ransomware"
+  }
+ },
+ {
+  "name": "Blockchain",
+  "category": "tech",
+  "wiki": "Blockchain",
+  "desc": "Distributed data store for digital transactions",
+  "wd": "Q20514253",
+  "median": 914,
+  "keys": {
+   "wiki": "Blockchain",
+   "trends": "blockchain",
+   "hn": "blockchain"
+  }
+ },
+ {
+  "name": "Vector database",
+  "category": "tech",
+  "wiki": "Vector_database",
+  "desc": "Type of database that uses vectors to represent other data",
+  "wd": "Q118396004",
+  "median": 175,
+  "keys": {
+   "wiki": "Vector_database",
+   "trends": "vector database",
+   "hn": "\"vector database\""
+  }
+ },
+ {
+  "name": "Retrieval-augmented generation",
+  "category": "tech",
+  "wiki": "Retrieval-augmented_generation",
+  "desc": "Type of information retrieval using LLMs",
+  "wd": "Q121362277",
+  "median": 929,
+  "keys": {
+   "wiki": "Retrieval-augmented_generation",
+   "trends": "RAG AI",
+   "hn": "RAG"
+  }
+ },
+ {
+  "name": "Artificial general intelligence",
+  "category": "tech",
+  "wiki": "Artificial_general_intelligence",
+  "desc": "Type of hypothetical AI with wide-ranging abilities",
+  "wd": "Q2264109",
+  "median": 1492,
+  "keys": {
+   "wiki": "Artificial_general_intelligence",
+   "trends": "AGI",
+   "hn": "AGI"
+  }
+ },
+ {
+  "name": "SpaceX Starship",
+  "category": "science",
+  "wiki": "SpaceX_Starship",
+  "desc": "Reusable superheavy-lift general-purpose launch vehicle under development",
+  "wd": "Q62833385",
+  "median": 1553,
+  "keys": {
+   "wiki": "SpaceX_Starship",
+   "trends": "Starship",
+   "hn": "Starship"
+  }
+ },
+ {
+  "name": "Artemis program",
+  "category": "science",
+  "wiki": "Artemis_program",
+  "desc": "NASA-led lunar exploration program",
+  "wd": "Q63819987",
+  "median": 945,
+  "keys": {
+   "wiki": "Artemis_program",
+   "trends": "Artemis NASA",
+   "hn": "Artemis"
+  }
+ },
+ {
+  "name": "Mars",
+  "category": "science",
+  "wiki": "Mars",
+  "desc": "Fourth planet from the Sun",
+  "wd": "Q111",
+  "median": 2869,
+  "keys": {
+   "wiki": "Mars",
+   "trends": "Mars",
+   "hn": "Mars"
+  }
+ },
+ {
+  "name": "James Webb Space Telescope",
+  "category": "science",
+  "wiki": "James_Webb_Space_Telescope",
+  "desc": "NASA/ESA/CSA infrared space telescope launched in 2021",
+  "wd": "Q186447",
+  "median": 1333,
+  "keys": {
+   "wiki": "James_Webb_Space_Telescope",
+   "trends": "James Webb telescope",
+   "hn": "\"James Webb\""
+  }
+ },
+ {
+  "name": "Nuclear fusion",
+  "category": "science",
+  "wiki": "Fusion_power",
+  "desc": "Electricity generation by nuclear fusion",
+  "wd": "Q641442",
+  "median": 557,
+  "keys": {
+   "wiki": "Fusion_power",
+   "trends": "nuclear fusion",
+   "hn": "\"nuclear fusion\""
+  }
+ },
+ {
+  "name": "CRISPR",
+  "category": "science",
+  "wiki": "CRISPR",
+  "desc": "Family of DNA sequences found in prokaryotic organisms",
+  "wd": "Q412563",
+  "median": 626,
+  "keys": {
+   "wiki": "CRISPR",
+   "trends": "CRISPR",
+   "hn": "CRISPR"
+  }
+ },
+ {
+  "name": "Total solar eclipse",
+  "category": "science",
+  "wiki": "Solar_eclipse",
+  "desc": "Event wherein the Sun is obscured by the Moon",
+  "wd": "Q3887",
+  "median": 539,
+  "keys": {
+   "wiki": "Solar_eclipse",
+   "trends": "solar eclipse",
+   "hn": "\"solar eclipse\""
+  }
+ },
+ {
+  "name": "Black hole",
+  "category": "science",
+  "wiki": "Black_hole",
+  "desc": "Compact astronomical body",
+  "wd": "Q589",
+  "median": 4308,
+  "keys": {
+   "wiki": "Black_hole",
+   "trends": "black hole",
+   "hn": "\"black hole\""
+  }
+ },
+ {
+  "name": "Dark matter",
+  "category": "science",
+  "wiki": "Dark_matter",
+  "desc": "Hypothetical invisible cosmic material",
+  "wd": "Q79925",
+  "median": 1726,
+  "keys": {
+   "wiki": "Dark_matter",
+   "trends": "dark matter",
+   "hn": "\"dark matter\""
+  }
+ },
+ {
+  "name": "Large Hadron Collider",
+  "category": "science",
+  "wiki": "Large_Hadron_Collider",
+  "desc": "Particle accelerator at CERN, Switzerland",
+  "wd": "Q40605",
+  "median": 1062,
+  "keys": {
+   "wiki": "Large_Hadron_Collider",
+   "trends": "Large Hadron Collider",
+   "hn": "\"Large Hadron Collider\""
+  }
+ },
+ {
+  "name": "Mpox",
+  "category": "science",
+  "wiki": "Mpox",
+  "desc": "Viral disease of humans and animals",
+  "wd": "Q382370",
+  "median": 222,
+  "keys": {
+   "wiki": "Mpox",
+   "trends": "mpox",
+   "hn": "mpox"
+  }
+ },
+ {
+  "name": "Bird flu",
+  "category": "science",
+  "wiki": "Avian_influenza",
+  "desc": "Influenza caused by viruses adapted to birds",
+  "wd": "Q43987",
+  "median": 155,
+  "keys": {
+   "wiki": "Avian_influenza",
+   "trends": "bird flu",
+   "hn": "\"bird flu\""
+  }
+ },
+ {
+  "name": "Superconductivity",
+  "category": "science",
+  "wiki": "Superconductivity",
+  "desc": "Electrical conductivity with exactly zero resistance",
+  "wd": "Q124131",
+  "median": 366,
+  "keys": {
+   "wiki": "Superconductivity",
+   "trends": "superconductor",
+   "hn": "superconductor"
+  }
+ },
+ {
+  "name": "Perseverance rover",
+  "category": "science",
+  "wiki": "Perseverance_(rover)",
+  "desc": "NASA Mars rover deployed in 2021",
+  "wd": "Q87749354",
+  "median": 529,
+  "keys": {
+   "wiki": "Perseverance_(rover)",
+   "trends": "Perseverance rover",
+   "hn": "Perseverance"
+  }
+ },
+ {
+  "name": "Voyager 1",
+  "category": "science",
+  "wiki": "Voyager_1",
+  "desc": "NASA space probe launched in 1977",
+  "wd": "Q48469",
+  "median": 2472,
+  "keys": {
+   "wiki": "Voyager_1",
+   "trends": "Voyager 1",
+   "hn": "\"Voyager 1\""
+  }
+ },
+ {
+  "name": "International Space Station",
+  "category": "science",
+  "wiki": "International_Space_Station",
+  "desc": "Modular space station in low Earth orbit",
+  "wd": "Q25271",
+  "median": 2227,
+  "keys": {
+   "wiki": "International_Space_Station",
+   "trends": "International Space Station",
+   "hn": "\"space station\""
+  }
+ },
+ {
+  "name": "Aurora",
+  "category": "science",
+  "wiki": "Aurora",
+  "desc": "Atmospheric effect caused by the solar wind",
+  "wd": "Q40609",
+  "median": 1845,
+  "keys": {
+   "wiki": "Aurora",
+   "trends": "aurora borealis",
+   "hn": "aurora"
+  }
+ },
+ {
+  "name": "Earthquake",
+  "category": "science",
+  "wiki": "Earthquake",
+  "desc": "Sudden movement of the Earth's crust",
+  "wd": "Q7944",
+  "median": 938,
+  "keys": {
+   "wiki": "Earthquake",
+   "trends": "earthquake",
+   "hn": "earthquake"
+  }
+ },
+ {
+  "name": "Hurricane",
+  "category": "science",
+  "wiki": "Tropical_cyclone",
+  "desc": "Rapidly rotating storm system",
+  "wd": "Q8092",
+  "median": 871,
+  "keys": {
+   "wiki": "Tropical_cyclone",
+   "trends": "hurricane",
+   "hn": "hurricane"
+  }
+ },
+ {
+  "name": "Quantum entanglement",
+  "category": "science",
+  "wiki": "Quantum_entanglement",
+  "desc": "Physics phenomenon",
+  "wd": "Q215675",
+  "median": 953,
+  "keys": {
+   "wiki": "Quantum_entanglement",
+   "trends": "quantum entanglement",
+   "hn": "\"quantum entanglement\""
+  }
+ },
+ {
+  "name": "Mitochondrion",
+  "category": "science",
+  "wiki": "Mitochondria",
+  "desc": "Organelle in eukaryotic cells responsible for respiration",
+  "wd": "Q39572",
+  "median": 993,
+  "keys": {
+   "wiki": "Mitochondria",
+   "trends": "mitochondria",
+   "hn": "mitochondria"
+  }
+ },
+ {
+  "name": "Dinosaur",
+  "category": "science",
+  "wiki": "Dinosaur",
+  "desc": "Diverse clade of specialized reptiles",
+  "wd": "Q430",
+  "median": 3259,
+  "keys": {
+   "wiki": "Dinosaur",
+   "trends": "dinosaur",
+   "hn": "dinosaur"
+  }
+ },
+ {
+  "name": "Avengers: Doomsday",
+  "category": "culture",
+  "wiki": "Avengers:_Doomsday",
+  "desc": "Upcoming Marvel Studios film",
+  "wd": "Q113244839",
+  "median": 27196,
+  "keys": {
+   "wiki": "Avengers:_Doomsday",
+   "trends": "Avengers Doomsday"
+  }
+ },
+ {
+  "name": "Dune: Part Three",
+  "category": "culture",
+  "wiki": "Dune:_Part_Three",
+  "desc": "2026 film by Denis Villeneuve",
+  "wd": "Q124714245",
+  "median": 9967,
+  "keys": {
+   "wiki": "Dune:_Part_Three",
+   "trends": "Dune Part Three"
+  }
+ },
+ {
+  "name": "Stranger Things",
+  "category": "culture",
+  "wiki": "Stranger_Things",
+  "desc": "American television series (2016–2025)",
+  "wd": "Q19798734",
+  "median": 5274,
+  "keys": {
+   "wiki": "Stranger_Things",
+   "trends": "Stranger Things"
+  }
+ },
+ {
+  "name": "Squid Game",
+  "category": "culture",
+  "wiki": "Squid_Game",
+  "desc": "South Korean television series (2021–2025)",
+  "wd": "Q106582931",
+  "median": 2259,
+  "keys": {
+   "wiki": "Squid_Game",
+   "trends": "Squid Game"
+  }
+ },
+ {
+  "name": "Wednesday",
+  "category": "culture",
+  "wiki": "Wednesday_(TV_series)",
+  "desc": "American supernatural mystery television series (2022–present)",
+  "wd": "Q105553568",
+  "median": 3548,
+  "keys": {
+   "wiki": "Wednesday_(TV_series)",
+   "trends": "Wednesday Netflix"
+  }
+ },
+ {
+  "name": "The Last of Us",
+  "category": "culture",
+  "wiki": "The_Last_of_Us_(TV_series)",
+  "desc": "2023 American television series",
+  "wd": "Q87131973",
+  "median": 3622,
+  "keys": {
+   "wiki": "The_Last_of_Us_(TV_series)",
+   "trends": "The Last of Us"
+  }
+ },
+ {
+  "name": "House of the Dragon",
+  "category": "culture",
+  "wiki": "House_of_the_Dragon",
+  "desc": "American fantasy TV series",
+  "wd": "Q72930269",
+  "median": 4803,
+  "keys": {
+   "wiki": "House_of_the_Dragon",
+   "trends": "House of the Dragon"
+  }
+ },
+ {
+  "name": "The Bear",
+  "category": "culture",
+  "wiki": "The_Bear_(TV_series)",
+  "desc": "American television series",
+  "wd": "Q112761982",
+  "median": 3796,
+  "keys": {
+   "wiki": "The_Bear_(TV_series)",
+   "trends": "The Bear"
+  }
+ },
+ {
+  "name": "Severance",
+  "category": "culture",
+  "wiki": "Severance_(TV_series)",
+  "desc": "American television series (2022–present)",
+  "wd": "Q101096725",
+  "median": 6030,
+  "keys": {
+   "wiki": "Severance_(TV_series)",
+   "trends": "Severance"
+  }
+ },
+ {
+  "name": "Succession",
+  "category": "culture",
+  "wiki": "Succession_(TV_series)",
+  "desc": "American television series (2018–2023)",
+  "wd": "Q30599007",
+  "median": 4414,
+  "keys": {
+   "wiki": "Succession_(TV_series)",
+   "trends": "Succession"
+  }
+ },
+ {
+  "name": "Oppenheimer",
+  "category": "culture",
+  "wiki": "Oppenheimer_(film)",
+  "desc": "2023 film by Christopher Nolan",
+  "wd": "Q108839994",
+  "median": 5741,
+  "keys": {
+   "wiki": "Oppenheimer_(film)",
+   "trends": "Oppenheimer"
+  }
+ },
+ {
+  "name": "Barbie",
+  "category": "culture",
+  "wiki": "Barbie_(film)",
+  "desc": "2023 film by Greta Gerwig",
+  "wd": "Q55436290",
+  "median": 2599,
+  "keys": {
+   "wiki": "Barbie_(film)",
+   "trends": "Barbie movie"
+  }
+ },
+ {
+  "name": "Deadpool & Wolverine",
+  "category": "culture",
+  "wiki": "Deadpool_&_Wolverine",
+  "desc": "2024 Marvel Studios film",
+  "wd": "Q102180106",
+  "median": 4727,
+  "keys": {
+   "wiki": "Deadpool_&_Wolverine",
+   "trends": "Deadpool and Wolverine"
+  }
+ },
+ {
+  "name": "Spider-Man",
+  "category": "culture",
+  "wiki": "Spider-Man",
+  "desc": "Marvel Comics superhero",
+  "wd": "Q79037",
+  "median": 4315,
+  "keys": {
+   "wiki": "Spider-Man",
+   "trends": "Spider-Man"
+  }
+ },
+ {
+  "name": "Batman",
+  "category": "culture",
+  "wiki": "Batman",
+  "desc": "DC Comics superhero",
+  "wd": "Q2695156",
+  "median": 2874,
+  "keys": {
+   "wiki": "Batman",
+   "trends": "Batman"
+  }
+ },
+ {
+  "name": "Star Wars",
+  "category": "culture",
+  "wiki": "Star_Wars",
+  "desc": "American media franchise",
+  "wd": "Q462",
+  "median": 4717,
+  "keys": {
+   "wiki": "Star_Wars",
+   "trends": "Star Wars"
+  }
+ },
+ {
+  "name": "Harry Potter",
+  "category": "culture",
+  "wiki": "Harry_Potter",
+  "desc": "Series of fantasy novels by J. K. Rowling",
+  "wd": "Q8337",
+  "median": 6173,
+  "keys": {
+   "wiki": "Harry_Potter",
+   "trends": "Harry Potter"
+  }
+ },
+ {
+  "name": "The Lord of the Rings",
+  "category": "culture",
+  "wiki": "The_Lord_of_the_Rings",
+  "desc": "1954–1955 fantasy novel by J. R. R. Tolkien",
+  "wd": "Q15228",
+  "median": 3497,
+  "keys": {
+   "wiki": "The_Lord_of_the_Rings",
+   "trends": "Lord of the Rings"
+  }
+ },
+ {
+  "name": "Netflix",
+  "category": "culture",
+  "wiki": "Netflix",
+  "desc": "American video streaming service",
+  "wd": "Q907311",
+  "median": 5633,
+  "keys": {
+   "wiki": "Netflix",
+   "trends": "Netflix",
+   "hn": "Netflix"
+  }
+ },
+ {
+  "name": "Disney+",
+  "category": "culture",
+  "wiki": "Disney+",
+  "desc": "American video streaming service",
+  "wd": "Q54958752",
+  "median": 1629,
+  "keys": {
+   "wiki": "Disney+",
+   "trends": "Disney Plus"
+  }
+ },
+ {
+  "name": "Oscars",
+  "category": "culture",
+  "wiki": "Academy_Awards",
+  "desc": "Annual awards for cinematic achievements",
+  "wd": "Q19020",
+  "median": 4280,
+  "keys": {
+   "wiki": "Academy_Awards",
+   "trends": "Oscars"
+  }
+ },
+ {
+  "name": "Met Gala",
+  "category": "culture",
+  "wiki": "Met_Gala",
+  "desc": "Annual fundraising gala held in New York City",
+  "wd": "Q16743915",
+  "median": 495,
+  "keys": {
+   "wiki": "Met_Gala",
+   "trends": "Met Gala"
+  }
+ },
+ {
+  "name": "Eurovision Song Contest",
+  "category": "culture",
+  "wiki": "Eurovision_Song_Contest",
+  "desc": "Annual international song competition",
+  "wd": "Q276",
+  "median": 1368,
+  "keys": {
+   "wiki": "Eurovision_Song_Contest",
+   "trends": "Eurovision"
+  }
+ },
+ {
+  "name": "Anime",
+  "category": "culture",
+  "wiki": "Anime",
+  "desc": "Japanese animation",
+  "wd": "Q1107",
+  "median": 4108,
+  "keys": {
+   "wiki": "Anime",
+   "trends": "anime"
+  }
+ },
+ {
+  "name": "Studio Ghibli",
+  "category": "culture",
+  "wiki": "Studio_Ghibli",
+  "desc": "Japanese animation studio",
+  "wd": "Q182950",
+  "median": 3474,
+  "keys": {
+   "wiki": "Studio_Ghibli",
+   "trends": "Studio Ghibli"
+  }
+ },
+ {
+  "name": "One Piece",
+  "category": "culture",
+  "wiki": "One_Piece",
+  "desc": "Japanese manga series by Eiichiro Oda",
+  "wd": "Q28667972",
+  "median": 4305,
+  "keys": {
+   "wiki": "One_Piece",
+   "trends": "One Piece"
+  }
+ },
+ {
+  "name": "Demon Slayer",
+  "category": "culture",
+  "wiki": "Demon_Slayer:_Kimetsu_no_Yaiba",
+  "desc": "Japanese manga series by Koyoharu Gotouge",
+  "wd": "Q24862683",
+  "median": 2667,
+  "keys": {
+   "wiki": "Demon_Slayer:_Kimetsu_no_Yaiba",
+   "trends": "Demon Slayer"
+  }
+ },
+ {
+  "name": "Jujutsu Kaisen",
+  "category": "culture",
+  "wiki": "Jujutsu_Kaisen",
+  "desc": "Japanese manga series",
+  "wd": "Q55522899",
+  "median": 3388,
+  "keys": {
+   "wiki": "Jujutsu_Kaisen",
+   "trends": "Jujutsu Kaisen"
+  }
+ },
+ {
+  "name": "Taylor Swift",
+  "category": "culture",
+  "wiki": "Taylor_Swift",
+  "desc": "American singer-songwriter (born 1989)",
+  "wd": "Q26876",
+  "median": 12335,
+  "keys": {
+   "wiki": "Taylor_Swift",
+   "trends": "Taylor Swift"
+  }
+ },
+ {
+  "name": "Beyoncé",
+  "category": "culture",
+  "wiki": "Beyoncé",
+  "desc": "American singer and songwriter (born 1981)",
+  "wd": "Q36153",
+  "median": 5810,
+  "keys": {
+   "wiki": "Beyoncé",
+   "trends": "Beyonce"
+  }
+ },
+ {
+  "name": "Kim Kardashian",
+  "category": "culture",
+  "wiki": "Kim_Kardashian",
+  "desc": "American media personality (born 1980)",
+  "wd": "Q186304",
+  "median": 9805,
+  "keys": {
+   "wiki": "Kim_Kardashian",
+   "trends": "Kim Kardashian"
+  }
+ },
+ {
+  "name": "Elon Musk",
+  "category": "culture",
+  "wiki": "Elon_Musk",
+  "desc": "Industrialist and investor (born 1971)",
+  "wd": "Q317521",
+  "median": 20877,
+  "keys": {
+   "wiki": "Elon_Musk",
+   "trends": "Elon Musk",
+   "hn": "Elon Musk"
+  }
+ },
+ {
+  "name": "MrBeast",
+  "category": "culture",
+  "wiki": "MrBeast",
+  "desc": "American YouTuber and philanthropist (born 1998)",
+  "wd": "Q57618112",
+  "median": 7443,
+  "keys": {
+   "wiki": "MrBeast",
+   "trends": "MrBeast"
+  }
+ },
+ {
+  "name": "Grand Theft Auto VI",
+  "category": "gaming",
+  "wiki": "Grand_Theft_Auto_VI",
+  "desc": "2026 video game",
+  "wd": "Q23648408",
+  "median": 19827,
+  "keys": {
+   "wiki": "Grand_Theft_Auto_VI",
+   "trends": "GTA 6",
+   "hn": "GTA"
+  }
+ },
+ {
+  "name": "Nintendo Switch 2",
+  "category": "gaming",
+  "wiki": "Nintendo_Switch_2",
+  "desc": "Hybrid video game console",
+  "wd": "Q122761124",
+  "median": 3129,
+  "keys": {
+   "wiki": "Nintendo_Switch_2",
+   "trends": "Nintendo Switch 2",
+   "hn": "\"Switch 2\""
+  }
+ },
+ {
+  "name": "PlayStation 5",
+  "category": "gaming",
+  "wiki": "PlayStation_5",
+  "desc": "Home video game console by Sony",
+  "wd": "Q63184502",
+  "median": 4191,
+  "keys": {
+   "wiki": "PlayStation_5",
+   "trends": "PS5",
+   "hn": "PS5"
+  }
+ },
+ {
+  "name": "Xbox Series X and Series S",
+  "category": "gaming",
+  "wiki": "Xbox_Series_X_and_Series_S",
+  "desc": "Home video game consoles",
+  "wd": "Q98973368",
+  "median": 1718,
+  "keys": {
+   "wiki": "Xbox_Series_X_and_Series_S",
+   "trends": "Xbox Series X"
+  }
+ },
+ {
+  "name": "Steam Deck",
+  "category": "gaming",
+  "wiki": "Steam_Deck",
+  "desc": "Handheld gaming computer by Valve",
+  "wd": "Q107542665",
+  "median": 602,
+  "keys": {
+   "wiki": "Steam_Deck",
+   "trends": "Steam Deck",
+   "hn": "\"Steam Deck\""
+  }
+ },
+ {
+  "name": "Steam",
+  "category": "gaming",
+  "wiki": "Steam_(service)",
+  "desc": "Video game distribution platform",
+  "wd": "Q337535",
+  "median": 1609,
+  "keys": {
+   "wiki": "Steam_(service)",
+   "trends": "Steam",
+   "hn": "Steam"
+  }
+ },
+ {
+  "name": "Minecraft",
+  "category": "gaming",
+  "wiki": "Minecraft",
+  "desc": "2011 video game",
+  "wd": "Q49740",
+  "median": 5781,
+  "keys": {
+   "wiki": "Minecraft",
+   "trends": "Minecraft",
+   "hn": "Minecraft"
+  }
+ },
+ {
+  "name": "Fortnite",
+  "category": "gaming",
+  "wiki": "Fortnite",
+  "desc": "2017 video game",
+  "wd": "Q349375",
+  "median": 2978,
+  "keys": {
+   "wiki": "Fortnite",
+   "trends": "Fortnite",
+   "hn": "Fortnite"
+  }
+ },
+ {
+  "name": "Roblox",
+  "category": "gaming",
+  "wiki": "Roblox",
+  "desc": "Multiplayer game creation platform",
+  "wd": "Q692989",
+  "median": 7749,
+  "keys": {
+   "wiki": "Roblox",
+   "trends": "Roblox",
+   "hn": "Roblox"
+  }
+ },
+ {
+  "name": "Genshin Impact",
+  "category": "gaming",
+  "wiki": "Genshin_Impact",
+  "desc": "2020 video game",
+  "wd": "Q65059474",
+  "median": 1356,
+  "keys": {
+   "wiki": "Genshin_Impact",
+   "trends": "Genshin Impact"
+  }
+ },
+ {
+  "name": "League of Legends",
+  "category": "gaming",
+  "wiki": "League_of_Legends",
+  "desc": "Multiplayer video game developed by Riot Games",
+  "wd": "Q223341",
+  "median": 1459,
+  "keys": {
+   "wiki": "League_of_Legends",
+   "trends": "League of Legends"
+  }
+ },
+ {
+  "name": "Valorant",
+  "category": "gaming",
+  "wiki": "Valorant",
+  "desc": "2020 video game by Riot Games",
+  "wd": "Q86919275",
+  "median": 762,
+  "keys": {
+   "wiki": "Valorant",
+   "trends": "Valorant"
+  }
+ },
+ {
+  "name": "Counter-Strike 2",
+  "category": "gaming",
+  "wiki": "Counter-Strike_2",
+  "desc": "2023 video game",
+  "wd": "Q111165107",
+  "median": 699,
+  "keys": {
+   "wiki": "Counter-Strike_2",
+   "trends": "Counter-Strike 2"
+  }
+ },
+ {
+  "name": "Call of Duty",
+  "category": "gaming",
+  "wiki": "Call_of_Duty",
+  "desc": "Video game franchise",
+  "wd": "Q192156",
+  "median": 5760,
+  "keys": {
+   "wiki": "Call_of_Duty",
+   "trends": "Call of Duty"
+  }
+ },
+ {
+  "name": "Elden Ring",
+  "category": "gaming",
+  "wiki": "Elden_Ring",
+  "desc": "2022 video game",
+  "wd": "Q64826862",
+  "median": 2535,
+  "keys": {
+   "wiki": "Elden_Ring",
+   "trends": "Elden Ring"
+  }
+ },
+ {
+  "name": "Baldur's Gate 3",
+  "category": "gaming",
+  "wiki": "Baldur's_Gate_3",
+  "desc": "2023 video game",
+  "wd": "Q64441774",
+  "median": 1873,
+  "keys": {
+   "wiki": "Baldur's_Gate_3",
+   "trends": "Baldur's Gate 3"
+  }
+ },
+ {
+  "name": "Pokémon",
+  "category": "gaming",
+  "wiki": "Pokémon",
+  "desc": "Japanese media franchise",
+  "wd": "Q864",
+  "median": 3329,
+  "keys": {
+   "wiki": "Pokémon",
+   "trends": "Pokemon"
+  }
+ },
+ {
+  "name": "The Legend of Zelda",
+  "category": "gaming",
+  "wiki": "The_Legend_of_Zelda",
+  "desc": "Video game series",
+  "wd": "Q12393",
+  "median": 4280,
+  "keys": {
+   "wiki": "The_Legend_of_Zelda",
+   "trends": "Zelda"
+  }
+ },
+ {
+  "name": "Hollow Knight: Silksong",
+  "category": "gaming",
+  "wiki": "Hollow_Knight:_Silksong",
+  "desc": "2025 video game",
+  "wd": "Q63294487",
+  "median": 847,
+  "keys": {
+   "wiki": "Hollow_Knight:_Silksong",
+   "trends": "Silksong"
+  }
+ },
+ {
+  "name": "Palworld",
+  "category": "gaming",
+  "wiki": "Palworld",
+  "desc": "2026 video game",
+  "wd": "Q113989188",
+  "median": 593,
+  "keys": {
+   "wiki": "Palworld",
+   "trends": "Palworld"
+  }
+ },
+ {
+  "name": "Helldivers 2",
+  "category": "gaming",
+  "wiki": "Helldivers_2",
+  "desc": "2024 video game",
+  "wd": "Q118645527",
+  "median": 657,
+  "keys": {
+   "wiki": "Helldivers_2",
+   "trends": "Helldivers 2"
+  }
+ },
+ {
+  "name": "Marvel Rivals",
+  "category": "gaming",
+  "wiki": "Marvel_Rivals",
+  "desc": "2024 video game",
+  "wd": "Q125175413",
+  "median": 723,
+  "keys": {
+   "wiki": "Marvel_Rivals",
+   "trends": "Marvel Rivals"
+  }
+ },
+ {
+  "name": "Esports",
+  "category": "gaming",
+  "wiki": "Esports",
+  "desc": "Form of competition using video games",
+  "wd": "Q300920",
+  "median": 633,
+  "keys": {
+   "wiki": "Esports",
+   "trends": "esports"
+  }
+ },
+ {
+  "name": "Twitch",
+  "category": "gaming",
+  "wiki": "Twitch_(service)",
+  "desc": "American live-streaming platform",
+  "wd": "Q4555537",
+  "median": 1862,
+  "keys": {
+   "wiki": "Twitch_(service)",
+   "trends": "Twitch"
+  }
+ },
+ {
+  "name": "2026 FIFA World Cup",
+  "category": "sport",
+  "wiki": "2026_FIFA_World_Cup",
+  "desc": "Soccer tournament in Canada, Mexico, and the United States",
+  "wd": "Q5020214",
+  "median": 9124,
+  "keys": {
+   "wiki": "2026_FIFA_World_Cup",
+   "trends": "World Cup"
+  }
+ },
+ {
+  "name": "Super Bowl LXI",
+  "category": "sport",
+  "wiki": "Super_Bowl_LXI",
+  "desc": "2027 National Football League championship game",
+  "wd": "Q123819436",
+  "median": 3683,
+  "keys": {
+   "wiki": "Super_Bowl_LXI",
+   "trends": "Super Bowl"
+  }
+ },
+ {
+  "name": "Formula One",
+  "category": "sport",
+  "wiki": "Formula_One",
+  "desc": "Motorsport championship held worldwide",
+  "wd": "Q1968",
+  "median": 4369,
+  "keys": {
+   "wiki": "Formula_One",
+   "trends": "Formula 1",
+   "hn": "\"Formula 1\""
+  }
+ },
+ {
+  "name": "Lionel Messi",
+  "category": "sport",
+  "wiki": "Lionel_Messi",
+  "desc": "Argentine footballer (born 1987)",
+  "wd": "Q615",
+  "median": 15228,
+  "keys": {
+   "wiki": "Lionel_Messi",
+   "trends": "Messi"
+  }
+ },
+ {
+  "name": "Cristiano Ronaldo",
+  "category": "sport",
+  "wiki": "Cristiano_Ronaldo",
+  "desc": "Portuguese footballer (born 1985)",
+  "wd": "Q11571",
+  "median": 20573,
+  "keys": {
+   "wiki": "Cristiano_Ronaldo",
+   "trends": "Ronaldo"
+  }
+ },
+ {
+  "name": "LeBron James",
+  "category": "sport",
+  "wiki": "LeBron_James",
+  "desc": "American basketball player (born 1984)",
+  "wd": "Q36159",
+  "median": 11805,
+  "keys": {
+   "wiki": "LeBron_James",
+   "trends": "LeBron James"
+  }
+ },
+ {
+  "name": "NBA",
+  "category": "sport",
+  "wiki": "National_Basketball_Association",
+  "desc": "North American professional basketball league",
+  "wd": "Q155223",
+  "median": 3600,
+  "keys": {
+   "wiki": "National_Basketball_Association",
+   "trends": "NBA"
+  }
+ },
+ {
+  "name": "NFL",
+  "category": "sport",
+  "wiki": "National_Football_League",
+  "desc": "Professional American football league",
+  "wd": "Q1215884",
+  "median": 5761,
+  "keys": {
+   "wiki": "National_Football_League",
+   "trends": "NFL"
+  }
+ },
+ {
+  "name": "Premier League",
+  "category": "sport",
+  "wiki": "Premier_League",
+  "desc": "English association football league",
+  "wd": "Q9448",
+  "median": 7160,
+  "keys": {
+   "wiki": "Premier_League",
+   "trends": "Premier League"
+  }
+ },
+ {
+  "name": "UEFA Champions League",
+  "category": "sport",
+  "wiki": "UEFA_Champions_League",
+  "desc": "European association football tournament",
+  "wd": "Q18756",
+  "median": 6068,
+  "keys": {
+   "wiki": "UEFA_Champions_League",
+   "trends": "Champions League"
+  }
+ },
+ {
+  "name": "Wimbledon",
+  "category": "sport",
+  "wiki": "Wimbledon_Championships",
+  "desc": "Annual tennis tournament held in London",
+  "wd": "Q41520",
+  "median": 645,
+  "keys": {
+   "wiki": "Wimbledon_Championships",
+   "trends": "Wimbledon"
+  }
+ },
+ {
+  "name": "Olympic Games",
+  "category": "sport",
+  "wiki": "Olympic_Games",
+  "desc": "Series of international multi-sport events",
+  "wd": "Q5389",
+  "median": 1961,
+  "keys": {
+   "wiki": "Olympic_Games",
+   "trends": "Olympics"
+  }
+ },
+ {
+  "name": "2026 Winter Olympics",
+  "category": "sport",
+  "wiki": "2026_Winter_Olympics",
+  "desc": "Multi-sport event in Italy",
+  "wd": "Q4630399",
+  "median": 1662,
+  "keys": {
+   "wiki": "2026_Winter_Olympics",
+   "trends": "Winter Olympics"
+  }
+ },
+ {
+  "name": "UFC",
+  "category": "sport",
+  "wiki": "Ultimate_Fighting_Championship",
+  "desc": "American mixed martial arts promotion company",
+  "wd": "Q186471",
+  "median": 2035,
+  "keys": {
+   "wiki": "Ultimate_Fighting_Championship",
+   "trends": "UFC"
+  }
+ },
+ {
+  "name": "WWE",
+  "category": "sport",
+  "wiki": "WWE",
+  "desc": "American professional wrestling and entertainment company",
+  "wd": "Q35339",
+  "median": 3933,
+  "keys": {
+   "wiki": "WWE",
+   "trends": "WWE"
+  }
+ },
+ {
+  "name": "Tour de France",
+  "category": "sport",
+  "wiki": "Tour_de_France",
+  "desc": "Multi-stage cycling race",
+  "wd": "Q33881",
+  "median": 568,
+  "keys": {
+   "wiki": "Tour_de_France",
+   "trends": "Tour de France"
+  }
+ },
+ {
+  "name": "Cricket World Cup",
+  "category": "sport",
+  "wiki": "Cricket_World_Cup",
+  "desc": "Men's One Day International (ODI) event",
+  "wd": "Q192202",
+  "median": 1562,
+  "keys": {
+   "wiki": "Cricket_World_Cup",
+   "trends": "Cricket World Cup"
+  }
+ },
+ {
+  "name": "Indian Premier League",
+  "category": "sport",
+  "wiki": "Indian_Premier_League",
+  "desc": "Professional Twenty20 cricket league in India",
+  "wd": "Q396412",
+  "median": 1520,
+  "keys": {
+   "wiki": "Indian_Premier_League",
+   "trends": "IPL"
+  }
+ },
+ {
+  "name": "Pickleball",
+  "category": "sport",
+  "wiki": "Pickleball",
+  "desc": "Racket sport",
+  "wd": "Q866224",
+  "median": 2275,
+  "keys": {
+   "wiki": "Pickleball",
+   "trends": "pickleball",
+   "hn": "pickleball"
+  }
+ },
+ {
+  "name": "Marathon",
+  "category": "sport",
+  "wiki": "Marathon",
+  "desc": "Long-distance running event of 42.195 kilometres",
+  "wd": "Q40244",
+  "median": 1301,
+  "keys": {
+   "wiki": "Marathon",
+   "trends": "marathon"
+  }
+ },
+ {
+  "name": "Bitcoin",
+  "category": "markets",
+  "wiki": "Bitcoin",
+  "desc": "Decentralized digital cryptocurrency",
+  "wd": "Q131723",
+  "median": 3038,
+  "keys": {
+   "wiki": "Bitcoin",
+   "trends": "Bitcoin",
+   "hn": "Bitcoin"
+  }
+ },
+ {
+  "name": "Ethereum",
+  "category": "markets",
+  "wiki": "Ethereum",
+  "desc": "Open-source blockchain computing platform",
+  "wd": "Q16783523",
+  "median": 556,
+  "keys": {
+   "wiki": "Ethereum",
+   "trends": "Ethereum",
+   "hn": "Ethereum"
+  }
+ },
+ {
+  "name": "Solana",
+  "category": "markets",
+  "wiki": "Solana_(blockchain_platform)",
+  "desc": "",
+  "wd": "Q108695872",
+  "median": 238,
+  "keys": {
+   "wiki": "Solana_(blockchain_platform)",
+   "trends": "Solana",
+   "hn": "Solana"
+  }
+ },
+ {
+  "name": "Dogecoin",
+  "category": "markets",
+  "wiki": "Dogecoin",
+  "desc": "Cryptocurrency",
+  "wd": "Q15377916",
+  "median": 277,
+  "keys": {
+   "wiki": "Dogecoin",
+   "trends": "Dogecoin",
+   "hn": "Dogecoin"
+  }
+ },
+ {
+  "name": "Stablecoin",
+  "category": "markets",
+  "wiki": "Stablecoin",
+  "desc": "Type of cryptocurrency that is reserve backed",
+  "wd": "Q55582088",
+  "median": 368,
+  "keys": {
+   "wiki": "Stablecoin",
+   "trends": "stablecoin",
+   "hn": "stablecoin"
+  }
+ },
+ {
+  "name": "Gold",
+  "category": "markets",
+  "wiki": "Gold",
+  "desc": "Chemical element with atomic number 79 (Au)",
+  "wd": "Q897",
+  "median": 2035,
+  "keys": {
+   "wiki": "Gold",
+   "trends": "gold price",
+   "hn": "\"gold price\""
+  }
+ },
+ {
+  "name": "Silver",
+  "category": "markets",
+  "wiki": "Silver",
+  "desc": "Chemical element with atomic number 47 (Ag)",
+  "wd": "Q1090",
+  "median": 1399,
+  "keys": {
+   "wiki": "Silver",
+   "trends": "silver price"
+  }
+ },
+ {
+  "name": "Petroleum",
+  "category": "markets",
+  "wiki": "Petroleum",
+  "desc": "Naturally occurring combustible liquid",
+  "wd": "Q22656",
+  "median": 1115,
+  "keys": {
+   "wiki": "Petroleum",
+   "trends": "oil price",
+   "hn": "\"oil price\""
+  }
+ },
+ {
+  "name": "Inflation",
+  "category": "markets",
+  "wiki": "Inflation",
+  "desc": "Devaluation of money's purchasing power",
+  "wd": "Q35865",
+  "median": 621,
+  "keys": {
+   "wiki": "Inflation",
+   "trends": "inflation",
+   "hn": "inflation"
+  }
+ },
+ {
+  "name": "Recession",
+  "category": "markets",
+  "wiki": "Recession",
+  "desc": "Business cycle contraction",
+  "wd": "Q176494",
+  "median": 302,
+  "keys": {
+   "wiki": "Recession",
+   "trends": "recession",
+   "hn": "recession"
+  }
+ },
+ {
+  "name": "Federal Reserve",
+  "category": "markets",
+  "wiki": "Federal_Reserve",
+  "desc": "Central banking system of the US",
+  "wd": "Q53536",
+  "median": 866,
+  "keys": {
+   "wiki": "Federal_Reserve",
+   "trends": "Federal Reserve",
+   "hn": "\"Federal Reserve\""
+  }
+ },
+ {
+  "name": "Interest rate",
+  "category": "markets",
+  "wiki": "Interest_rate",
+  "desc": "Percentage of a sum of money charged for its use",
+  "wd": "Q179179",
+  "median": 155,
+  "keys": {
+   "wiki": "Interest_rate",
+   "trends": "interest rates",
+   "hn": "\"interest rates\""
+  }
+ },
+ {
+  "name": "Stock market",
+  "category": "markets",
+  "wiki": "Stock_market",
+  "desc": "Place where stocks are traded",
+  "wd": "Q475000",
+  "median": 478,
+  "keys": {
+   "wiki": "Stock_market",
+   "trends": "stock market",
+   "hn": "\"stock market\""
+  }
+ },
+ {
+  "name": "S&P 500",
+  "category": "markets",
+  "wiki": "S&P_500",
+  "desc": "Large-cap American stock market index",
+  "wd": "Q242345",
+  "median": 1833,
+  "keys": {
+   "wiki": "S&P_500",
+   "trends": "S&P 500",
+   "hn": "\"S&P 500\""
+  }
+ },
+ {
+  "name": "Tariff",
+  "category": "markets",
+  "wiki": "Tariff",
+  "desc": "Goods import or export tax",
+  "wd": "Q52389",
+  "median": 257,
+  "keys": {
+   "wiki": "Tariff",
+   "trends": "tariffs",
+   "hn": "tariffs"
+  }
+ },
+ {
+  "name": "Initial public offering",
+  "category": "markets",
+  "wiki": "Initial_public_offering",
+  "desc": "Type of securities offering in which a private company goes public",
+  "wd": "Q185142",
+  "median": 652,
+  "keys": {
+   "wiki": "Initial_public_offering",
+   "trends": "IPO",
+   "hn": "IPO"
+  }
+ },
+ {
+  "name": "Mortgage",
+  "category": "markets",
+  "wiki": "Mortgage",
+  "desc": "Loan secured using real estate",
+  "wd": "Q1210094",
+  "median": 252,
+  "keys": {
+   "wiki": "Mortgage",
+   "trends": "mortgage rates",
+   "hn": "mortgage"
+  }
+ },
+ {
+  "name": "Black Friday",
+  "category": "world",
+  "wiki": "Black_Friday_(shopping)",
+  "desc": "Friday following Thanksgiving in the US",
+  "wd": "Q86483",
+  "median": 1261,
+  "keys": {
+   "wiki": "Black_Friday_(shopping)",
+   "trends": "Black Friday",
+   "hn": "\"Black Friday\""
+  }
+ },
+ {
+  "name": "Cyber Monday",
+  "category": "world",
+  "wiki": "Cyber_Monday",
+  "desc": "Monday after the Thanksgiving holiday",
+  "wd": "Q112055",
+  "median": 198,
+  "keys": {
+   "wiki": "Cyber_Monday",
+   "trends": "Cyber Monday"
+  }
+ },
+ {
+  "name": "Christmas",
+  "category": "world",
+  "wiki": "Christmas",
+  "desc": "Christian holiday usually on December 25",
+  "wd": "Q19809",
+  "median": 2146,
+  "keys": {
+   "wiki": "Christmas",
+   "trends": "Christmas"
+  }
+ },
+ {
+  "name": "Hanukkah",
+  "category": "world",
+  "wiki": "Hanukkah",
+  "desc": "Jewish holiday",
+  "wd": "Q130881",
+  "median": 1064,
+  "keys": {
+   "wiki": "Hanukkah",
+   "trends": "Hanukkah"
+  }
+ },
+ {
+  "name": "Halloween",
+  "category": "world",
+  "wiki": "Halloween",
+  "desc": "Annual celebration held on 31 October",
+  "wd": "Q251868",
+  "median": 4394,
+  "keys": {
+   "wiki": "Halloween",
+   "trends": "Halloween"
+  }
+ },
+ {
+  "name": "Valentine's Day",
+  "category": "world",
+  "wiki": "Valentine's_Day",
+  "desc": "Holiday observed on February 14",
+  "wd": "Q37587",
+  "median": 639,
+  "keys": {
+   "wiki": "Valentine's_Day",
+   "trends": "Valentine's Day"
+  }
+ },
+ {
+  "name": "Easter",
+  "category": "world",
+  "wiki": "Easter",
+  "desc": "Commemoration of the resurrection of Jesus Christ",
+  "wd": "Q21196",
+  "median": 654,
+  "keys": {
+   "wiki": "Easter",
+   "trends": "Easter"
+  }
+ },
+ {
+  "name": "Thanksgiving",
+  "category": "world",
+  "wiki": "Thanksgiving_(United_States)",
+  "desc": "US federal holiday in November",
+  "wd": "Q2913791",
+  "median": 1882,
+  "keys": {
+   "wiki": "Thanksgiving_(United_States)",
+   "trends": "Thanksgiving"
+  }
+ },
+ {
+  "name": "Ramadan",
+  "category": "world",
+  "wiki": "Ramadan",
+  "desc": "Ninth month of the Islamic calendar and month-long fasting event in Islam",
+  "wd": "Q41662",
+  "median": 1094,
+  "keys": {
+   "wiki": "Ramadan",
+   "trends": "Ramadan"
+  }
+ },
+ {
+  "name": "Diwali",
+  "category": "world",
+  "wiki": "Diwali",
+  "desc": "Hindu festival",
+  "wd": "Q10244",
+  "median": 3485,
+  "keys": {
+   "wiki": "Diwali",
+   "trends": "Diwali"
+  }
+ },
+ {
+  "name": "Lunar New Year",
+  "category": "world",
+  "wiki": "Chinese_New_Year",
+  "desc": "Traditional Chinese holiday",
+  "wd": "Q131772",
+  "median": 770,
+  "keys": {
+   "wiki": "Chinese_New_Year",
+   "trends": "Chinese New Year"
+  }
+ },
+ {
+  "name": "Mother's Day",
+  "category": "world",
+  "wiki": "Mother's_Day",
+  "desc": "Celebration honouring mothers",
+  "wd": "Q47502",
+  "median": 353,
+  "keys": {
+   "wiki": "Mother's_Day",
+   "trends": "Mother's Day"
+  }
+ },
+ {
+  "name": "Father's Day",
+  "category": "world",
+  "wiki": "Father's_Day",
+  "desc": "Celebration honoring fathers",
+  "wd": "Q134847",
+  "median": 237,
+  "keys": {
+   "wiki": "Father's_Day",
+   "trends": "Father's Day"
+  }
+ },
+ {
+  "name": "New Year's Eve",
+  "category": "world",
+  "wiki": "New_Year's_Eve",
+  "desc": "Last day of the Gregorian year",
+  "wd": "Q11269",
+  "median": 300,
+  "keys": {
+   "wiki": "New_Year's_Eve",
+   "trends": "New Year's Eve"
+  }
+ },
+ {
+  "name": "Winter solstice",
+  "category": "world",
+  "wiki": "Winter_solstice",
+  "desc": "Astronomical phenomenon",
+  "wd": "Q207932",
+  "median": 781,
+  "keys": {
+   "wiki": "Winter_solstice",
+   "trends": "winter solstice",
+   "hn": "\"winter solstice\""
+  }
+ },
+ {
+  "name": "Climate change",
+  "category": "world",
+  "wiki": "Climate_change",
+  "desc": "Human-caused changes to climate on Earth",
+  "wd": "Q125928",
+  "median": 1605,
+  "keys": {
+   "wiki": "Climate_change",
+   "trends": "climate change",
+   "hn": "\"climate change\""
+  }
+ },
+ {
+  "name": "Measles",
+  "category": "world",
+  "wiki": "Measles",
+  "desc": "Viral disease affecting humans",
+  "wd": "Q79793",
+  "median": 1803,
+  "keys": {
+   "wiki": "Measles",
+   "trends": "measles",
+   "hn": "measles"
+  }
+ },
+ {
+  "name": "Ozempic",
+  "category": "world",
+  "wiki": "Semaglutide",
+  "desc": "Anti-diabetic and anti-obesity medication",
+  "wd": "Q27261089",
+  "median": 1135,
+  "keys": {
+   "wiki": "Semaglutide",
+   "trends": "Ozempic",
+   "hn": "Ozempic"
+  }
+ },
+ {
+  "name": "Election",
+  "category": "world",
+  "wiki": "Election",
+  "desc": "Process by which a population chooses the holder of a public office",
+  "wd": "Q40231",
+  "median": 375,
+  "keys": {
+   "wiki": "Election",
+   "trends": "election",
+   "hn": "election"
+  }
+ },
+ {
+  "name": "United Nations",
+  "category": "world",
+  "wiki": "United_Nations",
+  "desc": "Global intergovernmental organization",
+  "wd": "Q1065",
+  "median": 4126,
+  "keys": {
+   "wiki": "United_Nations",
+   "trends": "United Nations"
+  }
+ },
+ {
+  "name": "Artificial intelligence regulation",
+  "category": "world",
+  "wiki": "Regulation_of_artificial_intelligence",
+  "desc": "",
+  "wd": "Q96482266",
+  "median": 152,
+  "keys": {
+   "wiki": "Regulation_of_artificial_intelligence",
+   "trends": "AI regulation",
+   "hn": "\"AI regulation\""
+  }
+ },
+ {
+  "name": "Immigration",
+  "category": "world",
+  "wiki": "Immigration",
+  "desc": "Movement of people into another country or region to which they are not native",
+  "wd": "Q131288",
+  "median": 259,
+  "keys": {
+   "wiki": "Immigration",
+   "trends": "immigration"
+  }
+ },
+ {
+  "name": "Spotify",
+  "category": "music",
+  "wiki": "Spotify",
+  "desc": "Swedish audio streaming service",
+  "wd": "Q689141",
+  "median": 2210,
+  "keys": {
+   "wiki": "Spotify",
+   "trends": "Spotify Wrapped",
+   "hn": "Spotify"
+  }
+ },
+ {
+  "name": "The Eras Tour",
+  "category": "music",
+  "wiki": "The_Eras_Tour",
+  "desc": "2023–2024 concert tour by Taylor Swift",
+  "wd": "Q114977368",
+  "median": 1433,
+  "keys": {
+   "wiki": "The_Eras_Tour",
+   "trends": "Eras Tour"
+  }
+ },
+ {
+  "name": "Billboard Hot 100",
+  "category": "music",
+  "wiki": "Billboard_Hot_100",
+  "desc": "American song chart",
+  "wd": "Q180072",
+  "median": 2461,
+  "keys": {
+   "wiki": "Billboard_Hot_100",
+   "trends": "Billboard Hot 100"
+  }
+ },
+ {
+  "name": "Grammy Awards",
+  "category": "music",
+  "wiki": "Grammy_Awards",
+  "desc": "Award show for achievements in music",
+  "wd": "Q41254",
+  "median": 1600,
+  "keys": {
+   "wiki": "Grammy_Awards",
+   "trends": "Grammys"
+  }
+ },
+ {
+  "name": "Coachella",
+  "category": "music",
+  "wiki": "Coachella",
+  "desc": "Annual music and arts festival in Indio, California, US",
+  "wd": "Q889872",
+  "median": 580,
+  "keys": {
+   "wiki": "Coachella",
+   "trends": "Coachella"
+  }
+ },
+ {
+  "name": "Glastonbury Festival",
+  "category": "music",
+  "wiki": "Glastonbury_Festival",
+  "desc": "Performing arts festival in England",
+  "wd": "Q309066",
+  "median": 488,
+  "keys": {
+   "wiki": "Glastonbury_Festival",
+   "trends": "Glastonbury"
+  }
+ },
+ {
+  "name": "Drake",
+  "category": "music",
+  "wiki": "Drake_(musician)",
+  "desc": "Canadian rapper and singer (born 1986)",
+  "wd": "Q33240",
+  "median": 5722,
+  "keys": {
+   "wiki": "Drake_(musician)",
+   "trends": "Drake"
+  }
+ },
+ {
+  "name": "Bad Bunny",
+  "category": "music",
+  "wiki": "Bad_Bunny",
+  "desc": "Puerto Rican rapper (born 1994)",
+  "wd": "Q44333953",
+  "median": 3258,
+  "keys": {
+   "wiki": "Bad_Bunny",
+   "trends": "Bad Bunny"
+  }
+ },
+ {
+  "name": "The Weeknd",
+  "category": "music",
+  "wiki": "The_Weeknd",
+  "desc": "Canadian singer and songwriter (born 1990)",
+  "wd": "Q2121062",
+  "median": 4945,
+  "keys": {
+   "wiki": "The_Weeknd",
+   "trends": "The Weeknd"
+  }
+ },
+ {
+  "name": "Olivia Rodrigo",
+  "category": "music",
+  "wiki": "Olivia_Rodrigo",
+  "desc": "American singer-songwriter and actress (born 2003)",
+  "wd": "Q63243883",
+  "median": 11489,
+  "keys": {
+   "wiki": "Olivia_Rodrigo",
+   "trends": "Olivia Rodrigo"
+  }
+ },
+ {
+  "name": "Sabrina Carpenter",
+  "category": "music",
+  "wiki": "Sabrina_Carpenter",
+  "desc": "American singer, songwriter and actress (born 1999)",
+  "wd": "Q7396400",
+  "median": 6053,
+  "keys": {
+   "wiki": "Sabrina_Carpenter",
+   "trends": "Sabrina Carpenter"
+  }
+ },
+ {
+  "name": "Billie Eilish",
+  "category": "music",
+  "wiki": "Billie_Eilish",
+  "desc": "American singer-songwriter (born 2001)",
+  "wd": "Q29564107",
+  "median": 5505,
+  "keys": {
+   "wiki": "Billie_Eilish",
+   "trends": "Billie Eilish"
+  }
+ },
+ {
+  "name": "BTS",
+  "category": "music",
+  "wiki": "BTS",
+  "desc": "South Korean boy band",
+  "wd": "Q13580495",
+  "median": 4760,
+  "keys": {
+   "wiki": "BTS",
+   "trends": "BTS"
+  }
+ },
+ {
+  "name": "Blackpink",
+  "category": "music",
+  "wiki": "Blackpink",
+  "desc": "South Korean girl group",
+  "wd": "Q25056945",
+  "median": 3442,
+  "keys": {
+   "wiki": "Blackpink",
+   "trends": "Blackpink"
+  }
+ },
+ {
+  "name": "K-pop",
+  "category": "music",
+  "wiki": "K-pop",
+  "desc": "South Korean popular music genre",
+  "wd": "Q213665",
+  "median": 1207,
+  "keys": {
+   "wiki": "K-pop",
+   "trends": "K-pop"
+  }
+ },
+ {
+  "name": "Oasis",
+  "category": "music",
+  "wiki": "Oasis_(band)",
+  "desc": "English rock band",
+  "wd": "Q382890",
+  "median": 3970,
+  "keys": {
+   "wiki": "Oasis_(band)",
+   "trends": "Oasis reunion"
+  }
+ },
+ {
+  "name": "Vinyl record",
+  "category": "music",
+  "wiki": "Phonograph_record",
+  "desc": "Disc-shaped analog sound storage medium",
+  "wd": "Q16629185",
+  "median": 472,
+  "keys": {
+   "wiki": "Phonograph_record",
+   "trends": "vinyl records"
+  }
+ },
+ {
+  "name": "Podcast",
+  "category": "music",
+  "wiki": "Podcast",
+  "desc": "Type of audio digital media",
+  "wd": "Q20899",
+  "median": 741,
+  "keys": {
+   "wiki": "Podcast",
+   "trends": "podcast"
+  }
+ },
+ {
+  "name": "Spotify Wrapped",
+  "category": "music",
+  "wiki": "Spotify_Wrapped",
+  "desc": "Spotify viral marketing campaign",
+  "wd": "Q109591569",
+  "median": 252,
+  "keys": {
+   "wiki": "Spotify_Wrapped",
+   "trends": "Spotify Wrapped"
+  }
+ },
+ {
+  "name": "SoundCloud",
+  "category": "music",
+  "wiki": "SoundCloud",
+  "desc": "German audio streaming service",
+  "wd": "Q568769",
+  "median": 821,
+  "keys": {
+   "wiki": "SoundCloud",
+   "trends": "SoundCloud"
+  }
+ },
+ {
+  "name": "Intermittent fasting",
+  "category": "health",
+  "wiki": "Intermittent_fasting",
+  "desc": "Various systems to schedule meals",
+  "wd": "Q1666254",
+  "median": 163,
+  "keys": {
+   "wiki": "Intermittent_fasting",
+   "trends": "intermittent fasting"
+  }
+ },
+ {
+  "name": "Keto diet",
+  "category": "health",
+  "wiki": "Ketogenic_diet",
+  "desc": "High-fat dietary therapy for epilepsy",
+  "wd": "Q1070684",
+  "median": 222,
+  "keys": {
+   "wiki": "Ketogenic_diet",
+   "trends": "keto diet"
+  }
+ },
+ {
+  "name": "Creatine",
+  "category": "health",
+  "wiki": "Creatine",
+  "desc": "Chemical compound",
+  "wd": "Q223600",
+  "median": 1019,
+  "keys": {
+   "wiki": "Creatine",
+   "trends": "creatine"
+  }
+ },
+ {
+  "name": "Protein (nutrient)",
+  "category": "health",
+  "wiki": "Protein_(nutrient)",
+  "desc": "Nutrient for the human body",
+  "wd": "Q21296145",
+  "median": 157,
+  "keys": {
+   "wiki": "Protein_(nutrient)",
+   "trends": "protein powder"
+  }
+ },
+ {
+  "name": "Melatonin",
+  "category": "health",
+  "wiki": "Melatonin",
+  "desc": "Amine hormone",
+  "wd": "Q180912",
+  "median": 473,
+  "keys": {
+   "wiki": "Melatonin",
+   "trends": "melatonin"
+  }
+ },
+ {
+  "name": "Magnesium",
+  "category": "health",
+  "wiki": "Magnesium",
+  "desc": "Chemical element with atomic number 12 (Mg)",
+  "wd": "Q660",
+  "median": 762,
+  "keys": {
+   "wiki": "Magnesium",
+   "trends": "magnesium supplement"
+  }
+ },
+ {
+  "name": "Vitamin D",
+  "category": "health",
+  "wiki": "Vitamin_D",
+  "desc": "Essential nutrient",
+  "wd": "Q175621",
+  "median": 586,
+  "keys": {
+   "wiki": "Vitamin_D",
+   "trends": "vitamin D"
+  }
+ },
+ {
+  "name": "Probiotic",
+  "category": "health",
+  "wiki": "Probiotic",
+  "desc": "Microorganism consumed in food",
+  "wd": "Q1816730",
+  "median": 160,
+  "keys": {
+   "wiki": "Probiotic",
+   "trends": "probiotics"
+  }
+ },
+ {
+  "name": "Meditation",
+  "category": "health",
+  "wiki": "Meditation",
+  "desc": "Techniques to train attention and awareness",
+  "wd": "Q108458",
+  "median": 717,
+  "keys": {
+   "wiki": "Meditation",
+   "trends": "meditation"
+  }
+ },
+ {
+  "name": "Mindfulness",
+  "category": "health",
+  "wiki": "Mindfulness",
+  "desc": "Secular meditation practice",
+  "wd": "Q341045",
+  "median": 316,
+  "keys": {
+   "wiki": "Mindfulness",
+   "trends": "mindfulness"
+  }
+ },
+ {
+  "name": "Yoga",
+  "category": "health",
+  "wiki": "Yoga",
+  "desc": "Spiritual practices from ancient India",
+  "wd": "Q9350",
+  "median": 1060,
+  "keys": {
+   "wiki": "Yoga",
+   "trends": "yoga"
+  }
+ },
+ {
+  "name": "Pilates",
+  "category": "health",
+  "wiki": "Pilates",
+  "desc": "Physical fitness system",
+  "wd": "Q272460",
+  "median": 1213,
+  "keys": {
+   "wiki": "Pilates",
+   "trends": "pilates"
+  }
+ },
+ {
+  "name": "CrossFit",
+  "category": "health",
+  "wiki": "CrossFit",
+  "desc": "Branded fitness regimen",
+  "wd": "Q2072840",
+  "median": 324,
+  "keys": {
+   "wiki": "CrossFit",
+   "trends": "CrossFit"
+  }
+ },
+ {
+  "name": "Sauna",
+  "category": "health",
+  "wiki": "Sauna",
+  "desc": "Type of bathhouse",
+  "wd": "Q57036",
+  "median": 400,
+  "keys": {
+   "wiki": "Sauna",
+   "trends": "sauna"
+  }
+ },
+ {
+  "name": "Smartwatch",
+  "category": "health",
+  "wiki": "Smartwatch",
+  "desc": "Wearable computer in the form of a watch",
+  "wd": "Q5362345",
+  "median": 202,
+  "keys": {
+   "wiki": "Smartwatch",
+   "trends": "smartwatch"
+  }
+ },
+ {
+  "name": "Oura",
+  "category": "health",
+  "wiki": "Oura_Health",
+  "desc": "Finnish health technology company",
+  "wd": "Q65241898",
+  "median": 323,
+  "keys": {
+   "wiki": "Oura_Health",
+   "trends": "Oura Ring"
+  }
+ },
+ {
+  "name": "Flu",
+  "category": "health",
+  "wiki": "Influenza",
+  "desc": "Infectious disease",
+  "wd": "Q2840",
+  "median": 980,
+  "keys": {
+   "wiki": "Influenza",
+   "trends": "flu symptoms"
+  }
+ },
+ {
+  "name": "COVID-19",
+  "category": "health",
+  "wiki": "COVID-19",
+  "desc": "Contagious disease caused by SARS-CoV-2",
+  "wd": "Q84263196",
+  "median": 2683,
+  "keys": {
+   "wiki": "COVID-19",
+   "trends": "COVID",
+   "hn": "COVID"
+  }
+ },
+ {
+  "name": "Burnout",
+  "category": "health",
+  "wiki": "Occupational_burnout",
+  "desc": "Type of occupational stress",
+  "wd": "Q327988",
+  "median": 280,
+  "keys": {
+   "wiki": "Occupational_burnout",
+   "trends": "burnout",
+   "hn": "burnout"
+  }
+ },
+ {
+  "name": "Sleep",
+  "category": "health",
+  "wiki": "Sleep",
+  "desc": "Naturally recurring resting state of mind and body",
+  "wd": "Q35831",
+  "median": 726,
+  "keys": {
+   "wiki": "Sleep",
+   "trends": "how to sleep better"
+  }
+ },
+ {
+  "name": "Therapy",
+  "category": "health",
+  "wiki": "Psychotherapy",
+  "desc": "Clinically applied psychology for desired behavior change",
+  "wd": "Q183257",
+  "median": 436,
+  "keys": {
+   "wiki": "Psychotherapy",
+   "trends": "therapy"
+  }
+ },
+ {
+  "name": "ADHD",
+  "category": "health",
+  "wiki": "Attention_deficit_hyperactivity_disorder",
+  "desc": "Neurodevelopmental disorder",
+  "wd": "Q181923",
+  "median": 3661,
+  "keys": {
+   "wiki": "Attention_deficit_hyperactivity_disorder",
+   "trends": "ADHD"
+  }
+ },
+ {
+  "name": "Matcha",
+  "category": "food",
+  "wiki": "Matcha",
+  "desc": "Fine powder green tea",
+  "wd": "Q822331",
+  "median": 1695,
+  "keys": {
+   "wiki": "Matcha",
+   "trends": "matcha"
+  }
+ },
+ {
+  "name": "Coffee",
+  "category": "food",
+  "wiki": "Coffee",
+  "desc": "Brewed beverage",
+  "wd": "Q8486",
+  "median": 2071,
+  "keys": {
+   "wiki": "Coffee",
+   "trends": "coffee"
+  }
+ },
+ {
+  "name": "Pumpkin spice",
+  "category": "food",
+  "wiki": "Pumpkin_pie_spice",
+  "desc": "Spice mix used to flavor pumpkin pie",
+  "wd": "Q2623066",
+  "median": 542,
+  "keys": {
+   "wiki": "Pumpkin_pie_spice",
+   "trends": "pumpkin spice"
+  }
+ },
+ {
+  "name": "Sourdough",
+  "category": "food",
+  "wiki": "Sourdough",
+  "desc": "Type of fermented bread",
+  "wd": "Q3360560",
+  "median": 1005,
+  "keys": {
+   "wiki": "Sourdough",
+   "trends": "sourdough",
+   "hn": "sourdough"
+  }
+ },
+ {
+  "name": "Instant Pot",
+  "category": "food",
+  "wiki": "Instant_Pot",
+  "desc": "Canadian brand of multicookers (2010–)",
+  "wd": "Q48989064",
+  "median": 163,
+  "keys": {
+   "wiki": "Instant_Pot",
+   "trends": "Instant Pot"
+  }
+ },
+ {
+  "name": "Plant-based diet",
+  "category": "food",
+  "wiki": "Plant-based_diet",
+  "desc": "Diet consisting mostly or entirely of plant-based foods",
+  "wd": "Q7201457",
+  "median": 165,
+  "keys": {
+   "wiki": "Plant-based_diet",
+   "trends": "plant based"
+  }
+ },
+ {
+  "name": "Oat milk",
+  "category": "food",
+  "wiki": "Oat_milk",
+  "desc": "Type of plant drink made from oats",
+  "wd": "Q20972637",
+  "median": 183,
+  "keys": {
+   "wiki": "Oat_milk",
+   "trends": "oat milk"
+  }
+ },
+ {
+  "name": "Kombucha",
+  "category": "food",
+  "wiki": "Kombucha",
+  "desc": "Fermented tea beverage",
+  "wd": "Q657032",
+  "median": 1256,
+  "keys": {
+   "wiki": "Kombucha",
+   "trends": "kombucha"
+  }
+ },
+ {
+  "name": "Kimchi",
+  "category": "food",
+  "wiki": "Kimchi",
+  "desc": "Korean side dish of fermented vegetables",
+  "wd": "Q141898",
+  "median": 1045,
+  "keys": {
+   "wiki": "Kimchi",
+   "trends": "kimchi"
+  }
+ },
+ {
+  "name": "Sushi",
+  "category": "food",
+  "wiki": "Sushi",
+  "desc": "Japanese dish with vinegared rice",
+  "wd": "Q46383",
+  "median": 1375,
+  "keys": {
+   "wiki": "Sushi",
+   "trends": "sushi"
+  }
+ },
+ {
+  "name": "Ramen",
+  "category": "food",
+  "wiki": "Ramen",
+  "desc": "Japanese noodle dish",
+  "wd": "Q234646",
+  "median": 1089,
+  "keys": {
+   "wiki": "Ramen",
+   "trends": "ramen"
+  }
+ },
+ {
+  "name": "Pizza",
+  "category": "food",
+  "wiki": "Pizza",
+  "desc": "Italian dish",
+  "wd": "Q177",
+  "median": 1561,
+  "keys": {
+   "wiki": "Pizza",
+   "trends": "pizza"
+  }
+ },
+ {
+  "name": "Burger",
+  "category": "food",
+  "wiki": "Hamburger",
+  "desc": "Ground beef patty",
+  "wd": "Q6663",
+  "median": 1376,
+  "keys": {
+   "wiki": "Hamburger",
+   "trends": "burger"
+  }
+ },
+ {
+  "name": "McDonald's",
+  "category": "food",
+  "wiki": "McDonald's",
+  "desc": "American multinational fast-food chain",
+  "wd": "Q38076",
+  "median": 3184,
+  "keys": {
+   "wiki": "McDonald's",
+   "trends": "McDonalds"
+  }
+ },
+ {
+  "name": "Starbucks",
+  "category": "food",
+  "wiki": "Starbucks",
+  "desc": "American multinational coffeehouse chain",
+  "wd": "Q37158",
+  "median": 1854,
+  "keys": {
+   "wiki": "Starbucks",
+   "trends": "Starbucks"
+  }
+ },
+ {
+  "name": "Chipotle",
+  "category": "food",
+  "wiki": "Chipotle_Mexican_Grill",
+  "desc": "American Mexican restaurant chain",
+  "wd": "Q465751",
+  "median": 828,
+  "keys": {
+   "wiki": "Chipotle_Mexican_Grill",
+   "trends": "Chipotle"
+  }
+ },
+ {
+  "name": "Dubai chocolate",
+  "category": "food",
+  "wiki": "Dubai_chocolate",
+  "desc": "Chocolate bar filled with kadayif and pistachio cream",
+  "wd": "Q130571534",
+  "median": 716,
+  "keys": {
+   "wiki": "Dubai_chocolate",
+   "trends": "Dubai chocolate"
+  }
+ },
+ {
+  "name": "Boba tea",
+  "category": "food",
+  "wiki": "Bubble_tea",
+  "desc": "Tea-based drink with chewy bubbles",
+  "wd": "Q715858",
+  "median": 866,
+  "keys": {
+   "wiki": "Bubble_tea",
+   "trends": "bubble tea"
+  }
+ },
+ {
+  "name": "Charcuterie",
+  "category": "food",
+  "wiki": "Charcuterie",
+  "desc": "Branch of cooking of prepared meat products, primarily from pork",
+  "wd": "Q260568",
+  "median": 459,
+  "keys": {
+   "wiki": "Charcuterie",
+   "trends": "charcuterie board"
+  }
+ },
+ {
+  "name": "Wine",
+  "category": "food",
+  "wiki": "Wine",
+  "desc": "Alcoholic drink made from grapes",
+  "wd": "Q282",
+  "median": 644,
+  "keys": {
+   "wiki": "Wine",
+   "trends": "wine"
+  }
+ },
+ {
+  "name": "Retinol",
+  "category": "beauty",
+  "wiki": "Retinol",
+  "desc": "Chemical compound",
+  "wd": "Q424976",
+  "median": 226,
+  "keys": {
+   "wiki": "Retinol",
+   "trends": "retinol"
+  }
+ },
+ {
+  "name": "Hyaluronic acid",
+  "category": "beauty",
+  "wiki": "Hyaluronic_acid",
+  "desc": "Physiological molecule and therapeutic drug",
+  "wd": "Q337231",
+  "median": 336,
+  "keys": {
+   "wiki": "Hyaluronic_acid",
+   "trends": "hyaluronic acid"
+  }
+ },
+ {
+  "name": "Sunscreen",
+  "category": "beauty",
+  "wiki": "Sunscreen",
+  "desc": "Skin product helping to prevent sunburn",
+  "wd": "Q827658",
+  "median": 194,
+  "keys": {
+   "wiki": "Sunscreen",
+   "trends": "sunscreen"
+  }
+ },
+ {
+  "name": "Niacinamide",
+  "category": "beauty",
+  "wiki": "Nicotinamide",
+  "desc": "Vitamer of Vitamin B3",
+  "wd": "Q192423",
+  "median": 267,
+  "keys": {
+   "wiki": "Nicotinamide",
+   "trends": "niacinamide"
+  }
+ },
+ {
+  "name": "Sephora",
+  "category": "beauty",
+  "wiki": "Sephora",
+  "desc": "French cosmetics retailer",
+  "wd": "Q2408041",
+  "median": 585,
+  "keys": {
+   "wiki": "Sephora",
+   "trends": "Sephora"
+  }
+ },
+ {
+  "name": "Fenty Beauty",
+  "category": "beauty",
+  "wiki": "Fenty_Beauty",
+  "desc": "Cosmetics brand launched by Rihanna",
+  "wd": "Q51135597",
+  "median": 216,
+  "keys": {
+   "wiki": "Fenty_Beauty",
+   "trends": "Fenty Beauty"
+  }
+ },
+ {
+  "name": "Sneakers",
+  "category": "beauty",
+  "wiki": "Sneakers",
+  "desc": "Sport and casual shoes",
+  "wd": "Q1929383",
+  "median": 329,
+  "keys": {
+   "wiki": "Sneakers",
+   "trends": "sneakers"
+  }
+ },
+ {
+  "name": "Nike",
+  "category": "beauty",
+  "wiki": "Nike,_Inc.",
+  "desc": "American athletic equipment company",
+  "wd": "Q483915",
+  "median": 2196,
+  "keys": {
+   "wiki": "Nike,_Inc.",
+   "trends": "Nike"
+  }
+ },
+ {
+  "name": "Adidas",
+  "category": "beauty",
+  "wiki": "Adidas",
+  "desc": "German multinational clothing and apparel corporation",
+  "wd": "Q3895",
+  "median": 1584,
+  "keys": {
+   "wiki": "Adidas",
+   "trends": "Adidas"
+  }
+ },
+ {
+  "name": "Lululemon",
+  "category": "beauty",
+  "wiki": "Lululemon",
+  "desc": "Multinational athletic apparel retailer",
+  "wd": "Q6702957",
+  "median": 1013,
+  "keys": {
+   "wiki": "Lululemon",
+   "trends": "Lululemon"
+  }
+ },
+ {
+  "name": "Crocs",
+  "category": "beauty",
+  "wiki": "Crocs",
+  "desc": "American shoe manufacturing company",
+  "wd": "Q926699",
+  "median": 475,
+  "keys": {
+   "wiki": "Crocs",
+   "trends": "Crocs"
+  }
+ },
+ {
+  "name": "Birkenstock",
+  "category": "beauty",
+  "wiki": "Birkenstock",
+  "desc": "German shoe manufacturer",
+  "wd": "Q648458",
+  "median": 286,
+  "keys": {
+   "wiki": "Birkenstock",
+   "trends": "Birkenstock"
+  }
+ },
+ {
+  "name": "Zara",
+  "category": "beauty",
+  "wiki": "Zara_(retailer)",
+  "desc": "Spanish multinational fast-fashion company",
+  "wd": "Q147662",
+  "median": 689,
+  "keys": {
+   "wiki": "Zara_(retailer)",
+   "trends": "Zara"
+  }
+ },
+ {
+  "name": "Shein",
+  "category": "beauty",
+  "wiki": "Shein",
+  "desc": "Multinational online clothing retailer",
+  "wd": "Q107377209",
+  "median": 801,
+  "keys": {
+   "wiki": "Shein",
+   "trends": "Shein"
+  }
+ },
+ {
+  "name": "Temu",
+  "category": "beauty",
+  "wiki": "Temu",
+  "desc": "Chinese online marketplace",
+  "wd": "Q114258161",
+  "median": 1182,
+  "keys": {
+   "wiki": "Temu",
+   "trends": "Temu"
+  }
+ },
+ {
+  "name": "Fast fashion",
+  "category": "beauty",
+  "wiki": "Fast_fashion",
+  "desc": "Fashion made quickly and cheaply",
+  "wd": "Q3231404",
+  "median": 304,
+  "keys": {
+   "wiki": "Fast_fashion",
+   "trends": "fast fashion"
+  }
+ },
+ {
+  "name": "Streetwear",
+  "category": "beauty",
+  "wiki": "Streetwear",
+  "desc": "Style of casual clothing",
+  "wd": "Q2072372",
+  "median": 158,
+  "keys": {
+   "wiki": "Streetwear",
+   "trends": "streetwear"
+  }
+ },
+ {
+  "name": "Y2K fashion",
+  "category": "beauty",
+  "wiki": "Y2K_aesthetic",
+  "desc": "Internet aesthetic",
+  "wd": "Q130484971",
+  "median": 412,
+  "keys": {
+   "wiki": "Y2K_aesthetic",
+   "trends": "Y2K fashion"
+  }
+ },
+ {
+  "name": "Gorpcore",
+  "category": "beauty",
+  "wiki": "Gorpcore",
+  "desc": "Fashion trend",
+  "wd": "Q118904046",
+  "median": 366,
+  "keys": {
+   "wiki": "Gorpcore",
+   "trends": "gorpcore"
+  }
+ },
+ {
+  "name": "Rolex",
+  "category": "beauty",
+  "wiki": "Rolex",
+  "desc": "Swiss watch designer and manufacturer",
+  "wd": "Q62288",
+  "median": 868,
+  "keys": {
+   "wiki": "Rolex",
+   "trends": "Rolex"
+  }
+ },
+ {
+  "name": "Louis Vuitton",
+  "category": "beauty",
+  "wiki": "Louis_Vuitton",
+  "desc": "French international fashion house",
+  "wd": "Q191485",
+  "median": 1024,
+  "keys": {
+   "wiki": "Louis_Vuitton",
+   "trends": "Louis Vuitton"
+  }
+ },
+ {
+  "name": "Gucci",
+  "category": "beauty",
+  "wiki": "Gucci",
+  "desc": "Italian luxury fashion house",
+  "wd": "Q178516",
+  "median": 973,
+  "keys": {
+   "wiki": "Gucci",
+   "trends": "Gucci"
+  }
+ },
+ {
+  "name": "Tattoo",
+  "category": "beauty",
+  "wiki": "Tattoo",
+  "desc": "Skin modification using ink to create designs",
+  "wd": "Q43006",
+  "median": 453,
+  "keys": {
+   "wiki": "Tattoo",
+   "trends": "tattoo"
+  }
+ },
+ {
+  "name": "Paris",
+  "category": "travel",
+  "wiki": "Paris",
+  "desc": "Capital and largest city of France",
+  "wd": "Q90",
+  "median": 4490,
+  "keys": {
+   "wiki": "Paris",
+   "trends": "Paris"
+  }
+ },
+ {
+  "name": "Tokyo",
+  "category": "travel",
+  "wiki": "Tokyo",
+  "desc": "Capital and most populous city of Japan",
+  "wd": "Q1490",
+  "median": 4115,
+  "keys": {
+   "wiki": "Tokyo",
+   "trends": "Tokyo"
+  }
+ },
+ {
+  "name": "Bali",
+  "category": "travel",
+  "wiki": "Bali",
+  "desc": "Province in Lesser Sunda Islands, Indonesia",
+  "wd": "Q3125978",
+  "median": 2795,
+  "keys": {
+   "wiki": "Bali",
+   "trends": "Bali"
+  }
+ },
+ {
+  "name": "Dubai",
+  "category": "travel",
+  "wiki": "Dubai",
+  "desc": "Largest city in the United Arab Emirates",
+  "wd": "Q612",
+  "median": 3132,
+  "keys": {
+   "wiki": "Dubai",
+   "trends": "Dubai"
+  }
+ },
+ {
+  "name": "Iceland",
+  "category": "travel",
+  "wiki": "Iceland",
+  "desc": "Island country in the Atlantic Ocean",
+  "wd": "Q189",
+  "median": 4056,
+  "keys": {
+   "wiki": "Iceland",
+   "trends": "Iceland"
+  }
+ },
+ {
+  "name": "Airbnb",
+  "category": "travel",
+  "wiki": "Airbnb",
+  "desc": "Online platform for short-term housing rentals",
+  "wd": "Q63327",
+  "median": 1108,
+  "keys": {
+   "wiki": "Airbnb",
+   "trends": "Airbnb",
+   "hn": "Airbnb"
+  }
+ },
+ {
+  "name": "Booking.com",
+  "category": "travel",
+  "wiki": "Booking.com",
+  "desc": "Dutch online travel agency",
+  "wd": "Q4035313",
+  "median": 487,
+  "keys": {
+   "wiki": "Booking.com",
+   "trends": "Booking.com"
+  }
+ },
+ {
+  "name": "Ryanair",
+  "category": "travel",
+  "wiki": "Ryanair",
+  "desc": "Ultra-low-cost airline of Ireland",
+  "wd": "Q170614",
+  "median": 1758,
+  "keys": {
+   "wiki": "Ryanair",
+   "trends": "Ryanair"
+  }
+ },
+ {
+  "name": "Cruise ship",
+  "category": "travel",
+  "wiki": "Cruise_ship",
+  "desc": "Passenger ship used for pleasure voyages",
+  "wd": "Q39804",
+  "median": 576,
+  "keys": {
+   "wiki": "Cruise_ship",
+   "trends": "cruise"
+  }
+ },
+ {
+  "name": "Camping",
+  "category": "travel",
+  "wiki": "Camping",
+  "desc": "Outdoor recreational activity",
+  "wd": "Q455550",
+  "median": 266,
+  "keys": {
+   "wiki": "Camping",
+   "trends": "camping"
+  }
+ },
+ {
+  "name": "Hiking",
+  "category": "travel",
+  "wiki": "Hiking",
+  "desc": "Walking as a hobby, sport, or leisure activity",
+  "wd": "Q12014035",
+  "median": 463,
+  "keys": {
+   "wiki": "Hiking",
+   "trends": "hiking"
+  }
+ },
+ {
+  "name": "Passport",
+  "category": "travel",
+  "wiki": "Passport",
+  "desc": "Travel document for international travel",
+  "wd": "Q43812",
+  "median": 389,
+  "keys": {
+   "wiki": "Passport",
+   "trends": "passport renewal"
+  }
+ },
+ {
+  "name": "Electric vehicle",
+  "category": "auto",
+  "wiki": "Electric_vehicle",
+  "desc": "Vehicle propelled fully or mostly by electricity",
+  "wd": "Q13629441",
+  "median": 353,
+  "keys": {
+   "wiki": "Electric_vehicle",
+   "trends": "electric vehicle",
+   "hn": "\"electric vehicle\""
+  }
+ },
+ {
+  "name": "BYD",
+  "category": "auto",
+  "wiki": "BYD_Auto",
+  "desc": "Chinese automobile manufacturer",
+  "wd": "Q27423",
+  "median": 2214,
+  "keys": {
+   "wiki": "BYD_Auto",
+   "trends": "BYD",
+   "hn": "BYD"
+  }
+ },
+ {
+  "name": "Rivian",
+  "category": "auto",
+  "wiki": "Rivian",
+  "desc": "American electric vehicle company",
+  "wd": "Q7338847",
+  "median": 1281,
+  "keys": {
+   "wiki": "Rivian",
+   "trends": "Rivian",
+   "hn": "Rivian"
+  }
+ },
+ {
+  "name": "Lucid Motors",
+  "category": "auto",
+  "wiki": "Lucid_Motors",
+  "desc": "American electric vehicle company",
+  "wd": "Q28027517",
+  "median": 867,
+  "keys": {
+   "wiki": "Lucid_Motors",
+   "trends": "Lucid Motors"
+  }
+ },
+ {
+  "name": "Toyota",
+  "category": "auto",
+  "wiki": "Toyota",
+  "desc": "Japanese automotive manufacturer",
+  "wd": "Q53268",
+  "median": 2243,
+  "keys": {
+   "wiki": "Toyota",
+   "trends": "Toyota"
+  }
+ },
+ {
+  "name": "Ford Mustang",
+  "category": "auto",
+  "wiki": "Ford_Mustang",
+  "desc": "American car manufactured by Ford",
+  "wd": "Q183476",
+  "median": 1520,
+  "keys": {
+   "wiki": "Ford_Mustang",
+   "trends": "Ford Mustang"
+  }
+ },
+ {
+  "name": "Porsche",
+  "category": "auto",
+  "wiki": "Porsche",
+  "desc": "German automobile manufacturer",
+  "wd": "Q40993",
+  "median": 1391,
+  "keys": {
+   "wiki": "Porsche",
+   "trends": "Porsche"
+  }
+ },
+ {
+  "name": "Ferrari",
+  "category": "auto",
+  "wiki": "Ferrari",
+  "desc": "Italian luxury sports car manufacturer",
+  "wd": "Q27586",
+  "median": 1590,
+  "keys": {
+   "wiki": "Ferrari",
+   "trends": "Ferrari"
+  }
+ },
+ {
+  "name": "Cybertruck",
+  "category": "auto",
+  "wiki": "Tesla_Cybertruck",
+  "desc": "Electric pickup truck",
+  "wd": "Q66311587",
+  "median": 1091,
+  "keys": {
+   "wiki": "Tesla_Cybertruck",
+   "trends": "Cybertruck",
+   "hn": "Cybertruck"
+  }
+ },
+ {
+  "name": "Hybrid vehicle",
+  "category": "auto",
+  "wiki": "Hybrid_vehicle",
+  "desc": "Vehicle using two or more power sources",
+  "wd": "Q193075",
+  "median": 160,
+  "keys": {
+   "wiki": "Hybrid_vehicle",
+   "trends": "hybrid car"
+  }
+ },
+ {
+  "name": "Waymo",
+  "category": "auto",
+  "wiki": "Waymo",
+  "desc": "American autonomous car technology company",
+  "wd": "Q15330",
+  "median": 1722,
+  "keys": {
+   "wiki": "Waymo",
+   "trends": "Waymo",
+   "hn": "Waymo"
+  }
+ },
+ {
+  "name": "Uber",
+  "category": "auto",
+  "wiki": "Uber",
+  "desc": "American ridesharing and delivery company",
+  "wd": "Q780442",
+  "median": 1291,
+  "keys": {
+   "wiki": "Uber",
+   "trends": "Uber",
+   "hn": "Uber"
+  }
+ },
+ {
+  "name": "TikTok",
+  "category": "social",
+  "wiki": "TikTok",
+  "desc": "Chinese social media platform",
+  "wd": "Q48938223",
+  "median": 6535,
+  "keys": {
+   "wiki": "TikTok",
+   "trends": "TikTok",
+   "hn": "TikTok"
+  }
+ },
+ {
+  "name": "Instagram",
+  "category": "social",
+  "wiki": "Instagram",
+  "desc": "Social media platform owned by Meta",
+  "wd": "Q209330",
+  "median": 17943,
+  "keys": {
+   "wiki": "Instagram",
+   "trends": "Instagram",
+   "hn": "Instagram"
+  }
+ },
+ {
+  "name": "YouTube",
+  "category": "social",
+  "wiki": "YouTube",
+  "desc": "Video-sharing platform",
+  "wd": "Q866",
+  "median": 36591,
+  "keys": {
+   "wiki": "YouTube",
+   "trends": "YouTube",
+   "hn": "YouTube"
+  }
+ },
+ {
+  "name": "Threads",
+  "category": "social",
+  "wiki": "Threads_(social_network)",
+  "desc": "Meta Platforms social networking service",
+  "wd": "Q120281745",
+  "median": 638,
+  "keys": {
+   "wiki": "Threads_(social_network)",
+   "trends": "Threads app",
+   "hn": "Threads"
+  }
+ },
+ {
+  "name": "Bluesky",
+  "category": "social",
+  "wiki": "Bluesky",
+  "desc": "Social platform",
+  "wd": "Q78194383",
+  "median": 946,
+  "keys": {
+   "wiki": "Bluesky",
+   "trends": "Bluesky",
+   "hn": "Bluesky"
+  }
+ },
+ {
+  "name": "X (Twitter)",
+  "category": "social",
+  "wiki": "X_(social_network)",
+  "desc": "American social networking service",
+  "wd": "Q918",
+  "median": 9430,
+  "keys": {
+   "wiki": "X_(social_network)",
+   "trends": "Twitter",
+   "hn": "Twitter"
+  }
+ },
+ {
+  "name": "Reddit",
+  "category": "social",
+  "wiki": "Reddit",
+  "desc": "American social news and discussion site",
+  "wd": "Q1136",
+  "median": 5841,
+  "keys": {
+   "wiki": "Reddit",
+   "trends": "Reddit",
+   "hn": "Reddit"
+  }
+ },
+ {
+  "name": "Discord",
+  "category": "social",
+  "wiki": "Discord",
+  "desc": "American online communication software",
+  "wd": "Q22907849",
+  "median": 2756,
+  "keys": {
+   "wiki": "Discord",
+   "trends": "Discord",
+   "hn": "Discord"
+  }
+ },
+ {
+  "name": "Telegram",
+  "category": "social",
+  "wiki": "Telegram_(software)",
+  "desc": "Cross-platform instant messaging service",
+  "wd": "Q15616276",
+  "median": 3852,
+  "keys": {
+   "wiki": "Telegram_(software)",
+   "trends": "Telegram",
+   "hn": "Telegram"
+  }
+ },
+ {
+  "name": "WhatsApp",
+  "category": "social",
+  "wiki": "WhatsApp",
+  "desc": "Messaging and VoIP service owned by Meta",
+  "wd": "Q1049511",
+  "median": 10635,
+  "keys": {
+   "wiki": "WhatsApp",
+   "trends": "WhatsApp",
+   "hn": "WhatsApp"
+  }
+ },
+ {
+  "name": "Pinterest",
+  "category": "social",
+  "wiki": "Pinterest",
+  "desc": "American social media platform",
+  "wd": "Q255381",
+  "median": 2410,
+  "keys": {
+   "wiki": "Pinterest",
+   "trends": "Pinterest",
+   "hn": "Pinterest"
+  }
+ },
+ {
+  "name": "Snapchat",
+  "category": "social",
+  "wiki": "Snapchat",
+  "desc": "American social media and messaging app",
+  "wd": "Q333618",
+  "median": 2094,
+  "keys": {
+   "wiki": "Snapchat",
+   "trends": "Snapchat",
+   "hn": "Snapchat"
+  }
+ },
+ {
+  "name": "LinkedIn",
+  "category": "social",
+  "wiki": "LinkedIn",
+  "desc": "American professional network website",
+  "wd": "Q213660",
+  "median": 2903,
+  "keys": {
+   "wiki": "LinkedIn",
+   "trends": "LinkedIn",
+   "hn": "LinkedIn"
+  }
+ },
+ {
+  "name": "Facebook",
+  "category": "social",
+  "wiki": "Facebook",
+  "desc": "Social networking service owned by Meta Platforms",
+  "wd": "Q355",
+  "median": 17017,
+  "keys": {
+   "wiki": "Facebook",
+   "trends": "Facebook",
+   "hn": "Facebook"
+  }
+ },
+ {
+  "name": "Meme",
+  "category": "social",
+  "wiki": "Internet_meme",
+  "desc": "Cultural item spread via the internet",
+  "wd": "Q2927074",
+  "median": 1827,
+  "keys": {
+   "wiki": "Internet_meme",
+   "trends": "meme"
+  }
+ },
+ {
+  "name": "Startup company",
+  "category": "business",
+  "wiki": "Startup_company",
+  "desc": "New company developing a novel, scalable business",
+  "wd": "Q129238",
+  "median": 224,
+  "keys": {
+   "wiki": "Startup_company",
+   "trends": "startup",
+   "hn": "startup"
+  }
+ },
+ {
+  "name": "Venture capital",
+  "category": "business",
+  "wiki": "Venture_capital",
+  "desc": "Form of private-equity financing",
+  "wd": "Q219409",
+  "median": 749,
+  "keys": {
+   "wiki": "Venture_capital",
+   "trends": "venture capital",
+   "hn": "\"venture capital\""
+  }
+ },
+ {
+  "name": "Y Combinator",
+  "category": "business",
+  "wiki": "Y_Combinator",
+  "desc": "American startup accelerator",
+  "wd": "Q2616400",
+  "median": 1032,
+  "keys": {
+   "wiki": "Y_Combinator",
+   "trends": "Y Combinator",
+   "hn": "\"Y Combinator\""
+  }
+ },
+ {
+  "name": "Freelancer",
+  "category": "business",
+  "wiki": "Freelancer",
+  "desc": "Self-employed worker with no committed employer",
+  "wd": "Q215279",
+  "median": 239,
+  "keys": {
+   "wiki": "Freelancer",
+   "trends": "freelance"
+  }
+ },
+ {
+  "name": "Amazon",
+  "category": "business",
+  "wiki": "Amazon_(company)",
+  "desc": "American multinational technology conglomerate",
+  "wd": "Q3884",
+  "median": 5742,
+  "keys": {
+   "wiki": "Amazon_(company)",
+   "trends": "Amazon",
+   "hn": "Amazon"
+  }
+ },
+ {
+  "name": "Shopify",
+  "category": "business",
+  "wiki": "Shopify",
+  "desc": "Canadian e-commerce company",
+  "wd": "Q7501150",
+  "median": 788,
+  "keys": {
+   "wiki": "Shopify",
+   "trends": "Shopify",
+   "hn": "Shopify"
+  }
+ },
+ {
+  "name": "Salesforce",
+  "category": "business",
+  "wiki": "Salesforce",
+  "desc": "American software company",
+  "wd": "Q941127",
+  "median": 1369,
+  "keys": {
+   "wiki": "Salesforce",
+   "trends": "Salesforce",
+   "hn": "Salesforce"
+  }
+ },
+ {
+  "name": "Microsoft",
+  "category": "business",
+  "wiki": "Microsoft",
+  "desc": "American multinational technology conglomerate",
+  "wd": "Q2283",
+  "median": 4403,
+  "keys": {
+   "wiki": "Microsoft",
+   "trends": "Microsoft",
+   "hn": "Microsoft"
+  }
+ },
+ {
+  "name": "Google",
+  "category": "business",
+  "wiki": "Google",
+  "desc": "American multinational technology company",
+  "wd": "Q95",
+  "median": 19002,
+  "keys": {
+   "wiki": "Google",
+   "trends": "Google",
+   "hn": "Google"
+  }
+ },
+ {
+  "name": "Meta Platforms",
+  "category": "business",
+  "wiki": "Meta_Platforms",
+  "desc": "American multinational technology conglomerate",
+  "wd": "Q380",
+  "median": 3261,
+  "keys": {
+   "wiki": "Meta_Platforms",
+   "trends": "Meta",
+   "hn": "Meta"
+  }
+ },
+ {
+  "name": "Walmart",
+  "category": "business",
+  "wiki": "Walmart",
+  "desc": "American multinational retail corporation",
+  "wd": "Q483551",
+  "median": 3148,
+  "keys": {
+   "wiki": "Walmart",
+   "trends": "Walmart"
+  }
+ },
+ {
+  "name": "Costco",
+  "category": "business",
+  "wiki": "Costco",
+  "desc": "American multinational warehouse club chain",
+  "wd": "Q715583",
+  "median": 2034,
+  "keys": {
+   "wiki": "Costco",
+   "trends": "Costco"
+  }
+ },
+ {
+  "name": "Dropshipping",
+  "category": "business",
+  "wiki": "Drop_shipping",
+  "desc": "Supply chain management method",
+  "wd": "Q1542702",
+  "median": 382,
+  "keys": {
+   "wiki": "Drop_shipping",
+   "trends": "dropshipping",
+   "hn": "dropshipping"
+  }
+ },
+ {
+  "name": "Search engine optimization",
+  "category": "business",
+  "wiki": "Search_engine_optimization",
+  "desc": "Practice and strategies of increasing online visibility",
+  "wd": "Q180711",
+  "median": 1025,
+  "keys": {
+   "wiki": "Search_engine_optimization",
+   "trends": "SEO",
+   "hn": "SEO"
+  }
+ },
+ {
+  "name": "Generative engine optimization",
+  "category": "business",
+  "wiki": "Generative_engine_optimization",
+  "desc": "Digital marketing technique",
+  "wd": "Q134083964",
+  "median": 181,
+  "keys": {
+   "wiki": "Generative_engine_optimization",
+   "trends": "GEO AI search"
+  }
+ }
+]

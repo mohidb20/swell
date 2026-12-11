@@ -363,8 +363,7 @@ main {
   background: var(--surface);
   box-shadow: none;
 }
-.sfold .scroll-x,
-.landlist {
+.sfold .scroll-x {
   border: 0;
   background: none;
 }

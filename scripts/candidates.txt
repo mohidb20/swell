@@ -1,0 +1,350 @@
+# name | category | Wikipedia title | Google Trends query (blank = name) | Hacker News query (blank = none)
+# The verifier (npm run verify) resolves redirects, rejects disambiguation pages and tiny pages, and writes data/verified.json.
+ChatGPT|tech|ChatGPT|ChatGPT|ChatGPT
+Claude|tech|Claude (language model)|Claude AI|Claude
+Gemini|tech|Gemini (language model)|Gemini AI|Gemini
+DeepSeek|tech|DeepSeek|DeepSeek|DeepSeek
+OpenAI|tech|OpenAI|OpenAI|OpenAI
+Anthropic|tech|Anthropic|Anthropic|Anthropic
+Grok|tech|Grok (chatbot)|Grok AI|Grok
+Perplexity AI|tech|Perplexity AI|Perplexity AI|Perplexity
+Midjourney|tech|Midjourney|Midjourney|Midjourney
+Sora|tech|Sora (text-to-video model)|Sora OpenAI|Sora
+Llama|tech|Llama (language model)|Llama AI|Llama
+Mistral AI|tech|Mistral AI|Mistral AI|Mistral
+Hugging Face|tech|Hugging Face|Hugging Face|"Hugging Face"
+GitHub Copilot|tech|GitHub Copilot|GitHub Copilot|Copilot
+Cursor|tech|Cursor (code editor)|Cursor AI|Cursor
+Nvidia|tech|Nvidia|Nvidia|Nvidia
+AMD|tech|AMD|AMD|AMD
+Intel|tech|Intel|Intel|Intel
+Apple Vision Pro|tech|Apple Vision Pro|Apple Vision Pro|"Vision Pro"
+iPhone 17|tech|iPhone 17|iPhone 17|"iPhone 17"
+Android|tech|Android (operating system)|Android|Android
+Windows 11|tech|Windows 11|Windows 11|"Windows 11"
+Linux|tech|Linux|Linux|Linux
+Rust|tech|Rust (programming language)|Rust programming|Rust
+Python|tech|Python (programming language)|Python programming|Python
+TypeScript|tech|TypeScript|TypeScript|TypeScript
+Kubernetes|tech|Kubernetes|Kubernetes|Kubernetes
+Docker|tech|Docker (software)|Docker|Docker
+WebAssembly|tech|WebAssembly|WebAssembly|WebAssembly
+Quantum computing|tech|Quantum computing|quantum computing|"quantum computing"
+Raspberry Pi|tech|Raspberry Pi|Raspberry Pi|"Raspberry Pi"
+Tesla|tech|Tesla, Inc.|Tesla|Tesla
+Humanoid robot|tech|Humanoid robot|humanoid robot|"humanoid robot"
+Self-driving car|tech|Self-driving car|self driving car|"self-driving"
+Starlink|tech|Starlink|Starlink|Starlink
+5G|tech|5G|5G|5G
+Cybersecurity|tech|Computer security|cybersecurity|cybersecurity
+Ransomware|tech|Ransomware|ransomware|ransomware
+Blockchain|tech|Blockchain|blockchain|blockchain
+Vector database|tech|Vector database|vector database|"vector database"
+Retrieval-augmented generation|tech|Retrieval-augmented generation|RAG AI|RAG
+Artificial general intelligence|tech|Artificial general intelligence|AGI|AGI
+SpaceX Starship|science|SpaceX Starship|Starship|Starship
+Artemis program|science|Artemis program|Artemis NASA|Artemis
+Mars|science|Mars|Mars|Mars
+James Webb Space Telescope|science|James Webb Space Telescope|James Webb telescope|"James Webb"
+Nuclear fusion|science|Fusion power|nuclear fusion|"nuclear fusion"
+CRISPR|science|CRISPR|CRISPR|CRISPR
+Geminids|science|Geminids|Geminids|Geminids
+Total solar eclipse|science|Solar eclipse|solar eclipse|"solar eclipse"
+Black hole|science|Black hole|black hole|"black hole"
+Dark matter|science|Dark matter|dark matter|"dark matter"
+Large Hadron Collider|science|Large Hadron Collider|Large Hadron Collider|"Large Hadron Collider"
+Mpox|science|Mpox|mpox|mpox
+Bird flu|science|Highly pathogenic avian influenza|bird flu|"bird flu"
+Superconductivity|science|Superconductivity|superconductor|superconductor
+Perseverance rover|science|Perseverance (rover)|Perseverance rover|Perseverance
+Voyager 1|science|Voyager 1|Voyager 1|"Voyager 1"
+International Space Station|science|International Space Station|International Space Station|"space station"
+Aurora|science|Aurora|aurora borealis|aurora
+Earthquake|science|Earthquake|earthquake|earthquake
+Hurricane|science|Tropical cyclone|hurricane|hurricane
+Quantum entanglement|science|Quantum entanglement|quantum entanglement|"quantum entanglement"
+Mitochondrion|science|Mitochondrion|mitochondria|mitochondria
+Dinosaur|science|Dinosaur|dinosaur|dinosaur
+Avengers: Doomsday|culture|Avengers: Doomsday|Avengers Doomsday|
+Dune: Part Three|culture|Dune: Part Three|Dune Part Three|
+Stranger Things|culture|Stranger Things|Stranger Things|
+Squid Game|culture|Squid Game|Squid Game|
+Wednesday|culture|Wednesday (TV series)|Wednesday Netflix|
+The Last of Us|culture|The Last of Us (TV series)|The Last of Us|
+House of the Dragon|culture|House of the Dragon|House of the Dragon|
+The Bear|culture|The Bear (TV series)|The Bear|
+Severance|culture|Severance (TV series)|Severance|
+Succession|culture|Succession (TV series)|Succession|
+Oppenheimer|culture|Oppenheimer (film)|Oppenheimer|
+Barbie|culture|Barbie (film)|Barbie movie|
+Deadpool & Wolverine|culture|Deadpool & Wolverine|Deadpool and Wolverine|
+Spider-Man|culture|Spider-Man|Spider-Man|
+Batman|culture|Batman|Batman|
+Star Wars|culture|Star Wars|Star Wars|
+Harry Potter|culture|Harry Potter|Harry Potter|
+The Lord of the Rings|culture|The Lord of the Rings|Lord of the Rings|
+Netflix|culture|Netflix|Netflix|Netflix
+Disney+|culture|Disney+|Disney Plus|
+Oscars|culture|Academy Awards|Oscars|
+Met Gala|culture|Met Gala|Met Gala|
+Eurovision Song Contest|culture|Eurovision Song Contest|Eurovision|
+Anime|culture|Anime|anime|
+Studio Ghibli|culture|Studio Ghibli|Studio Ghibli|
+One Piece|culture|One Piece|One Piece|
+Demon Slayer|culture|Demon Slayer: Kimetsu no Yaiba|Demon Slayer|
+Jujutsu Kaisen|culture|Jujutsu Kaisen|Jujutsu Kaisen|
+Taylor Swift|culture|Taylor Swift|Taylor Swift|
+Beyoncé|culture|Beyoncé|Beyonce|
+Kim Kardashian|culture|Kim Kardashian|Kim Kardashian|
+Elon Musk|culture|Elon Musk|Elon Musk|Elon Musk
+MrBeast|culture|MrBeast|MrBeast|
+Grand Theft Auto VI|gaming|Grand Theft Auto VI|GTA 6|GTA
+Nintendo Switch 2|gaming|Nintendo Switch 2|Nintendo Switch 2|"Switch 2"
+PlayStation 5|gaming|PlayStation 5|PS5|PS5
+Xbox Series X and Series S|gaming|Xbox Series X and Series S|Xbox Series X|
+Steam Deck|gaming|Steam Deck|Steam Deck|"Steam Deck"
+Steam|gaming|Steam (service)|Steam|Steam
+Minecraft|gaming|Minecraft|Minecraft|Minecraft
+Fortnite|gaming|Fortnite|Fortnite|Fortnite
+Roblox|gaming|Roblox|Roblox|Roblox
+Genshin Impact|gaming|Genshin Impact|Genshin Impact|
+League of Legends|gaming|League of Legends|League of Legends|
+Valorant|gaming|Valorant|Valorant|
+Counter-Strike 2|gaming|Counter-Strike 2|Counter-Strike 2|
+Call of Duty|gaming|Call of Duty|Call of Duty|
+Elden Ring|gaming|Elden Ring|Elden Ring|
+Baldur's Gate 3|gaming|Baldur's Gate 3|Baldur's Gate 3|
+Pokémon|gaming|Pokémon|Pokemon|
+The Legend of Zelda|gaming|The Legend of Zelda|Zelda|
+Hollow Knight: Silksong|gaming|Hollow Knight: Silksong|Silksong|
+Palworld|gaming|Palworld|Palworld|
+Helldivers 2|gaming|Helldivers 2|Helldivers 2|
+Marvel Rivals|gaming|Marvel Rivals|Marvel Rivals|
+Esports|gaming|Esports|esports|
+Twitch|gaming|Twitch (service)|Twitch|
+2026 FIFA World Cup|sport|2026 FIFA World Cup|World Cup|
+Super Bowl LXI|sport|Super Bowl LXI|Super Bowl|
+Formula One|sport|Formula One|Formula 1|"Formula 1"
+Lionel Messi|sport|Lionel Messi|Messi|
+Cristiano Ronaldo|sport|Cristiano Ronaldo|Ronaldo|
+LeBron James|sport|LeBron James|LeBron James|
+NBA|sport|National Basketball Association|NBA|
+NFL|sport|National Football League|NFL|
+Premier League|sport|Premier League|Premier League|
+UEFA Champions League|sport|UEFA Champions League|Champions League|
+Wimbledon|sport|The Championships, Wimbledon|Wimbledon|
+Olympic Games|sport|Olympic Games|Olympics|
+2026 Winter Olympics|sport|2026 Winter Olympics|Winter Olympics|
+UFC|sport|Ultimate Fighting Championship|UFC|
+WWE|sport|WWE|WWE|
+Tour de France|sport|Tour de France|Tour de France|
+Cricket World Cup|sport|Cricket World Cup|Cricket World Cup|
+Indian Premier League|sport|Indian Premier League|IPL|
+Pickleball|sport|Pickleball|pickleball|pickleball
+Marathon|sport|Marathon|marathon|
+Bitcoin|markets|Bitcoin|Bitcoin|Bitcoin
+Ethereum|markets|Ethereum|Ethereum|Ethereum
+Solana|markets|Solana (blockchain platform)|Solana|Solana
+Dogecoin|markets|Dogecoin|Dogecoin|Dogecoin
+XRP|markets|XRP Ledger|XRP|XRP
+Stablecoin|markets|Stablecoin|stablecoin|stablecoin
+Gold|markets|Gold|gold price|"gold price"
+Silver|markets|Silver|silver price|
+Petroleum|markets|Petroleum|oil price|"oil price"
+Inflation|markets|Inflation|inflation|inflation
+Recession|markets|Recession|recession|recession
+Federal Reserve|markets|Federal Reserve|Federal Reserve|"Federal Reserve"
+Interest rate|markets|Interest rate|interest rates|"interest rates"
+Stock market|markets|Stock market|stock market|"stock market"
+S&P 500|markets|S&P 500|S&P 500|"S&P 500"
+Tariff|markets|Tariff|tariffs|tariffs
+Initial public offering|markets|Initial public offering|IPO|IPO
+Mortgage|markets|Mortgage loan|mortgage rates|mortgage
+Black Friday|world|Black Friday (shopping)|Black Friday|"Black Friday"
+Cyber Monday|world|Cyber Monday|Cyber Monday|
+Christmas|world|Christmas|Christmas|
+Hanukkah|world|Hanukkah|Hanukkah|
+Halloween|world|Halloween|Halloween|
+Valentine's Day|world|Valentine's Day|Valentine's Day|
+Easter|world|Easter|Easter|
+Thanksgiving|world|Thanksgiving (United States)|Thanksgiving|
+Ramadan|world|Ramadan|Ramadan|
+Diwali|world|Diwali|Diwali|
+Lunar New Year|world|Chinese New Year|Chinese New Year|
+Mother's Day|world|Mother's Day|Mother's Day|
+Father's Day|world|Father's Day|Father's Day|
+New Year's Eve|world|New Year's Eve|New Year's Eve|
+Winter solstice|world|Winter solstice|winter solstice|"winter solstice"
+Climate change|world|Climate change|climate change|"climate change"
+Measles|world|Measles|measles|measles
+Ozempic|world|Semaglutide|Ozempic|Ozempic
+Election|world|Election|election|election
+United Nations|world|United Nations|United Nations|
+Artificial intelligence regulation|world|Regulation of artificial intelligence|AI regulation|"AI regulation"
+Immigration|world|Immigration|immigration|
+Spotify|music|Spotify|Spotify Wrapped|Spotify
+The Eras Tour|music|The Eras Tour|Eras Tour|
+Billboard Hot 100|music|Billboard Hot 100|Billboard Hot 100|
+Grammy Awards|music|Grammy Awards|Grammys|
+Coachella|music|Coachella Valley Music and Arts Festival|Coachella|
+Glastonbury Festival|music|Glastonbury Festival|Glastonbury|
+Drake|music|Drake (musician)|Drake|
+Bad Bunny|music|Bad Bunny|Bad Bunny|
+The Weeknd|music|The Weeknd|The Weeknd|
+Olivia Rodrigo|music|Olivia Rodrigo|Olivia Rodrigo|
+Sabrina Carpenter|music|Sabrina Carpenter|Sabrina Carpenter|
+Billie Eilish|music|Billie Eilish|Billie Eilish|
+BTS|music|BTS|BTS|
+Blackpink|music|Blackpink|Blackpink|
+K-pop|music|K-pop|K-pop|
+Oasis|music|Oasis (band)|Oasis reunion|
+Vinyl record|music|Phonograph record|vinyl records|
+Podcast|music|Podcast|podcast|
+Spotify Wrapped|music|Spotify Wrapped|Spotify Wrapped|
+SoundCloud|music|SoundCloud|SoundCloud|
+Ozempic diet|health|Semaglutide|Ozempic weight loss|
+Intermittent fasting|health|Intermittent fasting|intermittent fasting|
+Keto diet|health|Ketogenic diet|keto diet|
+Creatine|health|Creatine|creatine|
+Protein (nutrient)|health|Protein (nutrient)|protein powder|
+Melatonin|health|Melatonin|melatonin|
+Magnesium|health|Magnesium|magnesium supplement|
+Vitamin D|health|Vitamin D|vitamin D|
+Probiotic|health|Probiotic|probiotics|
+Meditation|health|Meditation|meditation|
+Mindfulness|health|Mindfulness|mindfulness|
+Yoga|health|Yoga|yoga|
+Pilates|health|Pilates|pilates|
+CrossFit|health|CrossFit|CrossFit|
+Cold plunge|health|Cold-water immersion|cold plunge|
+Sauna|health|Sauna|sauna|
+Smartwatch|health|Smartwatch|smartwatch|
+Oura|health|Oura Ring|Oura Ring|
+Flu|health|Influenza|flu symptoms|
+COVID-19|health|COVID-19|COVID|COVID
+Burnout|health|Occupational burnout|burnout|burnout
+Sleep|health|Sleep|how to sleep better|
+Therapy|health|Psychotherapy|therapy|
+ADHD|health|Attention deficit hyperactivity disorder|ADHD|
+Matcha|food|Matcha|matcha|
+Coffee|food|Coffee|coffee|
+Cold brew|food|Cold brew|cold brew|
+Pumpkin spice|food|Pumpkin spice|pumpkin spice|
+Sourdough|food|Sourdough|sourdough|sourdough
+Instant Pot|food|Instant Pot|Instant Pot|
+Plant-based diet|food|Plant-based diet|plant based|
+Oat milk|food|Oat milk|oat milk|
+Kombucha|food|Kombucha|kombucha|
+Kimchi|food|Kimchi|kimchi|
+Sushi|food|Sushi|sushi|
+Ramen|food|Ramen|ramen|
+Pizza|food|Pizza|pizza|
+Burger|food|Hamburger|burger|
+McDonald's|food|McDonald's|McDonalds|
+Starbucks|food|Starbucks|Starbucks|
+Chipotle|food|Chipotle Mexican Grill|Chipotle|
+Dubai chocolate|food|Dubai chocolate|Dubai chocolate|
+Boba tea|food|Bubble tea|bubble tea|
+Charcuterie|food|Charcuterie|charcuterie board|
+Wine|food|Wine|wine|
+Craft beer|food|Craft beer|craft beer|
+Non-alcoholic drink|food|Non-alcoholic drink|non alcoholic beer|
+Skincare|beauty|Skin care|skincare|
+Retinol|beauty|Retinol|retinol|
+Hyaluronic acid|beauty|Hyaluronic acid|hyaluronic acid|
+Sunscreen|beauty|Sunscreen|sunscreen|
+Niacinamide|beauty|Niacinamide|niacinamide|
+Korean beauty|beauty|K-beauty|K beauty|
+Sephora|beauty|Sephora|Sephora|
+Glossier|beauty|Glossier|Glossier|
+Fenty Beauty|beauty|Fenty Beauty|Fenty Beauty|
+Sneakers|beauty|Sneakers|sneakers|
+Nike|beauty|Nike, Inc.|Nike|
+Adidas|beauty|Adidas|Adidas|
+Lululemon|beauty|Lululemon|Lululemon|
+Crocs|beauty|Crocs|Crocs|
+Birkenstock|beauty|Birkenstock|Birkenstock|
+Zara|beauty|Zara (retailer)|Zara|
+Shein|beauty|Shein|Shein|
+Temu|beauty|Temu|Temu|
+Fast fashion|beauty|Fast fashion|fast fashion|
+Thrift store|beauty|Thrift store|thrifting|
+Streetwear|beauty|Streetwear|streetwear|
+Y2K fashion|beauty|Y2K aesthetic|Y2K fashion|
+Quiet luxury|beauty|Quiet luxury|quiet luxury|
+Gorpcore|beauty|Gorpcore|gorpcore|
+Paris Fashion Week|beauty|Paris Fashion Week|Paris Fashion Week|
+Rolex|beauty|Rolex|Rolex|
+Louis Vuitton|beauty|Louis Vuitton|Louis Vuitton|
+Gucci|beauty|Gucci|Gucci|
+Hair transplant|beauty|Hair transplantation|hair transplant|
+Tattoo|beauty|Tattoo|tattoo|
+Paris|travel|Paris|Paris|
+Tokyo|travel|Tokyo|Tokyo|
+Bali|travel|Bali|Bali|
+Dubai|travel|Dubai|Dubai|
+Iceland|travel|Iceland|Iceland|
+Japan tourism|travel|Tourism in Japan|Japan travel|
+Airbnb|travel|Airbnb|Airbnb|Airbnb
+Booking.com|travel|Booking.com|Booking.com|
+Ryanair|travel|Ryanair|Ryanair|
+Cruise ship|travel|Cruise ship|cruise|
+Road trip|travel|Road trip|road trip|
+Camping|travel|Camping|camping|
+Hiking|travel|Hiking|hiking|
+Ski resort|travel|Ski resort|ski resort|
+Passport|travel|Passport|passport renewal|
+Digital nomad|travel|Digital nomad|digital nomad|
+Electric vehicle|auto|Electric vehicle|electric vehicle|"electric vehicle"
+BYD|auto|BYD Auto|BYD|BYD
+Rivian|auto|Rivian|Rivian|Rivian
+Lucid Motors|auto|Lucid Motors|Lucid Motors|
+Toyota|auto|Toyota|Toyota|
+Ford Mustang|auto|Ford Mustang|Ford Mustang|
+Porsche|auto|Porsche|Porsche|
+Ferrari|auto|Ferrari|Ferrari|
+Cybertruck|auto|Tesla Cybertruck|Cybertruck|Cybertruck
+Hybrid vehicle|auto|Hybrid vehicle|hybrid car|
+Waymo|auto|Waymo|Waymo|Waymo
+Uber|auto|Uber|Uber|Uber
+E-bike|auto|Electric bicycle|ebike|ebike
+Electric scooter|auto|Electric scooter|electric scooter|
+TikTok|social|TikTok|TikTok|TikTok
+Instagram|social|Instagram|Instagram|Instagram
+YouTube|social|YouTube|YouTube|YouTube
+Threads|social|Threads (social network)|Threads app|Threads
+Bluesky|social|Bluesky|Bluesky|Bluesky
+X (Twitter)|social|Twitter|Twitter|Twitter
+Reddit|social|Reddit|Reddit|Reddit
+Discord|social|Discord|Discord|Discord
+Telegram|social|Telegram (software)|Telegram|Telegram
+WhatsApp|social|WhatsApp|WhatsApp|WhatsApp
+Pinterest|social|Pinterest|Pinterest|Pinterest
+Snapchat|social|Snapchat|Snapchat|Snapchat
+LinkedIn|social|LinkedIn|LinkedIn|LinkedIn
+Facebook|social|Facebook|Facebook|Facebook
+Meme|social|Internet meme|meme|
+Influencer marketing|social|Influencer marketing|influencer marketing|
+Creator economy|social|Creator economy|creator economy|
+Remote work|business|Remote work|remote work|"remote work"
+Four-day work week|business|Four-day week|4 day work week|"4 day work week"
+Layoff|business|Layoff|layoffs|layoffs
+Startup company|business|Startup company|startup|startup
+Venture capital|business|Venture capital|venture capital|"venture capital"
+Y Combinator|business|Y Combinator|Y Combinator|"Y Combinator"
+Side hustle|business|Side project|side hustle|
+Freelancer|business|Freelancer|freelance|
+Productivity|business|Productivity|productivity|
+Amazon|business|Amazon (company)|Amazon|Amazon
+Shopify|business|Shopify|Shopify|Shopify
+Stripe|business|Stripe, Inc.|Stripe|Stripe
+Salesforce|business|Salesforce|Salesforce|Salesforce
+Microsoft|business|Microsoft|Microsoft|Microsoft
+Google|business|Google|Google|Google
+Meta Platforms|business|Meta Platforms|Meta|Meta
+Walmart|business|Walmart|Walmart|
+Costco|business|Costco|Costco|
+Dropshipping|business|Dropshipping|dropshipping|dropshipping
+Email marketing|business|Email marketing|email marketing|
+Search engine optimization|business|Search engine optimization|SEO|SEO
+Generative engine optimization|business|Generative engine optimization|GEO AI search|

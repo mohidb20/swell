@@ -127,6 +127,14 @@ export interface Extras {
   trending: Record<string, Trending[]>;
   byId: Record<string, Extra>;
 }
+export interface Regions {
+  updated: string;
+  days: number;
+  byId: Record<string, [string, number][]>;
+}
+let regionsP: Promise<Regions | null> | undefined;
+/** Wikipedia views per language edition for each tracked trend, from the weekly collector. */
+export const regions = () => (regionsP ??= fetch(`${BASE}data/regions.json`).then((r) => (r.ok ? (r.json() as Promise<Regions>) : null)).catch(() => null));
 let extrasP: Promise<Extras | null> | undefined;
 /** Google Trends extras from the daily collector: related searches, countries, and what is trending now. */
 export const extras = () => (extrasP ??= fetch(`${BASE}data/extras.json`).then((r) => (r.ok ? (r.json() as Promise<Extras>) : null)).catch(() => null));

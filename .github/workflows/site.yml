@@ -36,10 +36,18 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: npm run catalog
+      - name: Attention by Wikipedia language edition
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run regions
       - name: Google Trends extras
         if: github.event_name != 'push'
         continue-on-error: true
         run: npm run extras
+      # Fails the job (so nothing is committed or deployed) if the new data is malformed, stale, or differs from Wikipedia.
+      - name: Audit the data
+        if: github.event_name != 'push'
+        run: npm run audit
       - name: Archive data in the repository
         if: github.event_name != 'push'
         run: |
@@ -50,6 +58,15 @@ jobs:
           git push
 
       - run: npm run build
+
+      # Code changes only: accessibility (axe), sideways overflow and end-to-end flows in a real Chrome. Not on the daily data run, so a
+      # one-off oddity in a new trend name can never block the day's deploy.
+      - name: QA in Chrome
+        if: github.event_name == 'push'
+        run: |
+          npx vite preview --port 4173 --strictPort > preview.log 2>&1 &
+          for i in $(seq 30); do curl -sf http://localhost:4173/swell/ > /dev/null && break; sleep 1; done
+          CHROME=$(which google-chrome) npm run qa
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

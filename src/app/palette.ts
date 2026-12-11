@@ -44,7 +44,6 @@ export async function create() {
     ['the opportunity map', 'map/', 'g o'],
     ['the peak calendar', 'calendar/', 'g p'],
     ['the trend brief', 'brief/', 'g b'],
-    ['Landscape', 'landscape/', 'g s'],
     ['Forecast ledger', 'ledger/', 'g l'],
     ['How it works', 'about/', 'g a'],
   ].map(([label, path, hint]) => ({ label: `Go to ${label}`, hint, run: () => void go(BASE + path) }));

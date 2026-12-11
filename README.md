@@ -12,9 +12,9 @@ Live: https://mohidb20.github.io/swell/
 |---|---|
 | ![Wave view, dark](docs/img/wave-dark.png) | ![Trend detail with forecast band](docs/img/detail-dark.png) |
 
-| Forecast ledger | Landscape (WebGL) |
+| Forecast ledger | Opportunity map |
 |---|---|
-| ![Ledger with backtest](docs/img/ledger-dark.png) | ![3D landscape](docs/img/landscape-dark.png) |
+| ![Ledger with backtest](docs/img/ledger-dark.png) | ![Opportunity map](docs/img/map-dark.png) |
 
 | Compare, aligned on peaks | Weekly digest |
 |---|---|
@@ -36,7 +36,7 @@ Swell follows the design language of premotio.com and app.premotio.com (measured
 - Trend detail: interactive chart (hover or arrow keys), history, forecast band, per-source breakdown, share link.
 - Search any topic: any English Wikipedia article, looked up live in the browser (autocomplete, daily views since 2015, 3-month to all-time chart, year-by-year table, CSV download) and run through the same lifecycle model. Wikipedia only, since Google Trends and Hacker News have no browser-readable API.
 - Filter and sort the trend list, toast confirmations, back-to-top, touch-sized targets, a sideways-scrolling phone nav, and loading skeletons.
-- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, and dark and light themes in a soft pastel neumorphic style (light by default: raised and pressed surfaces, pastel cards and spheres, a round-button dock on phones; text kept at WCAG AA contrast and real edges under `prefers-contrast: more`).
+- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, and dark and light themes in the Premotio-style language described above (light by default; text kept at WCAG AA contrast and real edges under `prefers-contrast: more`).
 
 **Tier 2**
 - Forecast ledger: a 7-day forecast per trend is logged daily with a timestamp and auto-scored when its date passes. A backtest over the stored 60 days runs in a Web Worker.
@@ -46,7 +46,12 @@ Swell follows the design language of premotio.com and app.premotio.com (measured
 - Search and AI citation: every page ships real HTML text (a definition, the numbers, dates, sources) that is hidden once the app runs, trend pages carry schema.org `Dataset` JSON-LD, the home page `WebSite`, and `/llms.txt` summarises the site and today's top trends. Not added: speculation-rules prefetch, because in-app links are handled by the router and never navigate, so it would do nothing.
 - Peak calendar (`/calendar/`): when each trend with a coming peak is expected to peak, with the plausible range, and a slider for how many days your team needs to publish, so each trend reads "Catch it", "Maybe" or "Too soon". State is in the URL.
 - Trend brief (`/brief/`): a one-page brief (act now / watch / late, same rules as the map) for everything, one category or your watchlist, to copy as Markdown, download or print to PDF. Every line is built from data fields; nothing is invented advice.
-- Landscape: raw WebGL terrain (no library), lazy-loaded, with a 2D canvas fallback for reduced motion, data saver, low memory/cores or no WebGL.
+- Verified catalogue (`npm run verify`): about 320 curated trends across 16 categories (tech, science, culture, gaming, music, social, business, health, food, style, travel, cars, sport, markets, world). Every candidate in `scripts/candidates.txt` is checked against the live Wikipedia API: the page must exist, must not be a disambiguation page, must not duplicate another, and must average at least 150 views a day over 90 days. Of 349 candidates, 29 were rejected (for example "Air fryer" silently redirects to "Convection oven", which is a different topic). The result is `data/verified.json`; the daily job merges it into the registry and promotes any auto-detected trend that matches.
+- Identity and quality: each trend carries Wikipedia's one-line description and its Wikidata id, shown on the trend page and in its JSON-LD. A data-quality grade (`src/core/quality.ts`, tested) rates each trend high, medium or low from gaps, volume, number of sources, stale series and isolated one-day spikes that look like automated traffic.
+- Daily audit (`npm run audit`): after each collection the job checks ids, grids, finite non-negative values, freshness, ledger consistency and archive continuity, then re-fetches a deterministic sample of trends from Wikipedia and compares the last 14 days with what is stored (2% tolerance). A failed check fails the job, so that day's data is not committed or deployed. The result is `public/data/health.json` and is shown on the About page.
+- Language editions (`npm run regions`, weekly): each trend's Wikipedia views split across 11 language editions, using Wikidata to find the article in each language.
+- Category pages (`/c/<category>/`) with their own Atom feeds (`/feed/<category>.xml`) and a feed of act-now trends (`/feed/act-now.xml`).
+- The old 3D landscape page was retired (it was a gimmick next to the opportunity map); `/landscape/` redirects to `/map/`.
 - Build-time Open Graph card (PNG) and static HTML per trend.
 - Installable PWA, offline after the first visit.
 
@@ -99,7 +104,7 @@ GitHub Action (daily 03:17 UTC)
   GitHub Pages
 ```
 
-Browser: a hand-written router with View Transitions; the main thread only draws. Analysis, per-trend detail, the backtest and the landscape layout run in one Web Worker (`src/worker/engine.worker.ts`). The wave list is virtualized.
+Browser: a hand-written router with View Transitions; the main thread only draws. Analysis, per-trend detail and the backtest run in one Web Worker (`src/worker/engine.worker.ts`). The wave list is virtualized.
 
 `src/core` is plain TypeScript shared by the browser worker, the collector, the post-build step and the tests (Node 24 runs `.ts` directly).
 
@@ -119,7 +124,9 @@ Lighthouse (local production build, headless Chrome, default mobile throttling a
 - **Wikipedia rate-limits shared runner IPs.** The first run got 101 HTTP 429s and 46 of 63 pages. The collector now honours `Retry-After`, uses jittered backoff, fetches at concurrency 2 and retries only the failed pages in three slower rounds (on GitHub's runners the first run after the change got 24 rate-limit responses instead of 101 and fetched 69 of 69 pages; one run is not a guarantee).
 - **60 days of history** is too short to learn seasonality: Christmas looks like a one-off pulse.
 - **Events cannot be forecast** from a series alone (a launch, a death).
-- Only about 60 trends (43 curated plus up to 40 auto-detected, which rotate). Not covered: TikTok, YouTube, Reddit, news.
+- About 450 trends: ~320 curated and verified, plus up to 200 auto-detected ones that rotate. Not covered: TikTok, YouTube, Reddit.
+- Google Trends is the weakest link: each run refreshes at most 320 series, stalest first (`TRENDS_BUDGET` in `scripts/collect.ts`), so on a throttled day some trends run on Wikipedia and Hacker News alone and their data-quality grade says so.
+- Wikipedia language editions are a hint about where attention is, not a map: a language is not a country.
 - Not financial advice.
 
 ## Run it

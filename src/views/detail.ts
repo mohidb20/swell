@@ -1,5 +1,5 @@
 import { BASE, detail, ledger, load, similar } from '../app/engine.ts';
-import { extras } from '../app/wiki.ts';
+import { extras, regions } from '../app/wiki.ts';
 import { dateAt, downloadCsv, esc, fmtDate, fmtIso, num, pct, peakText, SKEL, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { pulse } from '../core/forecast.ts';
@@ -31,7 +31,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
     root.innerHTML = `<div class="prose"><h1>Trend not found</h1><p class="muted">There is no trend with the ID <code>${esc(params.id)}</code>. It may have left the tracked set, since auto-detected trends rotate out. <a href="${BASE}">Back to the wave</a>.</p></div>`;
     return { title: 'Trend not found · Swell' };
   }
-  const { entity: e, analysis: a, series, start, n, backtest: bt } = d;
+  const { entity: e, analysis: a, series, start, n, backtest: bt, quality: q } = d;
   const catLabel = boot.index.categories.find((c) => c.id === e.category)?.label ?? e.category;
   const row = boot.rows.find((r) => r.id === e.id)!;
   const label = (i: number) => fmtDate(dateAt(start, i));
@@ -56,8 +56,8 @@ export default async function view(root: HTMLElement, params: Record<string, str
   root.innerHTML = `
     <p><a href="${BASE}" class="muted">← All trends</a></p>
     <header class="dhead">
-      <div><p class="eyebrow">${esc(catLabel)}${e.origin === 'detected' ? ' · auto-detected, first seen ' + fmtIso(e.firstSeen) : ''}</p>
-      <h1>${esc(e.name)}</h1></div>
+      <div><p class="eyebrow"><a href="${BASE}c/${e.category}/">${esc(catLabel)}</a>${e.origin === 'detected' ? ' · auto-detected, first seen ' + fmtIso(e.firstSeen) : ''}</p>
+      <h1>${esc(e.name)}</h1>${e.desc ? `<p class="muted desc">${esc(e.desc)}${e.wd ? ` · <a href="https://www.wikidata.org/wiki/${e.wd}" rel="noopener">Wikidata ${e.wd}</a>` : ''}</p>` : ''}</div>
       <div class="row">
         ${stageBadge(a.stage)}
         <span class="stat"><span class="big">${row.window}</span><small>Window score, 0-100</small></span>
@@ -65,9 +65,11 @@ export default async function view(root: HTMLElement, params: Record<string, str
         <a class="btn" href="${BASE}compare/?t=${e.id}">Compare</a>
         <button class="btn" id="watch" type="button" aria-pressed="${watched().has(e.id)}">Watch</button>
         <button class="btn" id="csv" type="button">Download CSV</button>
+        <button class="btn" id="png" type="button">Download chart (PNG)</button>
         <button class="btn" id="share" type="button">Copy link</button>
       </div>
     </header>
+    <p class="note">Data quality: <b>${q.grade}</b> (${q.score}/100). ${q.notes.length ? esc(q.notes.join(' ')) : 'Full recent coverage, enough volume, and more than one source.'}</p>
     <p class="note">${btLine} <a href="${BASE}ledger/">See the full ledger</a>.</p>
     <section class="section" aria-labelledby="h-chart">
       <h2 id="h-chart">Attention index and forecast</h2>
@@ -105,6 +107,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
       <label class="sr" for="embcode">Embed code</label><textarea id="embcode" class="embcode" readonly rows="3">&lt;iframe src="${location.origin}${BASE}embed/${e.id}/" title="${esc(e.name)} on Swell" width="440" height="210" style="border:0;max-width:100%" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
       <p><button class="btn" id="copyemb" type="button">Copy embed code</button></p></details></section>
     <section class="section" id="gt" hidden aria-labelledby="h-gt"></section>
+    <section class="section" id="lg" hidden aria-labelledby="h-lg"></section>
     <section class="section" aria-labelledby="h-sim"><details class="sfold" id="simfold">
       <summary><h2 id="h-sim">Similar past trends</h2></summary>
       <p class="muted">Other trends whose last ${WINDOW} days had the closest shape to this one's (shape only, not size), and what they did in the ${FOLLOW} days after. These are analogies from the ${boot.rows.length} trends and ${n} days stored here, not forecasts.</p>
@@ -175,6 +178,37 @@ export default async function view(root: HTMLElement, params: Record<string, str
       ...Array.from({ length: n }, (_, i) => [dateAt(start, i).toISOString().slice(0, 10), a.index[i], series.wiki?.[i] ?? null, series.trends?.[i] ?? null, series.hn?.[i] ?? null]),
     ]),
   );
+  // A slide-ready image: the live chart plus a title line and a source line, so it is never an unlabelled picture.
+  root.querySelector('#png')!.addEventListener('click', () => {
+    const css = getComputedStyle(document.documentElement);
+    const k = canvas.width / Math.max(1, canvas.clientWidth);
+    const pad = 24 * k;
+    const head = 84 * k;
+    const foot = 44 * k;
+    const out = document.createElement('canvas');
+    out.width = canvas.width + pad * 2;
+    out.height = canvas.height + head + foot;
+    const g = out.getContext('2d')!;
+    const font = css.getPropertyValue('--font-ui').trim() || 'sans-serif';
+    g.fillStyle = css.getPropertyValue('--surface').trim() || '#fff';
+    g.fillRect(0, 0, out.width, out.height);
+    g.fillStyle = css.getPropertyValue('--text').trim() || '#000';
+    g.font = `600 ${28 * k}px ${font}`;
+    g.fillText(e.name, pad, pad + 26 * k);
+    g.fillStyle = css.getPropertyValue('--muted').trim() || '#555';
+    g.font = `500 ${15 * k}px ${font}`;
+    g.fillText(`${STAGE_LABEL[a.stage]} · window ${row.window} of 100 · ${peakText(row)}`, pad, pad + 54 * k);
+    g.drawImage(canvas, pad, head);
+    g.font = `500 ${13 * k}px ${font}`;
+    g.fillText(`Swell · attention index (1.0 = typical), data to ${fmtDate(dateAt(start, n - 1))} · Wikipedia, Google Trends, Hacker News · forecasts are estimates`, pad, out.height - 16 * k);
+    out.toBlob((blob) => {
+      if (!blob) return toast('Could not make the image');
+      const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `swell-${e.id}.png` });
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+      toast('Saved the chart');
+    });
+  });
   root.querySelector('#copyemb')!.addEventListener('click', () => {
     const box = root.querySelector<HTMLTextAreaElement>('#embcode')!;
     box.select();
@@ -198,6 +232,18 @@ export default async function view(root: HTMLElement, params: Record<string, str
         <div class="card"><h3>Related searches</h3><ul class="plain">${g.q.map((k) => `<li>${esc(k.q)}</li>`).join('') || '<li class="muted">None</li>'}</ul></div>
         <div class="card"><h3>Rising fastest</h3><ul class="plain">${g.r.map((k) => `<li>${esc(k.q)} <span class="muted">${esc(k.v)}</span></li>`).join('') || '<li class="muted">None</li>'}</ul></div></div>
       ${g.g.length ? `<h3 style="margin-top:var(--s5)">Where it is searched</h3><ul class="bars">${g.g.map((r) => `<li><span>${esc(r.c)}</span><i style="--w:${((r.v / top) * 100).toFixed(0)}%"></i><b>${r.v}</b></li>`).join('')}</ul><p class="muted fine">100 is the country searching it most, relative to its size.</p>` : ''}`;
+    host.hidden = false;
+  });
+
+  const LANG: Record<string, string> = { en: 'English', es: 'Spanish', de: 'German', fr: 'French', pt: 'Portuguese', ja: 'Japanese', ru: 'Russian', it: 'Italian', zh: 'Chinese', ar: 'Arabic', id: 'Indonesian' };
+  void regions().then((x) => {
+    const rows = x?.byId[e.id];
+    const host = root.querySelector<HTMLElement>('#lg');
+    if (!rows || rows.length < 2 || !host) return;
+    const total = rows.reduce((s, [, v]) => s + v, 0);
+    host.innerHTML = `<h2 id="h-lg">Which language communities are reading it</h2>
+      <p class="muted">Share of Wikipedia views in ${rows.length} language editions over the last ${x!.days} days. A language is not a country (Spanish covers Spain and Mexico, English covers many), so read it as a hint about where attention is, not a map.</p>
+      <ul class="bars">${rows.map(([l, v]) => `<li><span>${LANG[l] ?? l}</span><i style="--w:${((v / rows[0][1]) * 100).toFixed(0)}%"></i><b>${Math.round((v / total) * 100)}%</b></li>`).join('')}</ul>`;
     host.hidden = false;
   });
 

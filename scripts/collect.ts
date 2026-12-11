@@ -12,7 +12,8 @@ import { analyze, composite, medianScale } from '../src/core/lifecycle.ts';
 import { mentions, sameEntity, slug } from '../src/core/resolve.ts';
 import { SOURCES } from '../src/core/types.ts';
 import type { Chunk, ChunkEntity, Entity, IndexFile, RawSeries, Source } from '../src/core/types.ts';
-import { CATEGORIES, FILTER, SEED } from './seed.ts';
+import { ADULT, CATEGORIES, FILTER, SEED } from './seed.ts';
+import type { Verified } from './verify.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = join(ROOT, 'public', 'data');
@@ -21,7 +22,9 @@ const ARCHIVE = join(ROOT, 'data', 'archive');
 const HISTORY = 60;
 const KEEP = 120;
 const HORIZON = 7;
-const MAX_DETECTED = 160;
+const MAX_DETECTED = 200;
+// shortcut: Google Trends has no official API and throttles hard, so each run refreshes at most this many series, stalest first; upgrade to a paid/official source if complete daily coverage is needed.
+const TRENDS_BUDGET = 320;
 const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
 const trendsApi = createRequire(import.meta.url)('google-trends-api');
 
@@ -37,12 +40,33 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const missing = new Set<string>();
 const failures: Record<string, number> = {};
 
+// Wikimedia answers a burst of uncached requests with 429 and a retry-after, and keeps answering 429 while you keep asking.
+// So every Wikimedia call goes through one shared schedule: a minimum gap that doubles on a 429 and shrinks on success, and a pause that all workers honour together.
+const WIKIMEDIA = /(^|\.)(wikimedia|wikipedia|wikidata)\.org$/;
+let wmGap = 300;
+let wmNext = 0;
+let wmCoolUntil = 0;
+let wmStreak = 0;
+async function wmTurn(): Promise<void> {
+  const at = Math.max(Date.now(), wmNext, wmCoolUntil);
+  wmNext = at + wmGap;
+  if (at > Date.now()) await sleep(at - Date.now());
+}
+
 /** null = gave up. A 404 is remembered in `missing` so only truly absent pages are ever dropped. */
 async function http(url: string, tries = 5): Promise<Response | null> {
+  const paced = WIKIMEDIA.test(new URL(url).hostname);
   for (let i = 0; i < tries; i++) {
     try {
-      const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json, text/xml' } });
-      if (r.ok) return r;
+      if (paced) await wmTurn();
+      const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'application/json, text/xml' }, signal: AbortSignal.timeout(30000) }); // a stalled connection must fail and retry, never hang the whole run
+      if (r.ok) {
+        if (paced && ++wmStreak >= 20) {
+          wmGap = Math.max(150, Math.round(wmGap * 0.9));
+          wmStreak = 0;
+        }
+        return r;
+      }
       if (r.status === 404) {
         missing.add(url);
         return null;
@@ -50,6 +74,15 @@ async function http(url: string, tries = 5): Promise<Response | null> {
       failures[r.status] = (failures[r.status] ?? 0) + 1;
       if (r.status !== 429 && r.status < 500) return null;
       const told = Number(r.headers.get('retry-after'));
+      if (r.status === 429 && paced) {
+        wmStreak = 0;
+        wmGap = Math.min(2000, wmGap * 2);
+        wmCoolUntil = Math.max(wmCoolUntil, Date.now() + Math.min(told > 0 ? told : 10, 90) * 1000 + Math.random() * 500);
+        log(`wikimedia rate limit: pausing all requests ${Math.min(told > 0 ? told : 10, 90)}s, spacing now ${wmGap}ms (${limited + 1} so far)`);
+        i--; // a rate limit is not a failure of this request: wait out the shared pause and ask again (bounded below)
+        if (++limited > 400) return null;
+        continue;
+      }
       if (told > 0) {
         await sleep(Math.min(told, 30) * 1000);
         continue;
@@ -61,6 +94,7 @@ async function http(url: string, tries = 5): Promise<Response | null> {
   }
   return null;
 }
+let limited = 0; // total rate-limit answers this run: a hard stop so a blocked IP ends the run instead of waiting forever
 
 async function getWiki(title: string, start: string, end: string): Promise<DayMap | null> {
   const url = `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(title)}/daily/${compact(start)}00/${compact(end)}00`;
@@ -155,8 +189,8 @@ async function discover(end: string, known: Entity[], limit: number): Promise<En
   if (!top) return [];
   const wikiTop = ((await top.json()) as { items: { articles: { article: string }[] }[] }).items[0].articles
     .map((a) => a.article)
-    .filter((t) => !FILTER.test(t) && !t.includes(':'))
-    .slice(0, 300);
+    .filter((t) => !FILTER.test(t) && !ADULT.test(t) && !t.includes(':'))
+    .slice(0, 1000);
 
   const rss = await http('https://trends.google.com/trending/rss?geo=US');
   const trendNames = rss ? [...(await rss.text()).matchAll(/<title>([^<]+)<\/title>/g)].map((x) => x[1]).slice(1) : [];
@@ -190,6 +224,65 @@ async function discover(end: string, known: Entity[], limit: number): Promise<En
   });
 }
 
+// ---------- identity: what each page actually is ----------
+
+interface WikiPage {
+  title: string;
+  missing?: string;
+  description?: string;
+  pageprops?: { disambiguation?: string; wikibase_item?: string };
+}
+
+/** Asks Wikipedia what each page is. Returns the description and Wikidata id per entity id, and the ids whose page is a disambiguation page. */
+async function identify(list: Entity[]): Promise<{ info: Map<string, { desc: string; wd: string }>; ambiguous: Set<string> }> {
+  const info = new Map<string, { desc: string; wd: string }>();
+  const ambiguous = new Set<string>();
+  for (let i = 0; i < list.length; i += 40) {
+    const batch = list.slice(i, i + 40);
+    const titles = batch.map((e) => e.keys.wiki!.replaceAll('_', ' '));
+    const r = await http(`https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=description|pageprops&ppprop=disambiguation|wikibase_item&titles=${encodeURIComponent(titles.join('|'))}`, 3);
+    const text = r ? await r.text() : '';
+    if (!text.startsWith('{')) continue; // rate limited or down: identify them next run
+    const q = (JSON.parse(text) as { query?: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages?: Record<string, WikiPage> } }).query;
+    if (!q?.pages) continue;
+    const norm = new Map((q.normalized ?? []).map((x) => [x.from, x.to]));
+    const redir = new Map((q.redirects ?? []).map((x) => [x.from, x.to]));
+    const byTitle = new Map(Object.values(q.pages).map((p) => [p.title, p]));
+    batch.forEach((e, k) => {
+      let t = norm.get(titles[k]) ?? titles[k];
+      for (let hop = 0; hop < 3 && redir.has(t); hop++) t = redir.get(t)!;
+      const p = byTitle.get(t);
+      if (!p || p.missing !== undefined) return;
+      if (p.pageprops?.disambiguation !== undefined) ambiguous.add(e.id);
+      else info.set(e.id, { desc: p.description ?? '', wd: p.pageprops?.wikibase_item ?? '' });
+    });
+    await sleep(400);
+  }
+  return { info, ambiguous };
+}
+
+/** Adds the verified catalogue (scripts/verify.ts) to the registry. A trend already found automatically is promoted to curated, never duplicated. */
+function mergeVerified(registry: Entity[], end: string): number {
+  const verified = readJson<Verified[]>(join(ROOT, 'data', 'verified.json'), []);
+  const ids = new Set(registry.map((e) => e.id));
+  let added = 0;
+  for (const v of verified) {
+    const have = registry.find((e) => e.keys.wiki === v.wiki || sameEntity(e.name, v.name));
+    if (have) {
+      if (have.origin === 'detected') Object.assign(have, { origin: 'curated', category: v.category, name: v.name, keys: { ...have.keys, ...v.keys } });
+      have.desc ||= v.desc;
+      have.wd ||= v.wd;
+      continue;
+    }
+    let id = slug(v.name);
+    for (let k = 2; ids.has(id); k++) id = `${slug(v.name)}-${k}`;
+    ids.add(id);
+    registry.push({ id, name: v.name, category: v.category, origin: 'curated', firstSeen: end, keys: v.keys, scale: {}, desc: v.desc, wd: v.wd });
+    added++;
+  }
+  return added;
+}
+
 // ---------- main ----------
 
 async function main() {
@@ -210,11 +303,25 @@ async function main() {
     }));
     log('seeded registry with', registry.length, 'curated trends');
   }
+  log('added', mergeVerified(registry, end), 'verified trends to the registry');
+  registry = registry.filter((e) => e.origin === 'curated' || !ADULT.test(e.keys.wiki ?? e.name));
   // fill up to the cap quickly (history is back-filled, so a new trend is useful at once), then only churn a few a day
   const nDetected = registry.filter((e) => e.origin === 'detected').length;
   const fresh = await discover(end, registry, nDetected < MAX_DETECTED ? Math.min(60, MAX_DETECTED - nDetected + 10) : 10);
   log('discovered', fresh.map((e) => e.name).join(', ') || 'nothing new');
   registry.push(...fresh);
+  {
+    const todo = registry.filter((e) => e.keys.wiki && !e.desc);
+    const { info, ambiguous } = await identify(todo);
+    for (const e of todo) {
+      const i = info.get(e.id);
+      if (i) Object.assign(e, i);
+    }
+    // an auto-detected page that turned out to be a disambiguation page is not a trend; a curated one is a catalogue error, so say so loudly
+    for (const id of ambiguous) log('disambiguation page, dropping', id, registry.find((e) => e.id === id)?.origin === 'curated' ? '(CURATED: fix the catalogue)' : '');
+    registry = registry.filter((e) => !ambiguous.has(e.id));
+    log('identified', info.size, 'of', todo.length, 'pages');
+  }
 
   // previous history, by entity and source
   const prev = new Map<string, Record<Source, DayMap>>();
@@ -268,13 +375,18 @@ async function main() {
   }
   stats.wiki = [wikiOk.size, wikiTrends.length - wikiOk.size];
   let trendsDown = 0;
-  for (const e of registry) {
-    if (!e.keys.trends || trendsDown >= 4) continue;
-    let m = await getTrends(e.keys.trends, start, end);
+  const lastTrends = (id: string) => [...merged.get(id)!.trends.keys()].sort().pop() ?? '';
+  const queue = registry
+    .filter((e) => e.keys.trends)
+    .sort((a, b) => lastTrends(a.id).localeCompare(lastTrends(b.id)) || Number(a.origin === 'detected') - Number(b.origin === 'detected'))
+    .slice(0, TRENDS_BUDGET);
+  for (const e of queue) {
+    if (trendsDown >= 4) continue;
+    let m = await getTrends(e.keys.trends!, start, end);
     // Google answers a throttled call with an HTML page; one slow retry usually gets through.
     for (let again = 1; m === 'blocked' && again <= 2; again++) {
       await sleep(2500 * again + Math.random() * 1000);
-      m = await getTrends(e.keys.trends, start, end);
+      m = await getTrends(e.keys.trends!, start, end);
     }
     if (m === 'blocked') {
       trendsDown++; // four blocks in a row = rate-limited: stop and keep yesterday's values

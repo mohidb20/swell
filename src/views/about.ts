@@ -11,7 +11,7 @@ export default async function view(root: HTMLElement): Promise<View> {
     <p class="muted">Swell is a free, static site. A scheduled GitHub Action collects public data once a day, archives it in this repository as JSON, and rebuilds the site. There is no server, no account, no tracking.</p>
 
     <h2 id="data">Real data, not a demo</h2>
-    <p>Everything you see is real. <b>${boot.rows.length} trends</b> over <b>${boot.n} days</b> (index ${s.wiki.ok ? 'live' : 'degraded'}). ${boot.rows.filter((r) => r.origin === 'curated').length} were picked by hand; the rest were auto-detected because they surged on Wikipedia's most-viewed list and were also mentioned on Google's trending feed or the Hacker News front page. History is short: 60 days, because that is what was backfilled on day one. It grows by one day per day.</p>
+    <p>Everything you see is real. <b>${boot.rows.length} trends</b> over <b>${boot.n} days</b> (index ${s.wiki.ok ? 'live' : 'degraded'}). ${boot.rows.filter((r) => r.origin === 'curated').length} were picked by hand and checked against Wikipedia (the page exists, is not a disambiguation page, and gets enough daily views to be a stable signal); the rest were auto-detected because they surged on Wikipedia's most-viewed list and were also mentioned on Google's trending feed or the Hacker News front page. Each trend holds up to 120 days of daily history; it grows by one day per day until it reaches that cap.</p>
 
     <h2 id="sources">Sources and their limits</h2>
     <ul>
@@ -44,15 +44,28 @@ export default async function view(root: HTMLElement): Promise<View> {
     <h2 id="topic">What a search adds</h2>
     <p>Beyond the views history, a search asks Wikidata what the topic is. For an upcoming film, game or album it counts down to the release and compares the run-up with about a dozen past titles of similar global reach (a catalogue the daily job rebuilds weekly), reporting the typical peak and when it came. It also charts worldwide news coverage (GDELT) and compares Wikipedia language editions. Tracked trends additionally show Google Trends related searches and the countries searching most. The <a href="${BASE}markets/">crypto page</a> puts CoinGecko prices beside Wikipedia attention and reports whether changes in interest line up with changes in price, as a description of the last year and not a signal.</p>
 
+    <h2 id="health">Data health</h2>
+    <p>Every daily collection is audited before it is published: ids are unique, every series fits the grid, values are finite, the data is current, forecasts in the ledger are consistent, and a sample of trends is re-fetched from Wikipedia and compared with what is stored. If a check fails, that day's data is not published. Every trend page also carries a data-quality grade (volume, gaps, number of sources, isolated spikes that may be automated traffic).</p>
+    <div id="healthbox" class="card"><p class="muted">Loading the latest audit&hellip;</p></div>
+
     <h2 id="open">Open data</h2>
     <p>Everything the site reads is a plain file you can use. <a href="${BASE}data/index.json">index.json</a> lists the trends, <code>data/chunks/&lt;category&gt;.json</code> holds each trend's daily series from every source, <a href="${BASE}data/ledger.json">ledger.json</a> is the full forecast record, <a href="${BASE}data/extras.json">extras.json</a> has the Google Trends related searches and trending lists, and <a href="${BASE}data/releases.json">releases.json</a> is the past-release catalogue. The lists and trend pages have a CSV download, and <a href="${BASE}feed.xml">feed.xml</a> is an Atom feed of the trends with the most climb left. Wikipedia and Wikimedia data are CC0 or CC BY-SA; Google Trends values are Google's, shared here as relative figures.</p>
 
     <h2 id="keys">Keyboard</h2>
-    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>o</kbd>, <kbd>p</kbd>, <kbd>b</kbd>, <kbd>e</kbd>, <kbd>m</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>s</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, opportunity map, peak calendar, brief, search, crypto, compare, digest, landscape, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
+    <ul><li><kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>K</kbd> or <kbd>/</kbd>: command palette</li><li><kbd>g</kbd> then <kbd>w</kbd>, <kbd>o</kbd>, <kbd>p</kbd>, <kbd>b</kbd>, <kbd>e</kbd>, <kbd>m</kbd>, <kbd>c</kbd>, <kbd>d</kbd>, <kbd>l</kbd>, <kbd>a</kbd>: wave, opportunity map, peak calendar, brief, search, crypto, compare, digest, ledger, about</li><li><kbd>t</kbd>: switch theme</li><li>In the list and charts: arrow keys, <kbd>Home</kbd>, <kbd>End</kbd></li></ul>
 
     <h2 id="privacy">Privacy</h2>
     <p>No cookies and no analytics. Browsing the stored trends makes no third-party requests. Searching sends what you type to Wikipedia and Wikidata, the news index GDELT, and, on the crypto page, CoinGecko, as any search on those sites would. The only things stored in your browser are your theme choice, your watchlist, a snapshot of trend stages for the &ldquo;since you last looked&rdquo; line, and the offline cache.</p>
   </article><nav class="toc" aria-label="On this page"></nav></div>`;
+  void fetch(`${BASE}data/health.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((h: { checkedAt: string; trends: number; ok: boolean; checks: { name: string; ok: boolean; warn?: boolean; detail: string }[] } | null) => {
+      const box = root.querySelector('#healthbox')!;
+      if (!h) return void (box.innerHTML = '<p class="muted">No audit result is available.</p>');
+      box.innerHTML = `<p><b>${h.ok ? 'All checks passed' : 'Checks failed'}</b> on the last audit (${h.checkedAt.slice(0, 16).replace('T', ' ')} UTC, ${h.trends} trends).</p>
+        <ul class="plain">${h.checks.map((c) => `<li><b class="${c.ok ? 'good' : c.warn ? '' : 'bad'}">${c.ok ? 'Pass' : c.warn ? 'Note' : 'Fail'}</b> ${c.name}: <span class="muted">${c.detail.replace(/</g, '&lt;')}</span></li>`).join('')}</ul>`;
+    })
+    .catch(() => undefined);
   root.querySelector('.toc')!.innerHTML = `<b>On this page</b>${[...root.querySelectorAll('h2[id]')].map((h) => `<a href="#${h.id}">${h.textContent}</a>`).join('')}`;
   return { title: 'How Swell works · Swell' };
 }

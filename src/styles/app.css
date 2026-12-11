@@ -1132,35 +1132,6 @@ progress {
   accent-color: var(--accent);
 }
 
-/* ---------- landscape ---------- */
-.stage3d {
-  position: relative;
-  border-radius: var(--r2);
-  background: var(--surface);
-  box-shadow: var(--raised);
-  overflow: hidden;
-}
-.stage3d canvas {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  min-height: 18rem;
-  touch-action: none;
-  cursor: grab;
-}
-.stage3d + p {
-  margin-top: var(--s3);
-}
-.stage3d .tip {
-  transform: none;
-}
-.legend-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s2) var(--s4);
-  font-size: var(--step--1);
-}
-
 /* ---------- prose ---------- */
 .prose {
   max-width: var(--measure);

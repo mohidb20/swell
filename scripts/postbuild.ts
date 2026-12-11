@@ -10,6 +10,7 @@ import { Resvg } from '@resvg/resvg-js';
 import wawoff2 from 'wawoff2';
 import { peakText, STAGE_LABEL } from '../src/app/format.ts';
 import { analyze } from '../src/core/lifecycle.ts';
+import { quadrant, xOf } from '../src/core/map.ts';
 import type { Analysis, Chunk, IndexFile, Stage } from '../src/core/types.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -24,10 +25,10 @@ const put = (rel: string, data: string | Buffer) => {
 };
 
 const index: IndexFile = JSON.parse(readFileSync(join(DIST, 'data', 'index.json'), 'utf8'));
-const analyses = new Map<string, { a: Analysis; name: string; category: string; start: string; n: number }>();
+const analyses = new Map<string, { a: Analysis; name: string; category: string; catId: string; start: string; n: number; about: string; wd: string }>();
 for (const c of index.categories.filter((c) => c.count)) {
   const chunk: Chunk = JSON.parse(readFileSync(join(DIST, 'data', 'chunks', `${c.id}.json`), 'utf8'));
-  for (const e of chunk.entities) analyses.set(e.id, { a: analyze(e, chunk.n), name: e.name, category: c.label, start: chunk.start, n: chunk.n });
+  for (const e of chunk.entities) analyses.set(e.id, { a: analyze(e, chunk.n), name: e.name, category: c.label, catId: c.id, start: chunk.start, n: chunk.n, about: e.desc ?? '', wd: e.wd ?? '' });
 }
 
 // ---- fonts for the card renderer (resvg reads TTF, the web fonts are WOFF2) ----
@@ -86,6 +87,36 @@ const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" 
   <text x="72" y="590" font-family="Inter Tight" font-weight="600" font-size="24" fill="#636366">${analyses.size} trends · real data · public forecast ledger</text></svg>`;
 
 put('og/home.png', render(home));
+
+const zone = (a: Analysis) => {
+  const x = xOf(a.stage, a.phase);
+  return x == null ? 'steady' : quadrant(x, a.level); // steady trends have no wave, so they are on no map
+};
+/** A share card for a page that is about a set of trends, not one: a title and a row of big numbers taken from the data. */
+function statCard(kicker: string, title: string, stats: [string, string][], note: string): string {
+  const w = Math.floor(1056 / Math.max(1, stats.length));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#f5f5f7"/>
+    <path d="M72 92c18 0 22-44 40-44s22 44 40 44 22-26 36-26" fill="none" stroke="#1d1d1f" stroke-width="7" stroke-linecap="round"/>
+    <text x="236" y="90" font-family="Inter Tight" font-weight="800" font-size="52" fill="#1d1d1f">Swell</text>
+    <text x="72" y="196" font-family="Inter Tight" font-weight="600" font-size="24" fill="#636366" letter-spacing="4">${esc(kicker.toUpperCase())}</text>
+    <text x="72" y="290" font-family="Inter Tight" font-weight="800" font-size="${Math.min(96, Math.floor(1700 / Math.max(10, title.length)))}" fill="#1d1d1f">${esc(title)}</text>
+    ${stats.map(([v, l], i) => `<text x="${72 + i * w}" y="470" font-family="Inter Tight" font-weight="800" font-size="120" fill="#1d1d1f">${esc(v)}</text><text x="${74 + i * w}" y="512" font-family="Inter Tight" font-weight="600" font-size="24" fill="#636366" letter-spacing="3">${esc(l.toUpperCase())}</text>`).join('')}
+    <text x="72" y="600" font-family="Inter Tight" font-weight="600" font-size="20" fill="#636366">${esc(note)}</text></svg>`;
+}
+{
+  const live = [...analyses.values()];
+  const n = (z: string, list = live) => String(list.filter((v) => zone(v.a) === z).length);
+  const dated = live.filter((v) => v.a.daysToPeak);
+  const note = `Data as of ${index.updated.slice(0, 10)} · Wikipedia, Google Trends, Hacker News`;
+  put('og/map.png', render(statCard('Opportunity map', 'Which trends are worth acting on?', [[n('act'), 'Act now'], [n('watch'), 'Watch'], [n('late'), 'Late'], [n('skip'), 'Skip']], note)));
+  put('og/calendar.png', render(statCard('Peak calendar', 'When does each trend peak?', [[String(dated.length), 'Coming peaks'], [String(dated.filter((v) => v.a.daysToPeak!.mid <= 7).length), 'Within a week'], [String(dated.filter((v) => v.a.daysToPeak!.low >= 5).length), 'Reachable in 5 days']], note)));
+  put('og/brief.png', render(statCard('Trend brief', 'A one-page brief you can send', [[n('act'), 'Act now'], [n('watch'), 'Watch'], [n('late'), 'Late']], note)));
+  for (const c of index.categories.filter((c) => c.count)) {
+    const mine = live.filter((v) => v.catId === c.id);
+    const stages = (['emerging', 'rising', 'peaking', 'fading'] as Stage[]).map((st) => [String(mine.filter((v) => v.a.stage === st).length), STAGE_LABEL[st]] as [string, string]);
+    put(`og/c-${c.id}.png`, render(statCard(`${mine.length} trends`, c.label, stages, note)));
+  }
+}
 for (const id of analyses.keys()) put(`og/${id}.png`, render(card(id)));
 
 // ---- icons ----
@@ -115,19 +146,35 @@ page('explore/', 'Search any topic · Swell', 'Look up any Wikipedia topic: how 
 page('markets/', 'Crypto: price next to attention · Swell', 'Crypto prices beside Wikipedia attention, and whether interest moves before the price.', 'home');
 page('compare/', 'Compare trends · Swell', 'Put up to four trends on one axis, by date or aligned on each trend\u2019s peak.', 'home');
 page('digest/', 'Weekly digest · Swell', 'What moved on the lifecycle wave in the last seven days, and how last week\u2019s calls turned out.', 'home');
-page('map/', 'Opportunity map: which trends to act on \u00b7 Swell', 'Every tracked trend plotted by where it is on its wave and how far above normal its attention is, sorted into act now, watch, late and skip.', 'home');
-page('calendar/', 'Peak calendar: when each trend peaks \u00b7 Swell', 'When each trend is expected to peak, with the range, and which peaks you can still reach given how long your content takes to publish.', 'home');
-page('brief/', 'Trend brief \u00b7 Swell', 'A one-page brief that sorts trends into act now, watch and late, ready to copy, download or print.', 'home');
-page('landscape/', 'Trend landscape · Swell', 'All tracked trends as terrain: category, lifecycle phase and attention.', 'home');
+page('map/', 'Opportunity map: which trends to act on \u00b7 Swell', 'Every tracked trend plotted by where it is on its wave and how far above normal its attention is, sorted into act now, watch, late and skip.', 'map');
+page('calendar/', 'Peak calendar: when each trend peaks \u00b7 Swell', 'When each trend is expected to peak, with the range, and which peaks you can still reach given how long your content takes to publish.', 'calendar');
+page('brief/', 'Trend brief \u00b7 Swell', 'A one-page brief that sorts trends into act now, watch and late, ready to copy, download or print.', 'brief');
 page('about/', 'How Swell works · Swell', 'Sources, the attention index, the window score, forecasting method and known weaknesses.', 'home');
+const lastmodDay = index.updated.slice(0, 10);
 const day = (start: string, i: number) => new Date(Date.parse(start) + i * 864e5).toISOString().slice(0, 10);
-for (const [id, { a, name, category, start, n }] of analyses) {
+for (const [id, { a, name, category, start, n, about, wd }] of analyses) {
   const row = { stage: a.stage, daysToPeak: a.daysToPeak, daysSincePeak: a.daysSincePeak };
   const asOf = day(start, n - 1);
-  const body = `<p><a href="${SITE}">All trends</a></p><h1>${esc(name)}</h1><p>${esc(name)} is a trend in ${esc(category)}. As of ${asOf} it is ${STAGE_LABEL[a.stage].toLowerCase()}: ${esc(peakText(row).toLowerCase())}. Its window score is ${a.window} out of 100, where 100 means most of the climb is still ahead and 0 means none is left to act on.</p><ul><li>Stage: ${STAGE_LABEL[a.stage]}</li><li>Window score: ${a.window} of 100</li><li>Attention: ${a.level.toFixed(1)} times its normal level</li><li>Forecast confidence: ${a.confidence}</li></ul><p>Attention is an index built from Wikipedia pageviews, Google Trends and Hacker News stories, covering ${day(start, 0)} to ${asOf}. Forecasts are estimates, and Swell scores its own past forecasts in a <a href="${SITE}ledger/">public ledger</a>. <a href="${SITE}about/">How it is computed</a>.</p>`;
-  const ld = [{ '@context': 'https://schema.org', '@type': 'Dataset', name: `${name}: attention index and lifecycle stage`, description: `Daily attention index for ${name} from Wikipedia pageviews, Google Trends and Hacker News, with its lifecycle stage, window score and 14-day forecast band.`, url: `${SITE}t/${id}/`, creator: org, dateModified: index.updated, temporalCoverage: `${day(start, 0)}/${asOf}`, variableMeasured: ['Attention index (1.0 = typical)', 'Window score (0-100)', 'Lifecycle stage'], isBasedOn: ['https://wikimedia.org/api/rest_v1/', 'https://trends.google.com/', 'https://hn.algolia.com/api'] }];
+  const body = `<p><a href="${SITE}">All trends</a></p><h1>${esc(name)}</h1><p>${esc(name)}${about ? ` (${esc(about)})` : ''} is a trend in ${esc(category)}. As of ${asOf} it is ${STAGE_LABEL[a.stage].toLowerCase()}: ${esc(peakText(row).toLowerCase())}. Its window score is ${a.window} out of 100, where 100 means most of the climb is still ahead and 0 means none is left to act on.</p><ul><li>Stage: ${STAGE_LABEL[a.stage]}</li><li>Window score: ${a.window} of 100</li><li>Attention: ${a.level.toFixed(1)} times its normal level</li><li>Forecast confidence: ${a.confidence}</li></ul><p>Attention is an index built from Wikipedia pageviews, Google Trends and Hacker News stories, covering ${day(start, 0)} to ${asOf}. Forecasts are estimates, and Swell scores its own past forecasts in a <a href="${SITE}ledger/">public ledger</a>. <a href="${SITE}about/">How it is computed</a>.</p>`;
+  const ld = [{ '@context': 'https://schema.org', '@type': 'Dataset', name: `${name}: attention index and lifecycle stage`, description: `${about ? `${name}: ${about}. ` : ''}Daily attention index for ${name} from Wikipedia pageviews, Google Trends and Hacker News, with its lifecycle stage, window score and 14-day forecast band.`, url: `${SITE}t/${id}/`, creator: org, ...(wd ? { about: { '@type': 'Thing', name, ...(about ? { description: about } : {}), sameAs: `https://www.wikidata.org/entity/${wd}` } } : {}), dateModified: index.updated, temporalCoverage: `${day(start, 0)}/${asOf}`, variableMeasured: ['Attention index (1.0 = typical)', 'Window score (0-100)', 'Lifecycle stage'], isBasedOn: ['https://wikimedia.org/api/rest_v1/', 'https://trends.google.com/', 'https://hn.algolia.com/api'] }];
   page(`t/${id}/`, `${name}: ${STAGE_LABEL[a.stage]}, window ${a.window} · Swell`, `${name} is ${STAGE_LABEL[a.stage].toLowerCase()}. ${peakText(row)}. Window score ${a.window} of 100, with history, forecast band and source breakdown.`, id, body, ld);
 }
+const rowLine = (id: string, { a, name, about }: { a: Analysis; name: string; about: string }) =>
+  `<li><a href="${SITE}t/${id}/">${esc(name)}</a>${about ? ` (${esc(about)})` : ''}: ${STAGE_LABEL[a.stage].toLowerCase()}, window score ${a.window} of 100, ${esc(peakText({ stage: a.stage, daysToPeak: a.daysToPeak, daysSincePeak: a.daysSincePeak }))}</li>`;
+for (const c of index.categories.filter((c) => c.count)) {
+  const mine = [...analyses].filter(([, v]) => v.catId === c.id).sort((x, y) => y[1].a.window - x[1].a.window || y[1].a.level - x[1].a.level);
+  const act = mine.filter(([, v]) => zone(v.a) === 'act');
+  page(
+    `c/${c.id}/`,
+    `${c.label}: trends by lifecycle stage \u00b7 Swell`,
+    `${mine.length} ${c.label} trends with their lifecycle stage and window score, ${act.length} worth acting on now. Updated ${lastmodDay}.`,
+    `c-${c.id}`,
+    `<h1>${esc(c.label)}</h1><p>${mine.length} trends tracked, ${act.length} in the act-now zone as of ${lastmodDay}.</p><ol>${mine.slice(0, 60).map(([id, v]) => rowLine(id, v)).join('')}</ol><p><a href="${SITE}feed/${c.id}.xml">Atom feed for ${esc(c.label)}</a> \u00b7 <a href="${SITE}map/?cat=${c.id}">Opportunity map</a></p>`,
+    [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: `${c.label} trends`, url: `${SITE}c/${c.id}/`, isPartOf: { '@type': 'WebSite', name: 'Swell', url: SITE }, mainEntity: { '@type': 'ItemList', numberOfItems: mine.length, itemListElement: mine.slice(0, 20).map(([id, v], i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE}t/${id}/`, name: v.name })) } }],
+  );
+}
+// the 3D landscape was retired; old links go to the opportunity map, which answers the same question
+put('landscape/index.html', `<!doctype html><html lang="en"><head><meta charset="utf-8" /><title>Moved to the opportunity map</title><meta http-equiv="refresh" content="0;url=${SITE}map/" /><link rel="canonical" href="${SITE}map/" /><meta name="robots" content="noindex" /></head><body><p>The landscape was replaced by the <a href="${SITE}map/">opportunity map</a>.</p></body></html>`);
 copyFileSync(join(DIST, 'index.html'), join(DIST, '404.html'));
 
 // ---- embeddable widget: one small standalone page per trend, for an <iframe> on someone else's site ----
@@ -169,7 +216,8 @@ Swell is an open-source portfolio project, not financial advice. Data is rebuilt
 - [Weekly digest](${SITE}digest/): what changed stage in the last seven days
 - [Forecast ledger](${SITE}ledger/): every forecast Swell made, scored against what happened, misses included
 - [How it works](${SITE}about/): sources, the attention index, the window score, forecasting method and known weaknesses
-- [Atom feed](${SITE}feed.xml)
+- [Atom feed](${SITE}feed.xml), [act-now feed](${SITE}feed/act-now.xml), and one feed per category at ${SITE}feed/<category>.xml
+- Category pages at ${SITE}c/<category>/ list every trend in that category
 
 ## Trends with the most climb left (${index.updated.slice(0, 10)})
 
@@ -189,7 +237,7 @@ Wikimedia pageviews API, Google Trends, Hacker News (Algolia) API.
 
 // ---- crawlers ----
 const lastmod = index.updated.slice(0, 10);
-const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'map/', 'calendar/', 'brief/', 'landscape/', 'about/', ...[...analyses.keys()].map((id) => `t/${id}/`)];
+const urls = ['', 'explore/', 'markets/', 'compare/', 'digest/', 'ledger/', 'map/', 'calendar/', 'brief/', 'about/', ...index.categories.filter((c) => c.count).map((c) => `c/${c.id}/`), ...[...analyses.keys()].map((id) => `t/${id}/`)];
 put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${lastmod}</lastmod></url>`).join('')}</urlset>\n`);
 // ---- feed: one entry per data day, the trends with the most climb left ----
 const best = [...analyses].filter(([, { a }]) => a.window > 0).sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 8);
@@ -198,6 +246,15 @@ put('feed.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom"><title>Swell: trends with room left</title><id>${SITE}</id><updated>${when}</updated><link href="${SITE}" /><link rel="self" href="${SITE}feed.xml" />
 <entry><title>${esc(`Swell, ${when.slice(0, 10)}: ${best.length} trends still climbing`)}</title><id>${SITE}#${when.slice(0, 10)}</id><updated>${when}</updated><link href="${SITE}" />
 <content type="html">${esc(`<ol>${best.map(([id, { a, name }]) => `<li><a href="${SITE}t/${id}/">${esc(name)}</a>: ${STAGE_LABEL[a.stage]}, window ${a.window}, ${peakText({ stage: a.stage, daysToPeak: a.daysToPeak, daysSincePeak: a.daysSincePeak })}</li>`).join('')}</ol>`)}</content></entry></feed>\n`);
+// one feed per category plus one for everything worth acting on, so a team can subscribe to just its own area
+const feed = (file: string, title: string, list: typeof best) =>
+  put(file, `<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"><title>${esc(title)}</title><id>${SITE}${file}</id><updated>${when}</updated><link href="${SITE}" /><link rel="self" href="${SITE}${file}" />
+${list.length ? `<entry><title>${esc(`${title}, ${when.slice(0, 10)}: ${list.length} trend${list.length === 1 ? '' : 's'}`)}</title><id>${SITE}${file}#${when.slice(0, 10)}</id><updated>${when}</updated><link href="${SITE}" />
+<content type="html">${esc(`<ol>${list.map(([id, v]) => rowLine(id, v)).join('')}</ol>`)}</content></entry>` : ''}</feed>\n`);
+for (const c of index.categories.filter((c) => c.count))
+  feed(`feed/${c.id}.xml`, `Swell: ${c.label}, trends with room left`, [...analyses].filter(([, v]) => v.catId === c.id && v.a.window > 0).sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 10));
+feed('feed/act-now.xml', 'Swell: act-now trends', [...analyses].filter(([, v]) => zone(v.a) === 'act').sort((x, y) => y[1].a.window - x[1].a.window).slice(0, 25));
 put('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
 
 // ---- service worker ----
@@ -210,7 +267,7 @@ const files: string[] = [];
     } else if (/\.(js|css|woff2|json|svg|png|webmanifest)$/.test(f) && f !== 'sw.js') files.push(relative(DIST, p).replaceAll('\\', '/'));
   }
 })(DIST);
-const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'map/', 'calendar/', 'brief/', 'landscape/', 'about/'];
+const shellFiles = ['', 'explore/', 'markets/', 'ledger/', 'compare/', 'digest/', 'map/', 'calendar/', 'brief/', 'about/'];
 const version = createHash('sha1').update(files.map((f) => f + statSync(join(DIST, f)).size).join()).digest('hex').slice(0, 10);
 put(
   'sw.js',

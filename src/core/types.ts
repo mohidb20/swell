@@ -15,6 +15,10 @@ export interface Entity {
   keys: Partial<Record<Source, string>>;
   /** Frozen at registration: the typical (median) raw level per source. Index 1.0 = typical. */
   scale: Partial<Record<Source, number>>;
+  /** Wikipedia's one-line description of the page ("2026 film by Denis Villeneuve"), which also tells a reader whether the page is the thing they meant. */
+  desc?: string;
+  /** Wikidata item, the stable identity of the thing across languages. */
+  wd?: string;
 }
 
 export type RawSeries = Partial<Record<Source, (number | null)[]>>;

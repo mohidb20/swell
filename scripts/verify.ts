@@ -1,0 +1,143 @@
+/**
+ * Verifies scripts/candidates.txt against the live Wikipedia API and writes data/verified.json.
+ * A trend is accepted only if its page exists, is not a disambiguation page, is not a duplicate of another candidate,
+ * and gets enough daily views over the last 90 days to be a stable signal. Run: npm run verify
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const UA = 'swell-trend-tracker/0.1 (open-source portfolio project; GitHub Pages)';
+const MIN_MEDIAN = 150; // views/day: below this a single editor or crawler can fake a "trend"
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+interface Cand {
+  name: string;
+  category: string;
+  wiki: string;
+  trends: string;
+  hn: string;
+}
+export interface Verified {
+  name: string;
+  category: string;
+  wiki: string;
+  desc: string;
+  wd: string;
+  median: number;
+  keys: { wiki: string; trends: string; hn?: string };
+}
+
+/** Polite: honours retry-after on 429, and never gives up on a rate limit (the limit is ours to wait out). */
+async function getJson<T>(url: string): Promise<T | null> {
+  for (let i = 0; i < 8; i++) {
+    try {
+      const r = await fetch(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(30000) });
+      if (r.ok) {
+        const text = await r.text();
+        // the action API answers a rate limit with 200 and plain text
+        if (text.startsWith('You are making too many requests')) throw new Error('limited');
+        return JSON.parse(text) as T;
+      }
+      if (r.status === 404) return null;
+      const told = Number(r.headers.get('retry-after'));
+      if (r.status === 429 && told > 0) {
+        await sleep(Math.min(told, 120) * 1000);
+        continue;
+      }
+    } catch {
+      /* retry */
+    }
+    await sleep(Math.min(60000, 4000 * 2 ** i));
+  }
+  return null;
+}
+
+const cands: Cand[] = readFileSync(join(ROOT, 'scripts', 'candidates.txt'), 'utf8')
+  .split(/\r?\n/)
+  .filter((l) => l.trim() && !l.startsWith('#'))
+  .map((l) => {
+    const [name, category, wiki, trends, hn] = l.split('|').map((s) => s.trim());
+    return { name, category, wiki, trends: trends || name, hn: hn ?? '' };
+  });
+
+interface Page {
+  title: string;
+  missing?: string;
+  description?: string;
+  pageprops?: { disambiguation?: string; wikibase_item?: string };
+}
+interface Q {
+  query: { normalized?: { from: string; to: string }[]; redirects?: { from: string; to: string }[]; pages: Record<string, Page> };
+}
+
+const info = new Map<string, Page>(); // input title -> final page
+for (let i = 0; i < cands.length; i += 40) {
+  const batch = cands.slice(i, i + 40);
+  const url = `https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=description|pageprops&ppprop=disambiguation|wikibase_item&titles=${encodeURIComponent(batch.map((c) => c.wiki).join('|'))}`;
+  const q = await getJson<Q>(url);
+  if (!q) throw new Error('Wikipedia API unreachable');
+  const norm = new Map((q.query.normalized ?? []).map((n) => [n.from, n.to]));
+  const redir = new Map((q.query.redirects ?? []).map((n) => [n.from, n.to]));
+  const byTitle = new Map(Object.values(q.query.pages).map((p) => [p.title, p]));
+  for (const c of batch) {
+    let t = norm.get(c.wiki) ?? c.wiki;
+    for (let hop = 0; hop < 3 && redir.has(t); hop++) t = redir.get(t)!;
+    const p = byTitle.get(t);
+    if (p) info.set(c.wiki, p);
+  }
+  await sleep(300);
+}
+
+const end = new Date(Date.now() - 864e5).toISOString().slice(0, 10).replaceAll('-', '');
+const start = new Date(Date.now() - 91 * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
+const out: Verified[] = [];
+const rejected: string[] = [];
+const seen = new Map<string, string>();
+const seenName = new Set<string>();
+for (const c of cands) {
+  const p = info.get(c.wiki);
+  if (!p || p.missing !== undefined) {
+    rejected.push(`${c.name}: page "${c.wiki}" not found`);
+    continue;
+  }
+  if (p.pageprops?.disambiguation !== undefined) {
+    rejected.push(`${c.name}: "${p.title}" is a disambiguation page`);
+    continue;
+  }
+  if (seen.has(p.title) || seenName.has(c.name)) {
+    rejected.push(`${c.name}: duplicate of ${seen.get(p.title) ?? c.name}`);
+    continue;
+  }
+  const key = p.title.replaceAll(' ', '_');
+  const v = await getJson<{ items: { views: number }[] }>(
+    `https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/${encodeURIComponent(key)}/daily/${start}00/${end}00`,
+  );
+  await sleep(350);
+  if (out.length % 25 === 0) console.log('verified', out.length, 'so far');
+  const views = (v?.items ?? []).map((x) => x.views).sort((a, b) => a - b);
+  const median = views.length ? views[Math.floor(views.length / 2)] : 0;
+  if (views.length < 60) {
+    rejected.push(`${c.name}: only ${views.length} days of views`);
+    continue;
+  }
+  if (median < MIN_MEDIAN) {
+    rejected.push(`${c.name}: median ${median} views/day is too low to be a stable signal`);
+    continue;
+  }
+  seen.set(p.title, c.name);
+  seenName.add(c.name);
+  out.push({
+    name: c.name,
+    category: c.category,
+    wiki: key,
+    desc: p.description ?? '',
+    wd: p.pageprops?.wikibase_item ?? '',
+    median,
+    keys: { wiki: key, trends: c.trends, ...(c.hn ? { hn: c.hn } : {}) },
+  });
+}
+writeFileSync(join(ROOT, 'data', 'verified.json'), JSON.stringify(out, null, 1) + '\n');
+console.log(`accepted ${out.length} of ${cands.length}`);
+for (const r of rejected) console.log('  rejected', r);
