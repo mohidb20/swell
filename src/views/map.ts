@@ -1,9 +1,10 @@
 import '../styles/map.css';
 import { BASE, load } from '../app/engine.ts';
 import type { Row } from '../app/engine.ts';
-import { ago as agoIso, esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { ago as agoIso, downloadCsv, esc, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
-import { BIG, quadrant, ticks, xOf, yOf } from '../core/map.ts';
+import { BIG, neighbour, quadrant, ticks, xOf, yOf } from '../core/map.ts';
 import type { Quadrant } from '../core/map.ts';
 
 interface Pt {
@@ -33,9 +34,11 @@ export default async function view(root: HTMLElement): Promise<View> {
     if (x == null) steady++;
     else all.push({ r, x, y: yOf(r.level), q: quadrant(x, r.level) });
   }
-  let cat = 'all';
-  let q: Quadrant | null = null;
-  let sel: Pt | null = null;
+  // The page state lives in the address, so a link to the map is a link to this exact view.
+  const qs = new URLSearchParams(location.search);
+  let cat = cats.some((c) => c.id === qs.get('cat')) ? qs.get('cat')! : 'all';
+  let q: Quadrant | null = ORDER.find((k) => k === qs.get('zone')) ?? null;
+  let sel: Pt | null = all.find((p) => p.r.id === qs.get('t')) ?? null;
   let showAll = false;
 
   root.innerHTML = `
@@ -48,11 +51,12 @@ export default async function view(root: HTMLElement): Promise<View> {
     <div class="toolbar"><label class="catpick muted">Category
       <select id="cat"><option value="all">All categories</option>${cats.map((c) => `<option value="${c.id}">${esc(c.label)}</option>`).join('')}</select></label>
       <span class="muted" id="count" role="status"></span></div>
-    <div class="mapbox" id="mapbox"><div id="plot"></div><div class="tip" id="tip" hidden></div></div>
+    <p class="sr" id="plot-help">Arrow keys move between dots, Enter opens the selected trend, Escape clears the selection.</p>
+    <div class="mapbox" id="mapbox"><div id="plot" tabindex="0" aria-describedby="plot-help"></div><div class="tip" id="tip" hidden></div></div>
     <div class="pick" id="pick" aria-live="polite"></div>
     <section class="section" aria-labelledby="h-t"><h2 id="h-t" style="font-size:var(--step-2)">The trends on this map</h2>
       <div class="scroll-x" tabindex="0" role="region" aria-label="Trends on the map, scrolls sideways"><table class="ltable"><thead><tr><th>Trend</th><th>Stage</th><th>Attention</th><th>Window</th><th>Timing</th></tr></thead><tbody id="tb"></tbody></table></div>
-      <p><button class="btn" id="more" type="button" hidden></button></p></section>
+      <p class="row"><button class="btn" id="more" type="button" hidden></button> <button class="btn" id="csv" type="button">Download this list as CSV</button></p></section>
     <p class="muted fine">Data: Wikipedia pageviews, Google Trends and Hacker News, ${boot.index.mode === 'live' ? 'updated' : 'demo data, last built'} ${esc(agoIso(boot.index.updated))}. Attention is each trend's recent level against its own normal (1× = normal), not against other trends. "Big" means ${BIG}× normal or more; the early/late split is the boundary between the rising and peaking stages. ${steady} steady trends have no wave to place, so they are not drawn (they are on the <a href="${BASE}">home list</a>). Stages and the window score are estimates: <a href="${BASE}about/#window">how they are computed</a>.</p>`;
 
   const plot = root.querySelector<HTMLElement>('#plot')!;
@@ -160,7 +164,16 @@ export default async function view(root: HTMLElement): Promise<View> {
     pickEl.innerHTML = `<div class="pinned"><div><strong>${esc(r.name)}</strong> ${stageBadge(r.stage)}<br><span class="muted">${esc(catLabel.get(r.category) ?? '')} · ${r.level.toFixed(1)}× normal attention · window ${r.window} of 100 · ${esc(peakText(r))} · <b>${ADVICE[sel.q].name}</b></span></div><a class="btn" href="${BASE}t/${r.id}/">Open this trend</a></div>`;
   }
 
+  function sync() {
+    const p = new URLSearchParams();
+    if (cat !== 'all') p.set('cat', cat);
+    if (q) p.set('zone', q);
+    if (sel) p.set('t', sel.r.id);
+    history.replaceState(null, '', location.pathname + (String(p) ? `?${p}` : ''));
+  }
+
   function refresh() {
+    sync();
     cards();
     drawPlot();
     table();
@@ -195,6 +208,22 @@ export default async function view(root: HTMLElement): Promise<View> {
   plot.addEventListener('click', (e) => {
     const d = near(e as PointerEvent);
     sel = d ? d.p : null;
+    sync();
+    drawPlot();
+    panel();
+  });
+  plot.addEventListener('keydown', (e) => {
+    const dir = ({ ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] } as Record<string, [number, number]>)[e.key];
+    if (dir) {
+      e.preventDefault();
+      const from = geo.pts.findIndex((d) => d.p === sel);
+      const next = from < 0 ? geo.pts.reduce((b, d, k) => (d.p.r.window > (geo.pts[b]?.p.r.window ?? -1) ? k : b), -1) : neighbour(geo.pts, from, dir);
+      if (next < 0) return;
+      sel = geo.pts[next].p;
+    } else if (e.key === 'Enter' && sel) return void go(`${BASE}t/${sel.r.id}/`);
+    else if (e.key === 'Escape') sel = null;
+    else return;
+    sync();
     drawPlot();
     panel();
   });
@@ -214,10 +243,17 @@ export default async function view(root: HTMLElement): Promise<View> {
     showAll = false;
     refresh();
   });
+  root.querySelector('#csv')!.addEventListener('click', () =>
+    downloadCsv('swell-opportunity-map.csv', [
+      ['trend', 'category', 'stage', 'action', 'attention_vs_normal', 'window_score', 'days_to_peak', 'days_since_peak'],
+      ...shown().sort((a, b) => b.r.window - a.r.window).map(({ r, q: z }) => [r.name, r.category, r.stage, ADVICE[z].name, +r.level.toFixed(2), r.window, r.daysToPeak?.mid ?? null, r.daysSincePeak]),
+    ]),
+  );
   root.querySelector('#more')!.addEventListener('click', () => {
     showAll = !showAll;
     table();
   });
+  root.querySelector<HTMLSelectElement>('#cat')!.value = cat;
   const ro = new ResizeObserver(() => drawPlot());
   ro.observe(plot);
   refresh();

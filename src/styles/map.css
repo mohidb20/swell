@@ -114,3 +114,16 @@
 @media (prefers-reduced-motion: reduce) {
   .dot { transition: none; }
 }
+
+#plot:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+@media (forced-colors: active) {
+  .zone { fill: none; stroke: GrayText; }
+  .dot { fill: CanvasText; stroke: Canvas; fill-opacity: 1; forced-color-adjust: none; }
+  .dot.on { fill: Highlight; stroke: CanvasText; }
+  .dl, .xl, .yl, .xt, .yt, .ql { fill: CanvasText; }
+  .grid, .sep, .split { stroke: GrayText; }
+}

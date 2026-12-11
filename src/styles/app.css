@@ -2663,3 +2663,14 @@ kbd {
 .rank + p {
   margin-top: var(--s4);
 }
+.embcode {
+  width: 100%;
+  font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 0;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: var(--inset-sm);
+  resize: vertical;
+}

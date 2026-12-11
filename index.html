@@ -6,11 +6,13 @@
     <title>Swell: where every trend sits on its wave</title>
     <script>
       // Set the theme before first paint so there is no flash.
+      document.documentElement.classList.add('js');
       try {
         var t = localStorage.getItem('swell-theme');
         if (t === 'dark') document.documentElement.dataset.theme = t;
       } catch (e) {}
     </script>
+    <style>.js .seo{display:none}</style>
     <!--meta-->
     <meta name="description" content="Swell shows where every trend sits on its lifecycle (emerging, rising, peaking, fading) from public Wikipedia, Google Trends and Hacker News data, and keeps a public ledger of its own forecasts." />
     <meta name="theme-color" content="#e5e9f1" />

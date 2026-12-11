@@ -100,6 +100,10 @@ export default async function view(root: HTMLElement, params: Record<string, str
       </div>
       <details class="fold"><summary>How the three sources are matched</summary><p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p></details>
     </section>
+    <section class="section" aria-labelledby="h-emb"><details class="sfold"><summary><h2 id="h-emb">Embed this trend on your site</h2></summary>
+      <p class="muted">A small live card for this trend. Paste it into any page; it links back here.</p>
+      <label class="sr" for="embcode">Embed code</label><textarea id="embcode" class="embcode" readonly rows="3">&lt;iframe src="${location.origin}${BASE}embed/${e.id}/" title="${esc(e.name)} on Swell" width="440" height="210" style="border:0;max-width:100%" loading="lazy"&gt;&lt;/iframe&gt;</textarea>
+      <p><button class="btn" id="copyemb" type="button">Copy embed code</button></p></details></section>
     <section class="section" id="gt" hidden aria-labelledby="h-gt"></section>
     <section class="section" aria-labelledby="h-sim"><details class="sfold" id="simfold">
       <summary><h2 id="h-sim">Similar past trends</h2></summary>
@@ -171,6 +175,11 @@ export default async function view(root: HTMLElement, params: Record<string, str
       ...Array.from({ length: n }, (_, i) => [dateAt(start, i).toISOString().slice(0, 10), a.index[i], series.wiki?.[i] ?? null, series.trends?.[i] ?? null, series.hn?.[i] ?? null]),
     ]),
   );
+  root.querySelector('#copyemb')!.addEventListener('click', () => {
+    const box = root.querySelector<HTMLTextAreaElement>('#embcode')!;
+    box.select();
+    void navigator.clipboard?.writeText(box.value).then(() => toast('Embed code copied'), () => toast('Press Ctrl+C to copy the selected code'));
+  });
   root.querySelector('#share')!.addEventListener('click', async () => {
     if (navigator.share) await navigator.share({ title: `${e.name} on Swell`, url: location.href }).catch(() => {});
     else {

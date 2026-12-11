@@ -35,3 +35,17 @@ export function ticks(lo: number, hi: number): number[] {
   for (let e = Math.ceil(lo); e <= Math.floor(hi); e++) out.push(e);
   return out;
 }
+
+/** The point nearest to `from` inside a ±60° cone of `dir` (a unit vector), for keyboard travel on the chart. */
+export function neighbour(pts: { cx: number; cy: number }[], from: number, dir: [number, number]): number {
+  const f = pts[from];
+  let best = -1;
+  let bd = Infinity;
+  pts.forEach((p, k) => {
+    const dx = p.cx - f.cx;
+    const dy = p.cy - f.cy;
+    const d = Math.hypot(dx, dy);
+    if (k !== from && d && (dx * dir[0] + dy * dir[1]) / d > 0.5 && d < bd) [best, bd] = [k, d];
+  });
+  return best;
+}

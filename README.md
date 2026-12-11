@@ -37,6 +37,9 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 **Tier 2**
 - Forecast ledger: a 7-day forecast per trend is logged daily with a timestamp and auto-scored when its date passes. A backtest over the stored 60 days runs in a Web Worker.
 - Opportunity map (`/map/`): every trend with a wave as a dot. Horizontal is stage on the wave (early to past the peak), vertical is attention against the trend's own normal on a log scale, dot size is the window score. The chart is split into act now, watch, late and skip, with counts you can click to filter, a category filter, hover and pin details, and a full table as the accessible alternative. Placement logic is pure and tested in `src/core/map.ts`. Steady trends have no wave and are left off. The thresholds (2x normal, the rising/peaking boundary) are plain rules of thumb, not fitted.
+- The map's view lives in the address (`?cat=&zone=&t=`), arrow keys travel between dots, and the list downloads as CSV. Forced-colors mode redraws the chart in system colours.
+- Embeds: every trend has a small standalone card at `/embed/<id>/` (stage, window score, chart with forecast band, source and date, linking back), with copy-paste iframe code on the trend page. Static, no tracking, `noindex`.
+- Search and AI citation: every page ships real HTML text (a definition, the numbers, dates, sources) that is hidden once the app runs, trend pages carry schema.org `Dataset` JSON-LD, the home page `WebSite`, and `/llms.txt` summarises the site and today's top trends. Not added: speculation-rules prefetch, because in-app links are handled by the router and never navigate, so it would do nothing.
 - Landscape: raw WebGL terrain (no library), lazy-loaded, with a 2D canvas fallback for reduced motion, data saver, low memory/cores or no WebGL.
 - Build-time Open Graph card (PNG) and static HTML per trend.
 - Installable PWA, offline after the first visit.
