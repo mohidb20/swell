@@ -1,11 +1,12 @@
 import { BASE, detail, ledger, load, similar } from '../app/engine.ts';
 import { extras } from '../app/wiki.ts';
-import { dateAt, downloadCsv, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { dateAt, downloadCsv, esc, fmtDate, fmtIso, num, pct, peakText, SKEL, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { pulse } from '../core/forecast.ts';
 import { FOLLOW, WINDOW } from '../core/similar.ts';
 import { SOURCES, WEIGHTS } from '../core/types.ts';
 import type { Source } from '../core/types.ts';
+import { toast } from '../app/toast.ts';
 import { toggleWatch, watched } from '../app/watch.ts';
 import { drawChart, drawMini, geometry } from './chart.ts';
 
@@ -103,7 +104,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
     <section class="section" aria-labelledby="h-sim">
       <h2 id="h-sim">Similar past trends</h2>
       <p class="muted">Other trends whose last ${WINDOW} days had the closest shape to this one's (shape only, not size), and what they did in the ${FOLLOW} days after. These are analogies from the ${boot.rows.length} trends and ${n} days stored here, not forecasts.</p>
-      <div class="grid c2" id="sim"><p class="muted">Looking…</p></div>
+      <div class="grid c2" id="sim"><p class="muted">Looking…</p>${SKEL}</div>
     </section>
     <section class="section" aria-labelledby="h-led"><h2 id="h-led">This trend's forecasts in the public ledger</h2><div class="scroll-x" id="led" tabindex="0" role="region" aria-label="This trend's forecasts, scrolls sideways"><p class="muted">Loading…</p></div></section>`;
 
@@ -158,7 +159,9 @@ export default async function view(root: HTMLElement, params: Record<string, str
   draw();
 
   root.querySelector('#watch')!.addEventListener('click', (ev) => {
-    (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(toggleWatch(e.id)));
+    const on = toggleWatch(e.id);
+    (ev.currentTarget as HTMLElement).setAttribute('aria-pressed', String(on));
+    toast(on ? `Watching ${e.name}. Find it under Category on the home page.` : `Stopped watching ${e.name}`);
   });
   root.querySelector('#csv')!.addEventListener('click', () =>
     downloadCsv(`${e.id}.csv`, [
@@ -166,13 +169,10 @@ export default async function view(root: HTMLElement, params: Record<string, str
       ...Array.from({ length: n }, (_, i) => [dateAt(start, i).toISOString().slice(0, 10), a.index[i], series.wiki?.[i] ?? null, series.trends?.[i] ?? null, series.hn?.[i] ?? null]),
     ]),
   );
-  root.querySelector('#share')!.addEventListener('click', async (ev) => {
-    const b = ev.currentTarget as HTMLButtonElement;
+  root.querySelector('#share')!.addEventListener('click', async () => {
     if (navigator.share) await navigator.share({ title: `${e.name} on Swell`, url: location.href }).catch(() => {});
     else {
-      await navigator.clipboard?.writeText(location.href);
-      b.textContent = 'Copied';
-      setTimeout(() => (b.textContent = 'Copy link'), 1500);
+      await navigator.clipboard?.writeText(location.href).then(() => toast('Link copied'), () => toast('Could not copy. Copy it from the address bar.'));
     }
   });
 

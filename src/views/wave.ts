@@ -19,6 +19,17 @@ const BANDS = [
   { id: 'fading', from: 0.56, to: 1 },
 ] as const;
 const SEEN = 'swell-seen';
+/** One plain sentence per stage, shown under the tabs so nobody has to guess what the words mean. */
+const HINT: Record<Pick, string> = {
+  all: 'Every tracked trend, ranked by how much of the climb is still ahead.',
+  emerging: 'Just starting to move. Early, so the least certain.',
+  rising: 'Attention is climbing and the peak is still ahead.',
+  peaking: 'At or near the top of the wave right now.',
+  fading: 'Past the peak and heading back toward normal.',
+  steady: 'No active wave: attention is at its usual level.',
+};
+/** Sorts whose natural direction is high to low; the rest read low to high. */
+const DESC: Record<SortKey, boolean> = { window: true, name: false, phase: false, peak: false };
 
 function spark(r: Row): string {
   const v = r.spark.filter((x): x is number => x != null);
@@ -66,6 +77,8 @@ export default async function view(root: HTMLElement): Promise<View> {
   let cat = 'all';
   let pick: Pick = 'all';
   let sort: SortKey = 'window';
+  let flip = false;
+  let q = '';
 
   const cats = boot.index.categories.filter((c) => c.count);
   const byId = new Map(rows.map((r) => [r.id, r]));
@@ -85,9 +98,12 @@ export default async function view(root: HTMLElement): Promise<View> {
       <div class="swell" id="swell"></div>
     </section>
     <div class="chips stages" id="stages" role="group" aria-label="Lifecycle stage"></div>
+    <p class="hint muted" id="hint" role="status"></p>
     <div class="bento" id="bento"></div>
     <div class="toolbar">
       <h2 style="margin:0;font-size:var(--step-2)">Trends <span class="muted" id="count" role="status"></span></h2>
+      <label class="sr" for="flt">Filter trends by name</label>
+      <input class="filter" id="flt" type="search" placeholder="Filter by name" autocomplete="off" spellcheck="false" enterkeyhint="search" />
       <button class="btn" id="csv" type="button">Download CSV</button>
       <label class="catpick muted">Category
         <select id="cat">
@@ -101,7 +117,7 @@ export default async function view(root: HTMLElement): Promise<View> {
       <div class="thead" role="group" aria-label="Sort trends">
         <button type="button" data-sort="name" aria-pressed="false">Trend</button>
         <button type="button" data-sort="phase" aria-pressed="false">Stage</button>
-        <button type="button" data-sort="window" aria-pressed="true">Window</button>
+        <button type="button" data-sort="window" aria-pressed="true" data-dir="down">Window</button>
         <button type="button" class="c-peak" data-sort="peak" aria-pressed="false">Days to peak</button>
         <span class="c-spark">30 days</span>
       </div>
@@ -116,18 +132,21 @@ export default async function view(root: HTMLElement): Promise<View> {
   const bentoEl = root.querySelector<HTMLElement>('#bento')!;
   let list: Row[] = [];
 
-  /** Trends passing the category filter, before the stage tab. */
-  const inCat = () => {
+  /** Trends in the chosen category, before the name filter and the stage tab. */
+  const inCategory = () => {
     const w = watched();
     return rows.filter((r) => (cat === 'all' ? true : cat === 'watch' ? w.has(r.id) : r.category === cat));
   };
+  /** Category plus the name filter, before the stage tab. */
+  const inCat = () => (q ? inCategory().filter((r) => r.name.toLowerCase().includes(q)) : inCategory());
   const visible = () => inCat().filter((r) => pick === 'all' || r.stage === pick);
 
   const order = (a: Row, b: Row): number => {
-    if (sort === 'name') return a.name.localeCompare(b.name);
-    if (sort === 'phase') return (a.stage === 'steady' ? 2 : a.phase) - (b.stage === 'steady' ? 2 : b.phase);
-    if (sort === 'peak') return (a.daysToPeak?.mid ?? 999) - (b.daysToPeak?.mid ?? 999) || b.window - a.window;
-    return b.window - a.window || b.level - a.level;
+    const d = flip ? -1 : 1;
+    if (sort === 'name') return d * a.name.localeCompare(b.name);
+    if (sort === 'phase') return d * ((a.stage === 'steady' ? 2 : a.phase) - (b.stage === 'steady' ? 2 : b.phase));
+    if (sort === 'peak') return d * ((a.daysToPeak?.mid ?? 999) - (b.daysToPeak?.mid ?? 999) || b.window - a.window);
+    return d * (b.window - a.window || b.level - a.level);
   };
 
   function renderTabs() {
@@ -167,18 +186,19 @@ export default async function view(root: HTMLElement): Promise<View> {
         <span class="c-peak muted">${r.stage === 'steady' ? 'None' : peakText(r)}</span>
         <span class="c-spark">${spark(r)}</span></a>`;
     }
-    vsize.innerHTML = out;
+    vsize.innerHTML = list.length ? out : `<div class="empty"><p>${q ? `No trend matches “${esc(q)}”.` : 'Nothing here yet.'}</p>${q ? `<button class="btn" type="button" id="clearq">Clear filter</button> <a class="btn" href="${BASE}explore/?q=${encodeURIComponent(q)}">Search Wikipedia for it</a>` : cat === 'watch' ? '<p class="muted">Open a trend and press Watch to collect it here.</p>' : ''}</div>`;
     if (focused != null) vsize.querySelector<HTMLElement>(`[data-i="${focused}"]`)?.focus({ preventScroll: true });
   }
 
   function refresh() {
     list = visible().sort(order);
-    vsize.style.height = `${list.length * ROW_H}px`;
+    vsize.style.height = list.length ? `${list.length * ROW_H}px` : 'auto';
     vs.scrollTop = 0;
     renderRows();
     renderTabs();
     renderBento();
-    swellEl.innerHTML = swell(inCat(), pick);
+    swellEl.innerHTML = swell(inCategory(), pick);
+    root.querySelector('#hint')!.textContent = HINT[pick];
     root.querySelector('#count')!.textContent = String(list.length);
   }
 
@@ -220,11 +240,29 @@ export default async function view(root: HTMLElement): Promise<View> {
   root.querySelector('.thead')!.addEventListener('click', (e) => {
     const b = (e.target as Element).closest<HTMLButtonElement>('[data-sort]');
     if (!b) return;
-    sort = b.dataset.sort as SortKey;
-    root.querySelectorAll('.thead button').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+    const next = b.dataset.sort as SortKey;
+    flip = next === sort ? !flip : false;
+    sort = next;
+    root.querySelectorAll('.thead button').forEach((c) => {
+      c.setAttribute('aria-pressed', String(c === b));
+      c.removeAttribute('data-dir');
+    });
+    b.dataset.dir = DESC[sort] !== flip ? 'down' : 'up';
     refresh();
   });
 
+  root.querySelector<HTMLInputElement>('#flt')!.addEventListener('input', (e) => {
+    q = (e.target as HTMLInputElement).value.trim().toLowerCase();
+    refresh();
+  });
+  vsize.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('#clearq')) return;
+    const f = root.querySelector<HTMLInputElement>('#flt')!;
+    f.value = '';
+    q = '';
+    refresh();
+    f.focus();
+  });
   root.querySelector('#csv')!.addEventListener('click', () =>
     downloadCsv('swell-trends.csv', [
       ['trend', 'category', 'stage', 'window_score', 'days_to_peak', 'days_to_peak_low', 'days_to_peak_high', 'days_since_peak', 'level_vs_typical', 'daily_growth'],

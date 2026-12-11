@@ -1,7 +1,7 @@
 import { analyzeSeries, BASE } from '../app/engine.ts';
 import { coin, searchCoins, topCoins } from '../app/coins.ts';
 import type { Coin } from '../app/coins.ts';
-import { esc, fmtDate, peakText, stageBadge } from '../app/format.ts';
+import { esc, fmtDate, peakText, SKEL, stageBadge } from '../app/format.ts';
 import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
 import { history, summary } from '../app/wiki.ts';
@@ -68,7 +68,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   });
 
   async function home() {
-    out.innerHTML = '<p class="muted">Loading the top coins…</p>';
+    out.innerHTML = `<p class="muted">Loading the top coins…</p>${SKEL}`;
     const top = await topCoins();
     if (!alive) return;
     out.innerHTML = `<section class="section"><h2>Largest by market value</h2>
@@ -77,7 +77,7 @@ export default async function view(root: HTMLElement): Promise<View> {
   }
 
   async function show(coinId: string) {
-    out.innerHTML = '<p class="muted">Loading…</p>';
+    out.innerHTML = `<p class="muted">Loading…</p>${SKEL}`;
     const c = await coin(coinId);
     if (!alive) return;
     if (!c || c.history.length < 30) return note(`<b>No data for “${esc(coinId)}”.</b> Use the search box to find the coin.`);

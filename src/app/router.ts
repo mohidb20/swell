@@ -48,6 +48,8 @@ async function render(url: URL) {
   document.querySelectorAll<HTMLAnchorElement>('[data-nav]').forEach((a) => {
     if (a.dataset.nav === r.name || (r.name === 'detail' && a.dataset.nav === 'wave')) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
+    // on a phone the nav scrolls sideways; keep the current page in view
+    if (a.getAttribute('aria-current')) a.scrollIntoView({ inline: 'center', block: 'nearest' });
   });
 }
 

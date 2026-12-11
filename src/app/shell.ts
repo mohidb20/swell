@@ -38,6 +38,14 @@ export async function mountShell() {
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   document.getElementById('kbd-hint')!.textContent = mac ? '⌘ K' : 'Ctrl K';
 
+  const top = document.getElementById('totop')!;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  addEventListener('scroll', () => (top.hidden = scrollY < 900), { passive: true });
+  top.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+    document.getElementById('app')!.focus({ preventScroll: true });
+  });
+
   let chord = 0;
   addEventListener('keydown', (e) => {
     const t = e.target as HTMLElement;

@@ -57,10 +57,16 @@ export function announce(msg: string): void {
 
 export const reducedMotion = (): boolean => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+import { toast } from './toast.ts';
+
+/** Placeholder bars shown while something loads. Decorative: the words next to it say what is happening. */
+export const SKEL = '<div class="skel" aria-hidden="true"><i></i><i></i><i></i></div>';
+
 /** Saves rows as a CSV file the visitor asked for. Quotes fields that need it. */
 export function downloadCsv(filename: string, rows: (string | number | null)[][]): void {
   const cell = (v: string | number | null) => (v == null ? '' : /[",\n]/.test(String(v)) ? `"${String(v).replaceAll('"', '""')}"` : String(v));
   const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([rows.map((r) => r.map(cell).join(',')).join('\n') + '\n'], { type: 'text/csv' })), download: filename });
   link.click();
   URL.revokeObjectURL(link.href);
+  toast(`Saved ${filename}`);
 }

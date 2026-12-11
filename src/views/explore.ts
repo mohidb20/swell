@@ -1,5 +1,5 @@
 import { analyzeSeries, BASE, load } from '../app/engine.ts';
-import { dateAt, downloadCsv, esc, fmtDate, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
+import { dateAt, downloadCsv, esc, fmtDate, peakText, SKEL, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
 import { catalog, entity, extras, history, languages, news, suggest, summary, topArticles, viewsRange } from '../app/wiki.ts';
@@ -137,7 +137,7 @@ ${ex && Object.keys(ex.trending).length ? `<section class="section"><h2>Trending
   }
 
   async function show(term: string) {
-    out.innerHTML = `<p class="muted">Looking up “${esc(term)}”…</p>`;
+    out.innerHTML = `<p class="muted">Looking up “${esc(term)}”…</p>${SKEL}`;
     const s = await summary(term);
     if (!alive) return;
     if (!s) return void (out.innerHTML = `<p class="note"><b>No Wikipedia article called “${esc(term)}”.</b></p>${await suggestions(term)}`);
@@ -265,8 +265,8 @@ ${ex && Object.keys(ex.trending).length ? `<section class="section"><h2>Trending
         <div class="chips" id="ranges" role="group" aria-label="Time range">${RANGES.map((r) => `<button class="chip" type="button" data-r="${r.id}" aria-pressed="${r.id === '1y'}">${r.label}</button>`).join('')}</div>
         <p class="muted" id="rnote"></p>
         <div class="chartbox"><canvas id="hist" role="img" aria-label="Daily pageviews for ${esc(s.title)}"></canvas></div></section>
-      <section class="section" id="news" aria-labelledby="h-news"><h2 id="h-news">In the news</h2><p class="muted">Looking…</p></section>
-      <section class="section" id="world" aria-labelledby="h-world"><h2 id="h-world">Around the world</h2><p class="muted">Looking…</p></section>
+      <section class="section" id="news" aria-labelledby="h-news"><h2 id="h-news">In the news</h2><p class="muted">Looking…</p>${SKEL}</section>
+      <section class="section" id="world" aria-labelledby="h-world"><h2 id="h-world">Around the world</h2><p class="muted">Looking…</p>${SKEL}</section>
       <section class="section" aria-labelledby="h-year"><h2 id="h-year">Year by year</h2>
         <div class="scroll-x" tabindex="0" role="region" aria-label="Pageviews by year, scrolls sideways"><table class="ltable"><thead><tr><th>Year</th><th>Average a day</th><th>Total views</th><th>Busiest day</th></tr></thead><tbody>
         ${[...years].reverse().map((y) => `<tr><td>${y.year}${y.days < 360 ? ` <span class="muted">(${y.days} days)</span>` : ''}</td><td>${whole.format(Math.round(y.avg))}</td><td>${whole.format(y.total)}</td><td>${dayDate(y.peakDate)}: ${whole.format(y.peak)}</td></tr>`).join('')}</tbody></table></div></section>

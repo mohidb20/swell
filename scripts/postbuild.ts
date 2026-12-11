@@ -34,13 +34,15 @@ for (const c of index.categories.filter((c) => c.count)) {
 const fontDir = join(ROOT, 'node_modules', '.cache', 'swell-fonts');
 mkdirSync(fontDir, { recursive: true });
 const fontFiles: string[] = [];
-for (const [src, out] of [['serif.woff2', 'serif.ttf'], ['sans.woff2', 'sans.ttf']]) {
+// resvg cannot pick a weight inside a variable font, so the cards use three static Nunito weights
+for (const w of [600, 800, 900]) {
+  const out = `nunito-${w}.ttf`;
   const target = join(fontDir, out);
-  if (!existsSync(target)) writeFileSync(target, Buffer.from(await wawoff2.decompress(readFileSync(join(ROOT, 'src', 'fonts', src)))));
+  if (!existsSync(target)) writeFileSync(target, Buffer.from(await wawoff2.decompress(readFileSync(join(ROOT, 'scripts', 'og-fonts', `nunito-${w}.woff2`)))));
   fontFiles.push(target);
 }
 const render = (svg: string, width = 1200) =>
-  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Instrument Sans' } }).render().asPng();
+  new Resvg(svg, { fitTo: { mode: 'width', value: width }, font: { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Nunito' } }).render().asPng();
 
 // ---- share cards ----
 const COLOR: Record<Stage, string> = { emerging: '#6ee0c4', rising: '#5bb4ff', peaking: '#ff7a4a', fading: '#b79cf0', steady: '#8fa9b0' };
@@ -48,7 +50,7 @@ const COLOR: Record<Stage, string> = { emerging: '#6ee0c4', rising: '#5bb4ff', p
 function card(id: string): string {
   const { a, name, category } = analyses.get(id)!;
   const row = { stage: a.stage, daysToPeak: a.daysToPeak, daysSincePeak: a.daysSincePeak };
-  const size = Math.min(150, Math.floor(1000 / Math.max(6, name.length) * 1.85));
+  const size = Math.min(140, Math.floor(1500 / Math.max(6, name.length)));
   const vals = a.index.map((v) => v ?? 0);
   const days = vals.length + a.forecast.mid.length;
   const top = Math.max(...vals, ...a.forecast.high) * 1.05 || 1;
@@ -61,27 +63,27 @@ function card(id: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
     <rect width="1200" height="630" fill="#22262e"/>
     <path d="M72 92c18 0 22-44 40-44s22 44 40 44 22-26 36-26" fill="none" stroke="#ff7a4a" stroke-width="7" stroke-linecap="round"/>
-    <text x="236" y="90" font-family="Instrument Serif" font-size="52" fill="#e8f1ee">Swell</text>
-    <text x="1128" y="86" font-family="Instrument Sans" font-size="20" fill="#8fa9b0" text-anchor="end" letter-spacing="3">TREND LIFECYCLE</text>
-    <text x="72" y="190" font-family="Instrument Sans" font-size="24" fill="#8fa9b0" letter-spacing="4">${esc(category.toUpperCase())}</text>
-    <text x="72" y="${190 + size * 0.9}" font-family="Instrument Serif" font-size="${size}" fill="#e8f1ee">${esc(name)}</text>
+    <text x="236" y="90" font-family="Nunito" font-weight="900" font-size="52" fill="#e8f1ee">Swell</text>
+    <text x="1128" y="86" font-family="Nunito" font-weight="600" font-size="20" fill="#8fa9b0" text-anchor="end" letter-spacing="3">TREND LIFECYCLE</text>
+    <text x="72" y="190" font-family="Nunito" font-weight="600" font-size="24" fill="#8fa9b0" letter-spacing="4">${esc(category.toUpperCase())}</text>
+    <text x="72" y="${190 + size * 0.9}" font-family="Nunito" font-weight="900" font-size="${size}" fill="#e8f1ee">${esc(name)}</text>
     <circle cx="86" cy="${190 + size * 0.9 + 52}" r="11" fill="${c}"/>
-    <text x="112" y="${190 + size * 0.9 + 60}" font-family="Instrument Sans" font-size="30" font-weight="700" fill="${c}" letter-spacing="3">${STAGE_LABEL[a.stage].toUpperCase()}</text>
-    <text x="${112 + STAGE_LABEL[a.stage].length * 24 + 24}" y="${190 + size * 0.9 + 60}" font-family="Instrument Sans" font-size="30" fill="#8fa9b0">${esc(peakText(row))}</text>
+    <text x="112" y="${190 + size * 0.9 + 60}" font-family="Nunito" font-size="30" font-weight="800" fill="${c}" letter-spacing="3">${STAGE_LABEL[a.stage].toUpperCase()}</text>
+    <text x="${112 + STAGE_LABEL[a.stage].length * 24 + 24}" y="${190 + size * 0.9 + 60}" font-family="Nunito" font-weight="600" font-size="30" fill="#8fa9b0">${esc(peakText(row))}</text>
     <path d="${band}" fill="#ff7a4a" fill-opacity=".13"/>
     <path d="M${X(n - 1)} ${Y(vals[n - 1])}${a.forecast.mid.map((v, k) => `L${X(n + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}" fill="none" stroke="#ff7a4a" stroke-width="3.5"/>
     <path d="${line}" fill="none" stroke="#e8f1ee" stroke-width="3.5" stroke-linejoin="round"/>
-    <text x="1128" y="470" font-family="Instrument Serif" font-size="190" fill="#e8f1ee" text-anchor="end">${a.window}</text>
-    <text x="1128" y="510" font-family="Instrument Sans" font-size="22" fill="#8fa9b0" text-anchor="end" letter-spacing="3">WINDOW SCORE</text>
-    <text x="72" y="610" font-family="Instrument Sans" font-size="20" fill="#8fa9b0">Real data: Wikipedia · Hacker News · Google Trends. Forecast accuracy is public.</text>
+    <text x="1128" y="470" font-family="Nunito" font-weight="900" font-size="190" fill="#e8f1ee" text-anchor="end">${a.window}</text>
+    <text x="1128" y="510" font-family="Nunito" font-weight="600" font-size="22" fill="#8fa9b0" text-anchor="end" letter-spacing="3">WINDOW SCORE</text>
+    <text x="72" y="610" font-family="Nunito" font-weight="600" font-size="20" fill="#8fa9b0">Real data: Wikipedia · Hacker News · Google Trends. Forecast accuracy is public.</text>
   </svg>`;
 }
 
 const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#22262e"/>
   <path d="M72 470c130 0 170-330 300-330s170 330 300 330 160-190 240-190" fill="none" stroke="#ff7a4a" stroke-width="10" stroke-linecap="round"/>
-  <text x="72" y="130" font-family="Instrument Serif" font-size="150" fill="#e8f1ee">Swell</text>
-  <text x="72" y="210" font-family="Instrument Sans" font-size="34" fill="#8fa9b0">Where every trend sits on its wave.</text>
-  <text x="72" y="590" font-family="Instrument Sans" font-size="24" fill="#8fa9b0">${analyses.size} trends · real data · public forecast ledger</text></svg>`;
+  <text x="72" y="130" font-family="Nunito" font-weight="900" font-size="150" fill="#e8f1ee">Swell</text>
+  <text x="72" y="210" font-family="Nunito" font-weight="600" font-size="34" fill="#8fa9b0">Where every trend sits on its wave.</text>
+  <text x="72" y="590" font-family="Nunito" font-weight="600" font-size="24" fill="#8fa9b0">${analyses.size} trends · real data · public forecast ledger</text></svg>`;
 
 put('og/home.png', render(home));
 for (const id of analyses.keys()) put(`og/${id}.png`, render(card(id)));
