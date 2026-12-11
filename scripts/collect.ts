@@ -146,8 +146,12 @@ const writeJson = (p: string, v: unknown) => {
 // ---------- discovery ----------
 
 async function discover(end: string, known: Entity[], limit: number): Promise<Entity[]> {
-  const [d, m, y] = [end.slice(8), end.slice(5, 7), end.slice(0, 4)];
-  const top = await http(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${y}/${m}/${d}`);
+  // Wikipedia publishes a day's top list some hours after midnight UTC, so an early run falls back to the day before.
+  let top: Response | null = null;
+  for (const day of [end, addDays(end, -1)]) {
+    top = await http(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${day.slice(0, 4)}/${day.slice(5, 7)}/${day.slice(8)}`, 2);
+    if (top) break;
+  }
   if (!top) return [];
   const wikiTop = ((await top.json()) as { items: { articles: { article: string }[] }[] }).items[0].articles
     .map((a) => a.article)
