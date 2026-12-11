@@ -64,7 +64,12 @@ async function json<T>(url: string): Promise<T | null> {
 }
 
 const registry: Entity[] = JSON.parse(readFileSync(join(ROOT, 'data', 'registry.json'), 'utf8'));
-const withWd = registry.filter((e) => e.wd && e.keys.wiki);
+// shortcut: the 250 most-viewed trends only (about 2,750 requests); the full registry is ~10k requests, too slow on shared runner IPs. Raise when Wikimedia limits allow.
+const median = new Map((JSON.parse(readFileSync(join(ROOT, 'data', 'verified.json'), 'utf8')) as { name: string; median: number }[]).map((v) => [v.name, v.median]));
+const withWd = registry
+  .filter((e) => e.wd && e.keys.wiki)
+  .sort((a, b) => (median.get(b.name) ?? 0) - (median.get(a.name) ?? 0))
+  .slice(0, 250);
 const end = new Date(Date.now() - 864e5).toISOString().slice(0, 10);
 const start = new Date(Date.now() - DAYS * 864e5).toISOString().slice(0, 10);
 const stamp = (d: string) => `${d.replaceAll('-', '')}00`;
