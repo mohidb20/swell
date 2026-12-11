@@ -39,10 +39,12 @@ jobs:
       - name: Attention by Wikipedia language edition
         if: github.event_name != 'push'
         continue-on-error: true
+        timeout-minutes: 60
         run: npm run regions
       - name: Google Trends extras
         if: github.event_name != 'push'
         continue-on-error: true
+        timeout-minutes: 40
         run: npm run extras
       # Fails the job (so nothing is committed or deployed) if the new data is malformed, stale, or differs from Wikipedia.
       - name: Audit the data
