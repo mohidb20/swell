@@ -12,7 +12,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "collect": "node scripts/collect.ts",
-    "catalog": "node scripts/catalog.ts"
+    "catalog": "node scripts/catalog.ts",
+    "extras": "node scripts/extras.ts"
   },
   "devDependencies": {
     "@fontsource-variable/instrument-sans": "^5.3.1",

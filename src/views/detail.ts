@@ -1,4 +1,5 @@
 import { BASE, detail, ledger, load, similar } from '../app/engine.ts';
+import { extras } from '../app/wiki.ts';
 import { dateAt, esc, fmtDate, fmtIso, num, pct, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import type { View } from '../app/router.ts';
 import { pulse } from '../core/forecast.ts';
@@ -97,6 +98,7 @@ export default async function view(root: HTMLElement, params: Record<string, str
       </div>
       <details class="fold"><summary>How the three sources are matched</summary><p class="muted" style="font-size:var(--step--1)">One trend ID, three spellings: ${SOURCES.filter((s) => e.keys[s]).map((s) => `${SRC_LABEL[s]} knows it as “${esc((e.keys[s] ?? '').replaceAll('_', ' ').replaceAll('"', ''))}”`).join('; ')}. The index averages the sources that have data on each day, weighted ${SOURCES.map((s) => `${Math.round(WEIGHTS[s] * 100)}% ${s === 'wiki' ? 'Wikipedia' : s === 'hn' ? 'HN' : 'Trends'}`).join(' / ')}.</p></details>
     </section>
+    <section class="section" id="gt" hidden aria-labelledby="h-gt"></section>
     <section class="section" aria-labelledby="h-sim">
       <h2 id="h-sim">Similar past trends</h2>
       <p class="muted">Other trends whose last ${WINDOW} days had the closest shape to this one's (shape only, not size), and what they did in the ${FOLLOW} days after. These are analogies from the ${boot.rows.length} trends and ${n} days stored here, not forecasts.</p>
@@ -165,6 +167,20 @@ export default async function view(root: HTMLElement, params: Record<string, str
       b.textContent = 'Copied';
       setTimeout(() => (b.textContent = 'Copy link'), 1500);
     }
+  });
+
+  void extras().then((x) => {
+    const g = x?.byId[e.id];
+    const host = root.querySelector<HTMLElement>('#gt');
+    if (!g || !host) return;
+    const top = Math.max(1, ...g.g.map((r) => r.v));
+    host.innerHTML = `<h2 id="h-gt">What people search with it</h2>
+      <p class="muted">From Google Trends, last 30 days, updated with the daily run.</p>
+      <div class="grid c2">
+        <div class="card"><h3>Related searches</h3><ul class="plain">${g.q.map((k) => `<li>${esc(k.q)}</li>`).join('') || '<li class="muted">None</li>'}</ul></div>
+        <div class="card"><h3>Rising fastest</h3><ul class="plain">${g.r.map((k) => `<li>${esc(k.q)} <span class="muted">${esc(k.v)}</span></li>`).join('') || '<li class="muted">None</li>'}</ul></div></div>
+      ${g.g.length ? `<h3 style="margin-top:var(--s5)">Where it is searched</h3><ul class="bars">${g.g.map((r) => `<li><span>${esc(r.c)}</span><i style="--w:${((r.v / top) * 100).toFixed(0)}%"></i><b>${r.v}</b></li>`).join('')}</ul><p class="muted fine">100 is the country searching it most, relative to its size.</p>` : ''}`;
+    host.hidden = false;
   });
 
   void similar(e.id).then((res) => {

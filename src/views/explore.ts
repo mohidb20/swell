@@ -2,7 +2,7 @@ import { analyzeSeries, BASE, load } from '../app/engine.ts';
 import { dateAt, esc, fmtDate, peakText, STAGE_LABEL, stageBadge } from '../app/format.ts';
 import { go } from '../app/router.ts';
 import type { View } from '../app/router.ts';
-import { catalog, entity, history, languages, news, suggest, summary, topArticles, viewsRange } from '../app/wiki.ts';
+import { catalog, entity, extras, history, languages, news, suggest, summary, topArticles, viewsRange } from '../app/wiki.ts';
 import type { Summary } from '../app/wiki.ts';
 import { bucket, byYear, iso, modelInput, stats } from '../core/explore.ts';
 import type { Hist } from '../core/explore.ts';
@@ -113,12 +113,27 @@ export default async function view(root: HTMLElement): Promise<View> {
   }
 
   async function home() {
-    const [top, boot] = await Promise.all([topArticles().catch(() => []), load()]);
+    const [top, boot, ex] = await Promise.all([topArticles().catch(() => []), load(), extras()]);
     if (!alive) return;
     const tracked = boot.rows.filter((r) => r.stage !== 'steady').sort((a, b) => b.window - a.window).slice(0, 8);
     out.innerHTML = `${top.length ? `<section class="section"><h2>Most viewed on Wikipedia yesterday</h2><div class="chips">${top.map((t) => `<a class="chip" href="${href(t)}">${esc(t)}</a>`).join('')}</div></section>` : ''}
+${ex && Object.keys(ex.trending).length ? `<section class="section"><h2>Trending on Google right now</h2>
+        <div class="chips" id="geos" role="group" aria-label="Country">${Object.keys(ex.trending).map((g, i) => `<button class="chip" type="button" data-g="${g}" aria-pressed="${i === 0}">${g}</button>`).join('')}</div>
+        <ul class="trend-list" id="tl"></ul></section>` : ''}
       <section class="section"><h2>Tracked on Swell</h2><p class="muted">These have all three sources and a public forecast record. <a href="${BASE}">See all ${boot.rows.length}</a>.</p>
       <div class="chips">${tracked.map((r) => `<a class="chip" href="${BASE}t/${r.id}/">${esc(r.name)}</a>`).join('')}</div></section>`;
+    const tl = out.querySelector<HTMLElement>('#tl');
+    if (ex && tl) {
+      const fill = (g: string) =>
+        (tl.innerHTML = ex.trending[g].map((t) => `<li><a href="${href(t.t)}">${esc(t.t)}</a> <span class="muted">${esc(t.v)} searches</span>${t.n ? `<small class="muted">${esc(t.n)}</small>` : ''}</li>`).join(''));
+      fill(Object.keys(ex.trending)[0]);
+      out.querySelector('#geos')!.addEventListener('click', (e) => {
+        const b = (e.target as Element).closest<HTMLButtonElement>('[data-g]');
+        if (!b) return;
+        out.querySelectorAll('#geos button').forEach((c) => c.setAttribute('aria-pressed', String(c === b)));
+        fill(b.dataset.g!);
+      });
+    }
   }
 
   async function show(term: string) {

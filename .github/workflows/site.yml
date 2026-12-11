@@ -36,6 +36,10 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: npm run catalog
+      - name: Google Trends extras
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: npm run extras
       - name: Archive data in the repository
         if: github.event_name != 'push'
         run: |

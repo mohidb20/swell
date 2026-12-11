@@ -111,3 +111,22 @@ type Releases = Partial<Record<'film' | 'game' | 'album', Past[]>>;
 let releases: Promise<Releases> | undefined;
 /** Past releases by kind, built weekly by the collector. */
 export const catalog = () => (releases ??= fetch(`${BASE}data/releases.json`).then((r): Promise<Releases> => (r.ok ? r.json() : Promise.resolve({}))));
+
+export interface Extra {
+  q: { q: string; v: number }[];
+  r: { q: string; v: string }[];
+  g: { c: string; v: number }[];
+}
+export interface Trending {
+  t: string;
+  v: string;
+  n?: string;
+}
+export interface Extras {
+  updated: string;
+  trending: Record<string, Trending[]>;
+  byId: Record<string, Extra>;
+}
+let extrasP: Promise<Extras | null> | undefined;
+/** Google Trends extras from the daily collector: related searches, countries, and what is trending now. */
+export const extras = () => (extrasP ??= fetch(`${BASE}data/extras.json`).then((r) => (r.ok ? (r.json() as Promise<Extras>) : null)).catch(() => null));

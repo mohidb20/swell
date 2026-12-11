@@ -1419,3 +1419,22 @@ h1:focus-visible {
     grid-template-columns: 5.5rem 1fr 3rem;
   }
 }
+ul.plain {
+  display: grid;
+  gap: var(--s2);
+  margin: var(--s2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trend-list {
+  display: grid;
+  gap: var(--s3);
+  max-width: 44rem;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.trend-list small {
+  display: block;
+  font-size: var(--step--1);
+}
