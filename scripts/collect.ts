@@ -318,7 +318,8 @@ function mergeVerified(registry: Entity[], end: string): number {
   const ids = new Set(registry.map((e) => e.id));
   let added = 0;
   for (const v of verified) {
-    const have = registry.find((e) => e.keys.wiki === v.wiki || sameEntity(e.name, v.name));
+    // exact matches only: a loose name match takes the Indian Premier League for the Premier League
+    const have = registry.find((e) => e.keys.wiki === v.wiki || (e.origin === 'curated' && e.name === v.name));
     if (have) {
       if (have.origin === 'detected') Object.assign(have, { origin: 'curated', category: v.category, name: v.name, keys: { ...have.keys, ...v.keys } });
       have.desc ||= v.desc;
