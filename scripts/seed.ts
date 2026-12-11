@@ -16,6 +16,9 @@ export const CATEGORIES = [
   { id: 'beauty', label: 'Style & beauty' },
   { id: 'travel', label: 'Travel' },
   { id: 'auto', label: 'Cars & mobility' },
+  { id: 'home', label: 'Home & family' },
+  { id: 'education', label: 'Education & careers' },
+  { id: 'money', label: 'Money & fintech' },
   { id: 'detected', label: 'Just surfaced' },
 ] as const;
 

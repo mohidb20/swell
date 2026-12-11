@@ -3,7 +3,7 @@
  * A trend is accepted only if its page exists, is not a disambiguation page, is not a duplicate of another candidate,
  * and gets enough daily views over the last 90 days to be a stable signal. Run: npm run verify
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,9 +54,17 @@ async function getJson<T>(url: string): Promise<T | null> {
   return null;
 }
 
-const cands: Cand[] = readFileSync(join(ROOT, 'scripts', 'candidates.txt'), 'utf8')
+// Incremental: a candidate already accepted (data/verified.json) or already rejected (data/rejected.json) is not asked about again. Use --all to re-check everything.
+const redo = process.argv.includes('--all');
+const readJson = <T,>(f: string, d: T): T => (existsSync(join(ROOT, 'data', f)) ? (JSON.parse(readFileSync(join(ROOT, 'data', f), 'utf8')) as T) : d);
+const had = redo ? [] : readJson<Verified[]>('verified.json', []);
+const hadRejected = new Set(redo ? [] : readJson<string[]>('rejected.json', []));
+const known = new Set([...had.map((v) => v.name), ...hadRejected]);
+const cands: Cand[] = ['candidates.txt', 'candidates2.txt']
+  .map((f) => readFileSync(join(ROOT, 'scripts', f), 'utf8'))
+  .join('\n')
   .split(/\r?\n/)
-  .filter((l) => l.trim() && !l.startsWith('#'))
+  .filter((l) => l.trim() && !l.startsWith('#') && !known.has(l.split('|')[0].trim()))
   .map((l) => {
     const [name, category, wiki, trends, hn] = l.split('|').map((s) => s.trim());
     return { name, category, wiki, trends: trends || name, hn: hn ?? '' };
@@ -92,10 +100,10 @@ for (let i = 0; i < cands.length; i += 40) {
 
 const end = new Date(Date.now() - 864e5).toISOString().slice(0, 10).replaceAll('-', '');
 const start = new Date(Date.now() - 91 * 864e5).toISOString().slice(0, 10).replaceAll('-', '');
-const out: Verified[] = [];
+const out: Verified[] = [...had];
 const rejected: string[] = [];
-const seen = new Map<string, string>();
-const seenName = new Set<string>();
+const seen = new Map<string, string>(had.map((v) => [v.wiki.replaceAll('_', ' '), v.name]));
+const seenName = new Set<string>(had.map((v) => v.name));
 for (const c of cands) {
   const p = info.get(c.wiki);
   if (!p || p.missing !== undefined) {
@@ -139,5 +147,6 @@ for (const c of cands) {
   });
 }
 writeFileSync(join(ROOT, 'data', 'verified.json'), JSON.stringify(out, null, 1) + '\n');
-console.log(`accepted ${out.length} of ${cands.length}`);
+writeFileSync(join(ROOT, 'data', 'rejected.json'), JSON.stringify([...new Set([...hadRejected, ...rejected.map((x) => x.split(': ')[0])])].sort(), null, 1) + '\n');
+console.log(`accepted ${out.length - had.length} of ${cands.length} new candidates (${out.length} in total)`);
 for (const r of rejected) console.log('  rejected', r);

@@ -1,0 +1,707 @@
+# wave 2: same format as candidates.txt (name | category | Wikipedia title | Google Trends query | Hacker News query)
+Stripe (company)|money|Stripe, Inc.|Stripe payments|Stripe
+PayPal|money|PayPal|PayPal|PayPal
+Venmo|money|Venmo|Venmo|
+Cash App|money|Cash App|Cash App|
+Robinhood|money|Robinhood Markets|Robinhood|Robinhood
+Coinbase|money|Coinbase|Coinbase|Coinbase
+Binance|money|Binance|Binance|Binance
+Visa Inc.|money|Visa Inc.|Visa|
+Mastercard|money|Mastercard|Mastercard|
+American Express|money|American Express|American Express|
+JPMorgan Chase|money|JPMorgan Chase|JPMorgan|
+Goldman Sachs|money|Goldman Sachs|Goldman Sachs|
+BlackRock|money|BlackRock|BlackRock|
+Berkshire Hathaway|money|Berkshire Hathaway|Berkshire Hathaway|
+Credit card|money|Credit card|credit card|
+Credit score|money|Credit score|credit score|
+Roth IRA|money|Roth IRA|Roth IRA|
+401(k)|money|401(k)|401k|
+Exchange-traded fund|money|Exchange-traded fund|ETF|ETF
+Index fund|money|Index fund|index fund|
+Cryptocurrency|money|Cryptocurrency|cryptocurrency|cryptocurrency
+Bitcoin ETF|money|Bitcoin ETF|Bitcoin ETF|
+NFT|money|Non-fungible token|NFT|NFT
+Decentralized finance|money|Decentralized finance|DeFi|DeFi
+Buy now, pay later|money|Buy now, pay later|buy now pay later|
+Klarna|money|Klarna|Klarna|Klarna
+Affirm|money|Affirm (company)|Affirm|
+Revolut|money|Revolut|Revolut|Revolut
+Wise|money|Wise (company)|Wise transfer|
+Student loan|money|Student loan|student loans|
+Tax|money|Tax|taxes|
+Cost of living|money|Cost of living|cost of living|
+Housing bubble|money|Real estate bubble|housing bubble|
+Real estate|money|Real estate|real estate|
+Minimum wage|money|Minimum wage|minimum wage|
+Universal basic income|money|Universal basic income|universal basic income|"universal basic income"
+Gross domestic product|money|Gross domestic product|GDP|
+Unemployment|money|Unemployment|unemployment|
+Stock split|money|Stock split|stock split|
+Short squeeze|money|Short squeeze|short squeeze|
+GameStop|money|GameStop|GameStop|GameStop
+Palantir|money|Palantir Technologies|Palantir|Palantir
+Magnificent Seven|money|Magnificent Seven (stocks)|Magnificent Seven|
+Unemployment benefits|money|Unemployment benefits|unemployment benefits|
+Chegg|education|Chegg|Chegg|
+Duolingo|education|Duolingo|Duolingo|Duolingo
+Khan Academy|education|Khan Academy|Khan Academy|
+Coursera|education|Coursera|Coursera|Coursera
+Udemy|education|Udemy|Udemy|Udemy
+Online learning|education|Educational technology|online learning|
+Harvard University|education|Harvard University|Harvard|
+Stanford University|education|Stanford University|Stanford|
+MIT|education|Massachusetts Institute of Technology|MIT|
+University of Oxford|education|University of Oxford|Oxford University|
+SAT|education|SAT|SAT|
+ACT (test)|education|ACT (test)|ACT test|
+GRE|education|Graduate Record Examinations|GRE|
+IELTS|education|International English Language Testing System|IELTS|
+Common Application|education|Common Application|Common App|
+Scholarship|education|Scholarship|scholarships|
+MBA|education|Master of Business Administration|MBA|
+Bootcamp|education|Coding bootcamp|coding bootcamp|
+Homeschooling|education|Homeschooling|homeschooling|
+Gap year|education|Gap year|gap year|
+Résumé|education|Résumé|resume|
+LinkedIn Learning|education|LinkedIn Learning|LinkedIn Learning|
+Language learning|education|Language acquisition|learn languages|
+Spanish language|education|Spanish language|learn Spanish|
+Japanese language|education|Japanese language|learn Japanese|
+Korean language|education|Korean language|learn Korean|
+Coding|education|Computer programming|learn to code|
+Data science|education|Data science|data science|
+Machine learning|education|Machine learning|machine learning|"machine learning"
+Prompt engineering|education|Prompt engineering|prompt engineering|"prompt engineering"
+IKEA|home|IKEA|IKEA|
+Home Depot|home|The Home Depot|Home Depot|
+Dyson|home|Dyson (company)|Dyson|
+Roomba|home|Roomba|Roomba|
+Smart speaker|home|Smart speaker|smart speaker|
+Amazon Alexa|home|Amazon Alexa|Alexa|
+Google Home|home|Google Nest|Google Nest|
+Smart home|home|Home automation|smart home|
+Solar panel|home|Solar panel|solar panels|
+Heat pump|home|Heat pump|heat pump|
+Mattress|home|Mattress|mattress|
+Houseplant|home|Houseplant|houseplants|
+Gardening|home|Gardening|gardening|
+Composting|home|Compost|composting|
+Tiny house|home|Tiny house movement|tiny house|
+Minimalism|home|Minimalism|minimalism|
+Marie Kondo|home|Marie Kondo|Marie Kondo|
+Interior design|home|Interior design|interior design|
+Furniture|home|Furniture|furniture|
+Cleaning|home|Cleaning|cleaning|
+Vacuum cleaner|home|Vacuum cleaner|vacuum cleaner|
+Washing machine|home|Washing machine|washing machine|
+Refrigerator|home|Refrigerator|refrigerator|
+Barbecue|home|Barbecue|barbecue|
+Candle|home|Candle|candles|
+Wayfair|home|Wayfair|Wayfair|
+Etsy|home|Etsy|Etsy|Etsy
+eBay|home|EBay|eBay|eBay
+Pet|home|Pet|pets|
+Dog|home|Dog|dog|
+Cat|home|Cat|cat|
+Pet adoption|home|Pet adoption|adopt a dog|
+Wedding|home|Wedding|wedding|
+Engagement ring|home|Engagement ring|engagement ring|
+Baby|home|Infant|baby|
+Parenting|home|Parenting|parenting|
+Toy|home|Toy|toys|
+Google Chrome|tech|Google Chrome|Chrome|Chrome
+Safari|tech|Safari (web browser)|Safari|Safari
+Firefox|tech|Firefox|Firefox|Firefox
+Microsoft Edge|tech|Microsoft Edge|Edge browser|
+Brave|tech|Brave (web browser)|Brave browser|Brave
+DuckDuckGo|tech|DuckDuckGo|DuckDuckGo|DuckDuckGo
+Bing|tech|Microsoft Bing|Bing|Bing
+Google Search|tech|Google Search|Google search|
+Siri|tech|Siri|Siri|Siri
+macOS|tech|MacOS|macOS|macOS
+iOS|tech|IOS|iOS|iOS
+iPad|tech|IPad|iPad|iPad
+MacBook|tech|MacBook|MacBook|MacBook
+Apple Watch|tech|Apple Watch|Apple Watch|
+AirPods|tech|AirPods|AirPods|
+Samsung Galaxy|tech|Samsung Galaxy|Samsung Galaxy|
+Google Pixel|tech|Google Pixel|Google Pixel|
+OnePlus|tech|OnePlus|OnePlus|
+Xiaomi|tech|Xiaomi|Xiaomi|
+Huawei|tech|Huawei|Huawei|Huawei
+TSMC|tech|TSMC|TSMC|TSMC
+Qualcomm|tech|Qualcomm|Qualcomm|Qualcomm
+ARM architecture|tech|ARM architecture family|ARM chips|ARM
+RISC-V|tech|RISC-V|RISC-V|RISC-V
+GPU|tech|Graphics processing unit|GPU|GPU
+Data center|tech|Data center|data center|"data center"
+Cloud computing|tech|Cloud computing|cloud computing|"cloud computing"
+Amazon Web Services|tech|Amazon Web Services|AWS|AWS
+Microsoft Azure|tech|Microsoft Azure|Azure|Azure
+Google Cloud|tech|Google Cloud Platform|Google Cloud|
+Cloudflare|tech|Cloudflare|Cloudflare|Cloudflare
+Vercel|tech|Vercel|Vercel|Vercel
+GitHub|tech|GitHub|GitHub|GitHub
+GitLab|tech|GitLab|GitLab|GitLab
+Visual Studio Code|tech|Visual Studio Code|VS Code|"VS Code"
+Vim|tech|Vim (text editor)|Vim|Vim
+JavaScript|tech|JavaScript|JavaScript|JavaScript
+React|tech|React (software)|React JS|React
+Next.js|tech|Next.js|Next.js|"Next.js"
+Node.js|tech|Node.js|Node.js|"Node.js"
+Go|tech|Go (programming language)|Golang|Golang
+Java|tech|Java (programming language)|Java programming|
+C++|tech|C++|C++|"C++"
+Swift|tech|Swift (programming language)|Swift programming|
+Kotlin|tech|Kotlin (programming language)|Kotlin|Kotlin
+SQL|tech|SQL|SQL|SQL
+PostgreSQL|tech|PostgreSQL|PostgreSQL|PostgreSQL
+MongoDB|tech|MongoDB|MongoDB|MongoDB
+Redis|tech|Redis|Redis|Redis
+Zig|tech|Zig (programming language)|Zig language|Zig
+Open source|tech|Open-source software|open source|"open source"
+Model Context Protocol|tech|Model Context Protocol|MCP AI|MCP
+AI agent|tech|Agentic AI|AI agents|"AI agents"
+Large language model|tech|Large language model|LLM|LLM
+Generative artificial intelligence|tech|Generative artificial intelligence|generative AI|"generative AI"
+Deepfake|tech|Deepfake|deepfake|deepfake
+Neural network|tech|Neural network (machine learning)|neural network|"neural network"
+Stable Diffusion|tech|Stable Diffusion|Stable Diffusion|"Stable Diffusion"
+Runway|tech|Runway (company)|Runway AI|
+ElevenLabs|tech|ElevenLabs|ElevenLabs|ElevenLabs
+Character.AI|tech|Character.ai|Character AI|
+xAI|tech|XAI (company)|xAI|xAI
+Scale AI|tech|Scale AI|Scale AI|
+Databricks|tech|Databricks|Databricks|Databricks
+Snowflake|tech|Snowflake Inc.|Snowflake|
+Oracle|tech|Oracle Corporation|Oracle|Oracle
+IBM|tech|IBM|IBM|IBM
+Cisco|tech|Cisco|Cisco|
+Samsung|tech|Samsung|Samsung|
+Sony|tech|Sony|Sony|
+Nintendo|gaming|Nintendo|Nintendo|
+Xbox|gaming|Xbox|Xbox|
+PlayStation|gaming|PlayStation|PlayStation|
+Epic Games|gaming|Epic Games|Epic Games|
+Valve Corporation|gaming|Valve Corporation|Valve|
+Ubisoft|gaming|Ubisoft|Ubisoft|
+Electronic Arts|gaming|Electronic Arts|EA Games|
+Activision Blizzard|gaming|Activision Blizzard|Activision|
+Rockstar Games|gaming|Rockstar Games|Rockstar Games|
+Riot Games|gaming|Riot Games|Riot Games|
+Blizzard Entertainment|gaming|Blizzard Entertainment|Blizzard|
+World of Warcraft|gaming|World of Warcraft|World of Warcraft|
+Diablo IV|gaming|Diablo IV|Diablo 4|
+Overwatch 2|gaming|Overwatch 2|Overwatch 2|
+Apex Legends|gaming|Apex Legends|Apex Legends|
+Dota 2|gaming|Dota 2|Dota 2|
+Rocket League|gaming|Rocket League|Rocket League|
+Among Us|gaming|Among Us|Among Us|
+Stardew Valley|gaming|Stardew Valley|Stardew Valley|
+Hades|gaming|Hades (video game)|Hades game|
+Cyberpunk 2077|gaming|Cyberpunk 2077|Cyberpunk 2077|
+The Witcher 3|gaming|The Witcher 3: Wild Hunt|Witcher 3|
+Red Dead Redemption 2|gaming|Red Dead Redemption 2|Red Dead Redemption 2|
+Grand Theft Auto V|gaming|Grand Theft Auto V|GTA 5|
+The Sims|gaming|The Sims|The Sims|
+Animal Crossing|gaming|Animal Crossing|Animal Crossing|
+Super Mario|gaming|Super Mario|Super Mario|
+Mario Kart|gaming|Mario Kart|Mario Kart|
+Super Smash Bros.|gaming|Super Smash Bros.|Smash Bros|
+Final Fantasy|gaming|Final Fantasy|Final Fantasy|
+Resident Evil|gaming|Resident Evil|Resident Evil|
+Silent Hill|gaming|Silent Hill|Silent Hill|
+Metal Gear|gaming|Metal Gear|Metal Gear|
+God of War|gaming|God of War (franchise)|God of War|
+Spider-Man 2 (video game)|gaming|Spider-Man 2 (2023 video game)|Spider-Man 2 game|
+Black Myth: Wukong|gaming|Black Myth: Wukong|Black Myth Wukong|
+Monster Hunter Wilds|gaming|Monster Hunter Wilds|Monster Hunter Wilds|
+Clair Obscur: Expedition 33|gaming|Clair Obscur: Expedition 33|Clair Obscur|
+Grow a Garden|gaming|Grow a Garden|Grow a Garden|
+Speedrunning|gaming|Speedrun|speedrun|
+Cloud gaming|gaming|Cloud gaming|cloud gaming|
+Virtual reality|gaming|Virtual reality|virtual reality|
+Meta Quest|gaming|Meta Quest|Meta Quest|
+Retro gaming|gaming|Retrogaming|retro games|
+Chess|gaming|Chess|chess|chess
+Poker|gaming|Poker|poker|
+Sudoku|gaming|Sudoku|sudoku|
+Wordle|gaming|Wordle|Wordle|
+Crossword|gaming|Crossword|crossword|
+Dungeons & Dragons|gaming|Dungeons & Dragons|Dungeons and Dragons|
+Magic: The Gathering|gaming|Magic: The Gathering|Magic the Gathering|
+Pokémon Trading Card Game|gaming|Pokémon Trading Card Game|Pokemon cards|
+Lego|culture|Lego|Lego|
+Barbie doll|culture|Barbie|Barbie|
+Funko|culture|Funko|Funko Pop|
+Game of Thrones|culture|Game of Thrones|Game of Thrones|
+Breaking Bad|culture|Breaking Bad|Breaking Bad|
+The Office (American TV series)|culture|The Office (American TV series)|The Office|
+Friends|culture|Friends|Friends|
+Seinfeld|culture|Seinfeld|Seinfeld|
+The Simpsons|culture|The Simpsons|The Simpsons|
+South Park|culture|South Park|South Park|
+Family Guy|culture|Family Guy|Family Guy|
+Bluey|culture|Bluey|Bluey|
+Peppa Pig|culture|Peppa Pig|Peppa Pig|
+Ms Rachel|culture|Ms Rachel|Ms Rachel|
+Cocomelon|culture|Cocomelon|Cocomelon|
+Love Island|culture|Love Island|Love Island|
+The Bachelor|culture|The Bachelor (American TV series)|The Bachelor|
+Survivor (American TV series)|culture|Survivor (American TV series)|Survivor|
+American Idol|culture|American Idol|American Idol|
+The Voice (American TV series)|culture|The Voice (American TV series)|The Voice|
+Dancing with the Stars|culture|Dancing with the Stars (American TV series)|Dancing with the Stars|
+Saturday Night Live|culture|Saturday Night Live|SNL|
+The Daily Show|culture|The Daily Show|The Daily Show|
+Joe Rogan|culture|Joe Rogan|Joe Rogan|
+Kendall Jenner|culture|Kendall Jenner|Kendall Jenner|
+Zendaya|culture|Zendaya|Zendaya|
+Timothée Chalamet|culture|Timothée Chalamet|Timothee Chalamet|
+Margot Robbie|culture|Margot Robbie|Margot Robbie|
+Ryan Gosling|culture|Ryan Gosling|Ryan Gosling|
+Pedro Pascal|culture|Pedro Pascal|Pedro Pascal|
+Jenna Ortega|culture|Jenna Ortega|Jenna Ortega|
+Sydney Sweeney|culture|Sydney Sweeney|Sydney Sweeney|
+Tom Holland|culture|Tom Holland|Tom Holland|
+Keanu Reeves|culture|Keanu Reeves|Keanu Reeves|
+Dwayne Johnson|culture|Dwayne Johnson|The Rock|
+Leonardo DiCaprio|culture|Leonardo DiCaprio|Leonardo DiCaprio|
+Brad Pitt|culture|Brad Pitt|Brad Pitt|
+Jennifer Lawrence|culture|Jennifer Lawrence|Jennifer Lawrence|
+Mark Zuckerberg|culture|Mark Zuckerberg|Mark Zuckerberg|
+Jeff Bezos|culture|Jeff Bezos|Jeff Bezos|
+Bill Gates|culture|Bill Gates|Bill Gates|
+Sam Altman|culture|Sam Altman|Sam Altman|Altman
+Jensen Huang|culture|Jensen Huang|Jensen Huang|
+Donald Trump|world|Donald Trump|Donald Trump|
+Joe Biden|world|Joe Biden|Joe Biden|
+Kamala Harris|world|Kamala Harris|Kamala Harris|
+Pope Leo XIV|world|Pope Leo XIV|Pope Leo|
+King Charles III|world|Charles III|King Charles|
+Prince William|world|William, Prince of Wales|Prince William|
+Meghan, Duchess of Sussex|world|Meghan, Duchess of Sussex|Meghan Markle|
+Vladimir Putin|world|Vladimir Putin|Putin|
+Volodymyr Zelenskyy|world|Volodymyr Zelenskyy|Zelensky|
+Xi Jinping|world|Xi Jinping|Xi Jinping|
+Narendra Modi|world|Narendra Modi|Modi|
+European Union|world|European Union|European Union|
+NATO|world|NATO|NATO|
+Brexit|world|Brexit|Brexit|
+Ukraine|world|Ukraine|Ukraine|
+Gaza|world|Gaza Strip|Gaza|
+Taiwan|world|Taiwan|Taiwan|
+India|world|India|India|
+China|world|China|China|
+Japan|world|Japan|Japan|
+Canada|world|Canada|Canada|
+Mexico|world|Mexico|Mexico|
+Brazil|world|Brazil|Brazil|
+Nigeria|world|Nigeria|Nigeria|
+Australia|world|Australia|Australia|
+Wildfire|world|Wildfire|wildfire|
+Flood|world|Flood|flood|
+Heat wave|world|Heat wave|heat wave|
+Tornado|world|Tornado|tornado|
+Volcano|science|Volcano|volcano|
+Tsunami|science|Tsunami|tsunami|
+Solar eclipse of 2026|science|Solar eclipse of August 12, 2026|solar eclipse 2026|
+Supermoon|science|Supermoon|supermoon|
+Meteor shower|science|Meteor shower|meteor shower|
+Perseids|science|Perseids|Perseids|
+Comet|science|Comet|comet|
+Asteroid|science|Asteroid|asteroid|
+Moon|science|Moon|moon|
+Sun|science|Sun|sun|
+Jupiter|science|Jupiter|Jupiter|
+Saturn|science|Saturn|Saturn|
+Venus|science|Venus|Venus|
+Neptune|science|Neptune|Neptune|
+Pluto|science|Pluto|Pluto|
+Exoplanet|science|Exoplanet|exoplanet|
+Big Bang|science|Big Bang|Big Bang|
+Theory of relativity|science|Theory of relativity|theory of relativity|
+Gravitational wave|science|Gravitational wave|gravitational waves|
+Neutrino|science|Neutrino|neutrino|
+Higgs boson|science|Higgs boson|Higgs boson|
+String theory|science|String theory|string theory|
+Photosynthesis|science|Photosynthesis|photosynthesis|
+DNA|science|DNA|DNA|
+Gene therapy|science|Gene therapy|gene therapy|
+mRNA vaccine|science|MRNA vaccine|mRNA vaccine|
+Alzheimer's disease|science|Alzheimer's disease|Alzheimer's|
+Cancer|science|Cancer|cancer|
+Diabetes|science|Diabetes|diabetes|
+Antibiotic resistance|science|Antimicrobial resistance|antibiotic resistance|
+Microplastics|science|Microplastics|microplastics|
+Renewable energy|science|Renewable energy|renewable energy|
+Wind power|science|Wind power|wind power|
+Nuclear power|science|Nuclear power|nuclear power|
+Lithium|science|Lithium|lithium|
+Hydrogen economy|science|Hydrogen economy|hydrogen fuel|
+Carbon capture|science|Carbon capture and storage|carbon capture|
+Biodiversity|science|Biodiversity|biodiversity|
+Coral bleaching|science|Coral bleaching|coral bleaching|
+Ice age|science|Ice age|ice age|
+Octopus|science|Octopus|octopus|
+Shark|science|Shark|shark|
+Wolf|science|Wolf|wolf|
+Bee|science|Bee|bees|
+Mushroom|science|Mushroom|mushroom|
+Inter Miami|sport|Inter Miami CF|Inter Miami|
+Real Madrid|sport|Real Madrid CF|Real Madrid|
+FC Barcelona|sport|FC Barcelona|Barcelona FC|
+Manchester United|sport|Manchester United F.C.|Manchester United|
+Liverpool F.C.|sport|Liverpool F.C.|Liverpool FC|
+Arsenal F.C.|sport|Arsenal F.C.|Arsenal|
+Manchester City|sport|Manchester City F.C.|Manchester City|
+Chelsea F.C.|sport|Chelsea F.C.|Chelsea FC|
+Bayern Munich|sport|FC Bayern Munich|Bayern Munich|
+Paris Saint-Germain|sport|Paris Saint-Germain F.C.|PSG|
+Kylian Mbappé|sport|Kylian Mbappé|Mbappe|
+Erling Haaland|sport|Erling Haaland|Haaland|
+Lamine Yamal|sport|Lamine Yamal|Lamine Yamal|
+Vinícius Júnior|sport|Vinícius Júnior|Vinicius Junior|
+Mohamed Salah|sport|Mohamed Salah|Salah|
+Jude Bellingham|sport|Jude Bellingham|Bellingham|
+Neymar|sport|Neymar|Neymar|
+Caitlin Clark|sport|Caitlin Clark|Caitlin Clark|
+Stephen Curry|sport|Stephen Curry|Stephen Curry|
+Victor Wembanyama|sport|Victor Wembanyama|Wembanyama|
+Los Angeles Lakers|sport|Los Angeles Lakers|Lakers|
+Golden State Warriors|sport|Golden State Warriors|Warriors|
+Patrick Mahomes|sport|Patrick Mahomes|Mahomes|
+Travis Kelce|sport|Travis Kelce|Travis Kelce|
+Dallas Cowboys|sport|Dallas Cowboys|Cowboys|
+Kansas City Chiefs|sport|Kansas City Chiefs|Chiefs|
+Shohei Ohtani|sport|Shohei Ohtani|Ohtani|
+Major League Baseball|sport|Major League Baseball|MLB|
+World Series|sport|World Series|World Series|
+NHL|sport|National Hockey League|NHL|
+Max Verstappen|sport|Max Verstappen|Verstappen|
+Lewis Hamilton|sport|Lewis Hamilton|Lewis Hamilton|
+Lando Norris|sport|Lando Norris|Lando Norris|
+MotoGP|sport|MotoGP|MotoGP|
+NASCAR|sport|NASCAR|NASCAR|
+Novak Djokovic|sport|Novak Djokovic|Djokovic|
+Carlos Alcaraz|sport|Carlos Alcaraz|Alcaraz|
+Jannik Sinner|sport|Jannik Sinner|Sinner|
+US Open (tennis)|sport|US Open (tennis)|US Open tennis|
+Rugby union|sport|Rugby union|rugby|
+Golf|sport|Golf|golf|
+The Masters Tournament|sport|Masters Tournament|The Masters|
+Tiger Woods|sport|Tiger Woods|Tiger Woods|
+Boxing|sport|Boxing|boxing|
+Jake Paul|sport|Jake Paul|Jake Paul|
+Swimming|sport|Swimming (sport)|swimming|
+Gymnastics|sport|Gymnastics|gymnastics|
+Simone Biles|sport|Simone Biles|Simone Biles|
+Climbing|sport|Climbing|climbing|
+Surfing|sport|Surfing|surfing|
+Skateboarding|sport|Skateboarding|skateboarding|
+Running|health|Running|running|
+Strength training|health|Strength training|strength training|
+Weight loss|health|Weight loss|weight loss|
+Calorie|health|Calorie|calories|
+Dietary supplement|health|Dietary supplement|supplements|
+Whey protein|health|Whey protein|whey protein|
+Omega-3 fatty acid|health|Omega-3 fatty acid|omega 3|
+Collagen|health|Collagen|collagen|
+Ashwagandha|health|Withania somnifera|ashwagandha|
+Turmeric|health|Turmeric|turmeric|
+Apple cider vinegar|health|Apple cider vinegar|apple cider vinegar|
+Electrolyte|health|Electrolyte|electrolytes|
+Caffeine|health|Caffeine|caffeine|
+Alcohol|health|Alcohol (drug)|alcohol|
+Dry January|health|Dry January|Dry January|
+Vaping|health|Electronic cigarette|vape|
+Cannabis|health|Cannabis (drug)|cannabis|
+Psilocybin|health|Psilocybin|psilocybin|
+Anxiety|health|Anxiety|anxiety|
+Depression|health|Major depressive disorder|depression|
+Autism|health|Autism|autism|
+Migraine|health|Migraine|migraine|
+Back pain|health|Back pain|back pain|
+Blood pressure|health|Hypertension|high blood pressure|
+Cholesterol|health|Cholesterol|cholesterol|
+Allergy|health|Allergy|allergies|
+Asthma|health|Asthma|asthma|
+Telehealth|health|Telehealth|telehealth|
+Health insurance|health|Health insurance|health insurance|
+Menopause|health|Menopause|menopause|
+Pregnancy|health|Pregnancy|pregnancy|
+Skin cancer|health|Skin cancer|skin cancer|
+Dentistry|health|Dentistry|dentist|
+LASIK|health|LASIK|LASIK|
+Hair loss|health|Hair loss|hair loss|
+Acne|health|Acne|acne|
+Chocolate|food|Chocolate|chocolate|
+Ice cream|food|Ice cream|ice cream|
+Avocado|food|Avocado|avocado|
+Cheese|food|Cheese|cheese|
+Eggs|food|Egg as food|eggs|
+Rice|food|Rice|rice|
+Pasta|food|Pasta|pasta|
+Tacos|food|Taco|tacos|
+Fried chicken|food|Fried chicken|fried chicken|
+KFC|food|KFC|KFC|
+Subway (restaurant)|food|Subway (restaurant)|Subway|
+Domino's|food|Domino's|Dominos|
+Taco Bell|food|Taco Bell|Taco Bell|
+Wendy's|food|Wendy's|Wendys|
+Burger King|food|Burger King|Burger King|
+Dunkin'|food|Dunkin'|Dunkin|
+Panera Bread|food|Panera Bread|Panera|
+In-N-Out Burger|food|In-N-Out Burger|In-N-Out|
+Chick-fil-A|food|Chick-fil-A|Chick-fil-A|
+DoorDash|food|DoorDash|DoorDash|DoorDash
+Uber Eats|food|Uber Eats|Uber Eats|
+Instacart|food|Instacart|Instacart|
+HelloFresh|food|HelloFresh|HelloFresh|
+Meal kit|food|Meal kit|meal kit|
+Meal prep|food|Meal preparation|meal prep|
+Veganism|food|Veganism|vegan|
+Beyond Meat|food|Beyond Meat|Beyond Meat|
+Impossible Foods|food|Impossible Foods|Impossible Burger|
+Gluten-free diet|food|Gluten-free diet|gluten free|
+Mediterranean diet|food|Mediterranean diet|Mediterranean diet|
+Carnivore diet|food|Carnivore diet|carnivore diet|
+Sugar|food|Sugar|sugar|
+Energy drink|food|Energy drink|energy drink|
+Red Bull|food|Red Bull|Red Bull|
+Monster Energy|food|Monster Energy|Monster Energy|
+Coca-Cola|food|Coca-Cola|Coca-Cola|
+Pepsi|food|Pepsi|Pepsi|
+Prime Hydration|food|Prime Hydration|Prime drink|
+Whisky|food|Whisky|whiskey|
+Tequila|food|Tequila|tequila|
+Vodka|food|Vodka|vodka|
+Gin|food|Gin|gin|
+Champagne|food|Champagne|champagne|
+Cocktail|food|Cocktail|cocktail|
+Espresso|food|Espresso|espresso|
+Tea|food|Tea|tea|
+Bread|food|Bread|bread|
+Baking|food|Baking|baking|
+Cooking|food|Cooking|cooking|
+Michelin Guide|food|Michelin Guide|Michelin star|
+Gordon Ramsay|food|Gordon Ramsay|Gordon Ramsay|
+Perfume|beauty|Perfume|perfume|
+Lipstick|beauty|Lipstick|lipstick|
+Mascara|beauty|Mascara|mascara|
+Foundation (cosmetics)|beauty|Foundation (cosmetics)|foundation makeup|
+Hair coloring|beauty|Hair coloring|hair dye|
+Botox|beauty|Botulinum toxin|Botox|
+Dermatology|beauty|Dermatology|dermatologist|
+Nail polish|beauty|Nail polish|nail polish|
+L'Oréal|beauty|L'Oréal|Loreal|
+Estée Lauder|beauty|Estée Lauder Companies|Estee Lauder|
+Rare Beauty|beauty|Rare Beauty|Rare Beauty|
+Dior|beauty|Christian Dior SE|Dior|
+Chanel|beauty|Chanel|Chanel|
+Prada|beauty|Prada|Prada|
+Hermès|beauty|Hermès|Hermes|
+Balenciaga|beauty|Balenciaga|Balenciaga|
+Versace|beauty|Versace|Versace|
+Burberry|beauty|Burberry|Burberry|
+H&M|beauty|H&M|H&M|
+Uniqlo|beauty|Uniqlo|Uniqlo|
+Levi Strauss & Co.|beauty|Levi Strauss & Co.|Levis|
+Converse|beauty|Converse (shoe company)|Converse|
+Vans|beauty|Vans|Vans|
+New Balance|beauty|New Balance|New Balance|
+Hoka|beauty|Hoka One One|Hoka|
+On Running|beauty|On (company)|On running shoes|
+Air Jordan|beauty|Air Jordan|Air Jordan|
+Yeezy|beauty|Yeezy|Yeezy|
+Supreme (brand)|beauty|Supreme (brand)|Supreme|
+Off-White|beauty|Off-White|Off-White|
+Patagonia, Inc.|beauty|Patagonia, Inc.|Patagonia|
+The North Face|beauty|The North Face|North Face|
+Canada Goose|beauty|Canada Goose (clothing)|Canada Goose|
+Sustainable fashion|beauty|Sustainable fashion|sustainable fashion|
+Fashion week|beauty|Fashion week|fashion week|
+Vogue|beauty|Vogue (magazine)|Vogue|
+Haute couture|beauty|Haute couture|haute couture|
+Jewellery|beauty|Jewellery|jewelry|
+Diamond|beauty|Diamond|diamond|
+Lab-grown diamond|beauty|Synthetic diamond|lab grown diamond|
+Sunglasses|beauty|Sunglasses|sunglasses|
+Ray-Ban|beauty|Ray-Ban|Ray-Ban|
+Handbag|beauty|Handbag|handbag|
+Denim|beauty|Denim|denim|
+Barbiecore|beauty|Barbiecore|Barbiecore|
+Cottagecore|beauty|Cottagecore|cottagecore|
+Dark academia|beauty|Dark academia|dark academia|
+Goth subculture|beauty|Goth subculture|goth|
+Beard|beauty|Beard|beard|
+New York City|travel|New York City|New York|
+London|travel|London|London|
+Rome|travel|Rome|Rome|
+Barcelona|travel|Barcelona|Barcelona|
+Amsterdam|travel|Amsterdam|Amsterdam|
+Istanbul|travel|Istanbul|Istanbul|
+Bangkok|travel|Bangkok|Bangkok|
+Singapore|travel|Singapore|Singapore|
+Sydney|travel|Sydney|Sydney|
+Las Vegas|travel|Las Vegas|Las Vegas|
+Hawaii|travel|Hawaii|Hawaii|
+Disneyland|travel|Disneyland|Disneyland|
+Walt Disney World|travel|Walt Disney World|Disney World|
+Universal Studios|travel|Universal Destinations & Experiences|Universal Studios|
+Machu Picchu|travel|Machu Picchu|Machu Picchu|
+Santorini|travel|Santorini|Santorini|
+Maldives|travel|Maldives|Maldives|
+Great Wall of China|travel|Great Wall of China|Great Wall of China|
+Grand Canyon|travel|Grand Canyon|Grand Canyon|
+Yellowstone National Park|travel|Yellowstone National Park|Yellowstone|
+Antarctica|travel|Antarctica|Antarctica|
+Safari|travel|Safari|safari|
+Delta Air Lines|travel|Delta Air Lines|Delta Airlines|
+United Airlines|travel|United Airlines|United Airlines|
+Emirates (airline)|travel|Emirates (airline)|Emirates|
+Southwest Airlines|travel|Southwest Airlines|Southwest Airlines|
+Boeing|travel|Boeing|Boeing|Boeing
+Airbus|travel|Airbus|Airbus|
+Hotel|travel|Hotel|hotel|
+Hostel|travel|Hostel|hostel|
+Expedia|travel|Expedia Group|Expedia|
+Tripadvisor|travel|Tripadvisor|TripAdvisor|
+Backpacking (travel)|travel|Backpacking (travel)|backpacking|
+Honeymoon|travel|Honeymoon|honeymoon|
+Tesla Model Y|auto|Tesla Model Y|Tesla Model Y|
+Tesla Model 3|auto|Tesla Model 3|Tesla Model 3|
+Honda|auto|Honda|Honda|
+Hyundai|auto|Hyundai Motor Company|Hyundai|
+Kia|auto|Kia|Kia|
+Volkswagen|auto|Volkswagen|Volkswagen|
+BMW|auto|BMW|BMW|
+Mercedes-Benz|auto|Mercedes-Benz|Mercedes|
+Audi|auto|Audi|Audi|
+Lamborghini|auto|Lamborghini|Lamborghini|
+McLaren|auto|McLaren Automotive|McLaren|
+Subaru|auto|Subaru|Subaru|
+Jeep|auto|Jeep|Jeep|
+Ford F-Series|auto|Ford F-Series|Ford F-150|
+Chevrolet Corvette|auto|Chevrolet Corvette|Corvette|
+Nissan|auto|Nissan|Nissan|
+Stellantis|auto|Stellantis|Stellantis|
+General Motors|auto|General Motors|General Motors|
+Ford Motor Company|auto|Ford Motor Company|Ford|
+Polestar|auto|Polestar|Polestar|
+NIO|auto|Nio (car company)|NIO|
+Xiaomi SU7|auto|Xiaomi SU7|Xiaomi SU7|
+Charging station|auto|Charging station|EV charging|
+Vehicle insurance|auto|Vehicle insurance|car insurance|
+Used car|auto|Used car|used cars|
+Vehicular automation|auto|Vehicular automation|autonomous vehicles|
+Flying car|auto|Flying car|flying car|
+Lyft|auto|Lyft|Lyft|
+Motorcycle|auto|Motorcycle|motorcycle|
+Harley-Davidson|auto|Harley-Davidson|Harley-Davidson|
+Bicycle|auto|Bicycle|bicycle|
+Public transport|auto|Public transport|public transport|
+High-speed rail|auto|High-speed rail|high speed rail|
+YouTube Shorts|social|YouTube Shorts|YouTube Shorts|
+Streamer (internet)|social|Streamer (internet)|streamer|
+OnlyFans|social|OnlyFans|OnlyFans|
+Patreon|social|Patreon|Patreon|
+Substack|social|Substack|Substack|
+Medium (website)|social|Medium (website)|Medium|
+Quora|social|Quora|Quora|
+Tumblr|social|Tumblr|Tumblr|
+Mastodon|social|Mastodon (social network)|Mastodon|
+Truth Social|social|Truth Social|Truth Social|
+BeReal|social|BeReal|BeReal|
+Signal (messaging app)|social|Signal (messaging app)|Signal app|
+Zoom (software)|social|Zoom Communications|Zoom|
+Slack|social|Slack (software)|Slack|Slack
+Microsoft Teams|social|Microsoft Teams|Microsoft Teams|
+Notion (productivity software)|business|Notion (productivity software)|Notion|Notion
+Figma|business|Figma|Figma|Figma
+Canva|business|Canva|Canva|
+Adobe Inc.|business|Adobe Inc.|Adobe|
+Photoshop|business|Adobe Photoshop|Photoshop|
+Microsoft Excel|business|Microsoft Excel|Excel|
+Microsoft Word|business|Microsoft Word|Microsoft Word|
+Google Docs|business|Google Docs|Google Docs|
+HubSpot|business|HubSpot|HubSpot|
+Mailchimp|business|Mailchimp|Mailchimp|
+Zapier|business|Zapier|Zapier|
+Customer relationship management|business|Customer relationship management|CRM|
+Online advertising|business|Online advertising|online advertising|
+Google Ads|business|Google Ads|Google Ads|
+Facebook Ads|business|Facebook Ads|Facebook ads|
+Affiliate marketing|business|Affiliate marketing|affiliate marketing|
+Content marketing|business|Content marketing|content marketing|
+Social media marketing|business|Social media marketing|social media marketing|
+Brand|business|Brand|branding|
+Marketing|business|Marketing|marketing|
+E-commerce|business|E-commerce|ecommerce|
+Subscription business model|business|Subscription business model|subscription business|
+Software as a service|business|Software as a service|SaaS|SaaS
+Customer service|business|Customer service|customer service|
+Supply chain|business|Supply chain|supply chain|
+Entrepreneurship|business|Entrepreneurship|entrepreneur|
+Small business|business|Small business|small business|
+Franchising|business|Franchising|franchise|
+Tech layoffs|business|Tech layoffs|tech layoffs|
+Work–life balance|business|Work–life balance|work life balance|
+Quiet quitting|business|Quiet quitting|quiet quitting|
+Job interview|business|Job interview|job interview|
+Gig worker|business|Gig worker|gig economy|
+The Walt Disney Company|business|The Walt Disney Company|Disney|
+Warner Bros. Discovery|business|Warner Bros. Discovery|Warner Bros|
+Paramount Skydance|business|Paramount Skydance|Paramount|
+Comcast|business|Comcast|Comcast|
+Verizon|business|Verizon Communications|Verizon|
+AT&T|business|AT&T|AT&T|
+T-Mobile US|business|T-Mobile US|T-Mobile|
+Target Corporation|business|Target Corporation|Target|
+Best Buy|business|Best Buy|Best Buy|
+Alibaba Group|business|Alibaba Group|Alibaba|
+Tencent|business|Tencent|Tencent|
+ByteDance|business|ByteDance|ByteDance|
+The Life of a Showgirl|music|The Life of a Showgirl|Life of a Showgirl|
+Eminem|music|Eminem|Eminem|
+Kanye West|music|Kanye West|Kanye West|
+Kendrick Lamar|music|Kendrick Lamar|Kendrick Lamar|
+Travis Scott|music|Travis Scott|Travis Scott|
+Post Malone|music|Post Malone|Post Malone|
+Dua Lipa|music|Dua Lipa|Dua Lipa|
+Ariana Grande|music|Ariana Grande|Ariana Grande|
+Lady Gaga|music|Lady Gaga|Lady Gaga|
+Rihanna|music|Rihanna|Rihanna|
+Ed Sheeran|music|Ed Sheeran|Ed Sheeran|
+Adele|music|Adele|Adele|
+Harry Styles|music|Harry Styles|Harry Styles|
+Bruno Mars|music|Bruno Mars|Bruno Mars|
+Coldplay|music|Coldplay|Coldplay|
+The Beatles|music|The Beatles|Beatles|
+Queen (band)|music|Queen (band)|Queen band|
+Metallica|music|Metallica|Metallica|
+AC/DC|music|AC/DC|ACDC|
+Fleetwood Mac|music|Fleetwood Mac|Fleetwood Mac|
+Michael Jackson|music|Michael Jackson|Michael Jackson|
+Elvis Presley|music|Elvis Presley|Elvis|
+Stray Kids|music|Stray Kids|Stray Kids|
+NewJeans|music|NewJeans|NewJeans|
+Twice (group)|music|Twice (group)|TWICE|
+Jungkook|music|Jungkook|Jungkook|
+Lisa (rapper)|music|Lisa (rapper)|Lisa Blackpink|
+KPop Demon Hunters|music|KPop Demon Hunters|KPop Demon Hunters|
+Latin music|music|Latin music|latin music|
+Country music|music|Country music|country music|
+Hip-hop|music|Hip-hop|hip hop|
+Electronic dance music|music|Electronic dance music|EDM|
+Tomorrowland|music|Tomorrowland (festival)|Tomorrowland|
+Lollapalooza|music|Lollapalooza|Lollapalooza|
+Burning Man|music|Burning Man|Burning Man|
+Ticketmaster|music|Ticketmaster|Ticketmaster|
+Apple Music|music|Apple Music|Apple Music|
+YouTube Music|music|YouTube Music|YouTube Music|
+Karaoke|music|Karaoke|karaoke|
+Guitar|music|Guitar|guitar|
+Piano|music|Piano|piano|
+Ukulele|music|Ukulele|ukulele|
