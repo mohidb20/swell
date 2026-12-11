@@ -31,7 +31,7 @@ Light theme and phone width: [wave-light](docs/img/wave-light.png), [wave-mobile
 - Cross-source trend IDs: one entity is looked up as a Wikipedia article, a Hacker News phrase and a Google Trends keyword; new trends are discovered by clustering names from three feeds.
 - Trend detail: interactive chart (hover or arrow keys), history, forecast band, per-source breakdown, share link.
 - Search any topic: any English Wikipedia article, looked up live in the browser (autocomplete, daily views since 2015, 3-month to all-time chart, year-by-year table, CSV download) and run through the same lifecycle model. Wikipedia only, since Google Trends and Hacker News have no browser-readable API.
-- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, dark and light themes.
+- Command palette (`Ctrl/Cmd+K`), full keyboard navigation, permalinks per trend, and dark and light themes in a neumorphic style (soft raised and pressed surfaces, with text kept at WCAG AA contrast and real edges under `prefers-contrast: more`).
 
 **Tier 2**
 - Forecast ledger: a 7-day forecast per trend is logged daily with a timestamp and auto-scored when its date passes. A backtest over the stored 60 days runs in a Web Worker.

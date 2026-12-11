@@ -146,7 +146,7 @@ export function mount(canvas: HTMLCanvasElement, t: Terrain, auto: boolean): Sce
     gl.vertexAttribPointer(pl, 3, gl.FLOAT, false, 16, 0);
     gl.vertexAttribPointer(hl, 1, gl.FLOAT, false, 16, 12);
     gl.uniformMatrix4fv(gl.getUniformLocation(mesh, 'm'), false, mvp);
-    gl.uniform3fv(gl.getUniformLocation(mesh, 'lo'), rgb(cssVar('--line')));
+    gl.uniform3fv(gl.getUniformLocation(mesh, 'lo'), rgb(cssVar('--fade')));
     gl.uniform3fv(gl.getUniformLocation(mesh, 'hi'), rgb(cssVar('--text')));
     gl.drawElements(gl.LINES, idx.length, gl.UNSIGNED_SHORT, 0);
 

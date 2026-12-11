@@ -16,7 +16,7 @@ export function toggleTheme() {
     /* private mode: the choice just will not persist */
   }
   syncTheme();
-  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#061218' : '#f3efe6');
+  document.querySelector('meta[name=theme-color]')?.setAttribute('content', next === 'dark' ? '#22262e' : '#e5eaf2');
   dispatchEvent(new Event('swell-theme'));
 }
 

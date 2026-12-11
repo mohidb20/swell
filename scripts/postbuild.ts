@@ -59,7 +59,7 @@ function card(id: string): string {
   const band = `M${X(n - 1)} ${Y(vals[n - 1])}${a.forecast.high.map((v, k) => `L${X(n + k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}${[...a.forecast.low].reverse().map((v, k) => `L${X(days - 1 - k).toFixed(1)} ${Y(v).toFixed(1)}`).join('')}Z`;
   const c = COLOR[a.stage];
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="#061218"/>
+    <rect width="1200" height="630" fill="#22262e"/>
     <path d="M72 92c18 0 22-44 40-44s22 44 40 44 22-26 36-26" fill="none" stroke="#ff7a4a" stroke-width="7" stroke-linecap="round"/>
     <text x="236" y="90" font-family="Instrument Serif" font-size="52" fill="#e8f1ee">Swell</text>
     <text x="1128" y="86" font-family="Instrument Sans" font-size="20" fill="#8fa9b0" text-anchor="end" letter-spacing="3">TREND LIFECYCLE</text>
@@ -77,7 +77,7 @@ function card(id: string): string {
   </svg>`;
 }
 
-const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#061218"/>
+const home = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#22262e"/>
   <path d="M72 470c130 0 170-330 300-330s170 330 300 330 160-190 240-190" fill="none" stroke="#ff7a4a" stroke-width="10" stroke-linecap="round"/>
   <text x="72" y="130" font-family="Instrument Serif" font-size="150" fill="#e8f1ee">Swell</text>
   <text x="72" y="210" font-family="Instrument Sans" font-size="34" fill="#8fa9b0">Where every trend sits on its wave.</text>
