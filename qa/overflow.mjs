@@ -11,7 +11,8 @@ for (const w of [1280, 390, 320]) for (const r of ROUTES) {
   const o = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   if (o > 0) {
     bad++;
-    console.log('OVERFLOW', w, r || '/', `${o}px`);
+    const who = await p.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > innerWidth - (innerWidth - document.documentElement.clientWidth) + 0.5).slice(0, 4).map((e) => `${e.tagName}.${e.className} right=${Math.round(e.getBoundingClientRect().right)} "${(e.textContent || '').trim().slice(0, 40)}"`));
+    console.log('OVERFLOW', w, r || '/', `${o}px`, JSON.stringify(who));
   }
   await p.close();
 }
